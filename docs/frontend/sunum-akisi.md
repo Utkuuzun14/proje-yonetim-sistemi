@@ -1,16 +1,16 @@
 # Gerçek ürün sunum ekran akışı — #78 hazırlığı
 
-**Güncelleme:** 27 Kasım 2026. Bu belge prova planıdır; yapılmış prova veya ürün sahibi kabulü değildir. Ortak 10 dakikalık sunumun görev dağılımı `docs/urun/62-rapor-kabul-ve-sunum-kurgusu.md` içindedir. Ümit/Mustafa operasyonel bölümü 02:30–06:30 arasında yürütür.
+**Güncelleme:** 28 Kasım 2026. Bu belge prova planıdır; yapılmış prova veya ürün sahibi kabulü değildir. Ortak 10 dakikalık sunumun görev dağılımı `docs/urun/62-rapor-kabul-ve-sunum-kurgusu.md` içindedir. Ümit/Mustafa operasyonel bölümü 02:30–06:30 arasında yürütür.
 
 ## Hazırlık
 
-- Yönetici ve proje üyesi test hesaplarını ayrı tarayıcı oturumlarında hazırla. Kişisel hesap/parola/token görüntüleme.
+- Yönetici ve proje üyesi test hesaplarını ayrı tarayıcı oturumlarında sunumdan önce aç; sunum sırasında yeniden giriş yapma. #146/#154 nedeniyle ortak okul IP’sinden eşzamanlı girişlerde 429 riski sürüyor. Kişisel hesap/parola/token görüntüleme.
 - Demo için ayrılmış projede görevler, üyelikler ve örnek dosya hazır olsun; gerçek ekip verisini değiştirme.
-- Kullanılacak RC sürümünü/commit'ini kaydet. #129 develop'a birleşti; #138 arayüz düzeltmeleri incelemede. Rapor bölümü için backend #150 ve frontend #151 aynı ortamda bulunmalı.
+- Kullanılacak RC sürümünü/commit'ini kaydet. #129 develop'a birleşti; #138 arayüz düzeltmeleri de develop’a birleşti. Rapor bölümü için backend #150 ve frontend #151 aynı ortamda bulunmalı.
 - Gerçek giriş `/giris`, çalışma alanı `/uygulama/projeler`. `/onizleme` örnek veridir; gerçek ürün kabulü için kullanılmaz.
 - API/veritabanı erişimini, hesap yetkisini ve dosya indirmeyi kontrol et. Kurulum bilgisi README'dedir. Var olan veritabanında `init.sql` çalıştırma.
 
-## Dört dakikalık operasyonel akış
+## Dört dakikalık operasyonel akış (bölüm içi süre)
 
 | Süre | Ekran ve eylem | Görünen kanıt |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Klavyede/dokunmatik kullanımda kartın “… durumu” seçimi kullanılabilir
 
 ## Rapor bölümüne geçiş
 
-Raporlar → aynı proje. Abdulkahhar/Buğra'ya ekranı devret. Sabit kabul verisinde 10 görev / 4 Done / %40 ve 3 geciken gösterilir. Sonra kişi tablosu ve iki ucu dahil tarih aralığı sorgusu açılır. Görev sayıları performans puanı değildir. Tarih aralığında tamamlanan sayısı geçmiş kaydından gelir; güncel Done sayısıyla aynı olmak zorunda değildir.
+Raporlar → aynı proje. Abdulkahhar/Buğra'ya ekranı devret. 10 görev / 4 Done / %40, kabul testlerinin geçici veri setidir; demo ortamında hazır bulunduğu varsayılmamalıdır. Utku’nun PR #151 incelemesinde seed proje 1 için 6 görev / 3 Done / %50 doğrulandı; bu da sunum günü için sabit bir vaat değildir. **Karar bekliyor (Hakan/Abdulkahhar):** Kalıcı demo veri betiği mi hazırlanacak, yoksa anlatım ekrandaki güncel sayıların veritabanıyla doğrulanması üzerinden mi yapılacak? Karar verilmeden bu bölümün nihai prova metni onaylanmış sayılmaz. Sonra kişi tablosu ve iki ucu dahil tarih aralığı sorgusu açılır. Görev sayıları performans puanı değildir. Tarih aralığında tamamlanan sayısı geçmiş kaydından gelir; güncel Done sayısıyla aynı olmak zorunda değildir.
 
 Günlük/haftalık/aylık trend, CSV/PDF dışa aktarım ve milestone bu kapsamda değildir. API yanıtı gelmezse örnek veriyi gerçek sonuç olarak sunma; hatayı gösterip hazır kanıt ekranına geç.
 
@@ -45,11 +45,6 @@ RC üzerinde 1440 px masaüstü ve 390 px mobil genişlikte, kişisel bilgi içe
 
 ## Prova ve manuel kabul kaydı
 
-İki tam prova ekipçe yapılacak. Otomatik test sonucu prova yerine geçmez:
-
-| Koşu | Tarih / RC commit | Süre | Ekran sorumlusu | Hata / takip kartı | Sonuç |
-| --- | --- | --- | --- | --- | --- |
-| Prova 1 | Bekliyor | — | Ümit / Mustafa | — | Yapılmadı |
-| Prova 2 | Bekliyor | — | Ümit / Mustafa | — | Yapılmadı |
+İki tam prova ekipçe yapılacak; sonuçlar tek yerde tutulacak. Ortak kayıt: [manuel kontrol listesi §D — R-M-04](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/docs/74-test-raporu-v1/docs/test/manuel-kontrol-listesi.md) ve [Test Raporu §4.1](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/docs/74-test-raporu-v1/docs/test/test-raporu.md). Belgeler henüz ilgili çalışma dalındadır; develop’a birleşince bağlantılar güncellenebilir. Her iki koşunun tarih/RC commit, süre, sorumlu ve hata kartları ortak kayda yazılmalı; burada ayrı bir sonuç tablosu tutulmaz. Bu turda prova yapılmadı. Otomatik test sonucu prova yerine geçmez.
 
 Manuel kontrol: mobil menü açılış odağı/Escape, modal Tab/Shift+Tab sınırı ve odak dönüşü, yatay tablo kaydırma, boş/yükleniyor/hata durumları, yetkisiz proje adresi, dosyanın yenilemeden sonra indirilmesi. #71 stabilizasyon ve #78 final teslimi, bu kontroller ve ekip kabulü tamamlanmadan Done sayılmaz.
