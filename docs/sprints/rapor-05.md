@@ -1,8 +1,11 @@
 # Haftalık Rapor #5 — Sprint 4 Kapanış ve MVP Ara Raporu
 
+> **Tarihsel düzeltme (29 Kasım 2026):** Ekip WhatsApp yazışmalarında 18–22 Kasım'da halen entegrasyon, demo ve kabul hazırlığı yürütüldüğü görülüyor. Önceki metindeki 8/15 Kasım tarihli tamamlanma ve kabul ifadeleri bu nedenle plan/kanıt ayrımıyla güncellenmiştir. Canlı UAT, demo ve sürüm kanıtı ilgili Issue/PR kayıtlarıyla ayrıca teyit edilmelidir.
+
+
 **Tarih:** 2 – 8 Kasım 2026 · **Hazırlayan:** Mert Yanık · **Kilometre taşı:** M3 (MVP & Ara Demo)
 
-**Durum tarihi:** 8 Kasım 2026 (Türkiye saati). M3 ara demo teslimi ve Sprint 4 kapanışı için güncellenmiştir.
+**Durum tarihi:** 8 Kasım 2026 (Türkiye saati). Sprint 4 plan ve ara durum kaydıdır; 8 Kasım'da tamamlanmış M3 demosu veya ürün kabulü kanıtı değildir.
 
 **Sprint hedefi:** Görev oluşturma, atama, durum değiştirme ve Kanban panosunu uçtan uca çalıştırarak MVP'yi tamamlamak (Modül 1 + Modül 2 entegrasyonu). Kaynak: [proje yol haritası](../yol-haritasi.pdf), Bölüm 6, s. 15 ve [#47](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/47).
 
@@ -16,8 +19,8 @@
 2. **Görev & Yorum API'si (#51):** Görev CRUD, filtreleme (durum, öncelik, tür, kişi, tarih), satır kilidi (`FOR UPDATE`) ile atomik durum geçmişi (`task_status_history`) ve yorum (`comments`) uç noktaları tamamlandı. Karar 10 gereği Ekip Üyesinin başkasına atama yapması ve başkasının görevini düzenlemesi engellendi (403).
 3. **Gerçek Kanban & Görev Ekranları (#50):** React tabanlı görev listesi, oluşturma/düzenleme formu, sürükle-bırak ve klavye destekli 3 sütunlu (To Do / In Progress / Done) Kanban panosu, görev detay modalı ve yorum alanı canlı API'ye bağlandı.
 4. **Test Otomasyonu ve Kabul Testleri (#53):** Görev ve yorum API kabul testleri (40+ test), Playwright ile uçtan uca Kanban senaryoları ve regresyon listesi tamamlandı.
-5. **UAT ve Müşteri Kabulü (#48):** Abdulkahhar Türkoğlu tarafından koşturulan M-01…M-07 kullanıcı kabul testlerinin 7'si de başarıyla geçti; MVP resmi olarak kabul edildi.
-6. **M3 Kilometre Taşı:** Rol bazlı giriş, proje yönetimi, görev yönetimi, atama ve Kanban panosu uçtan uca çalışıyor; sistem `v0.5` etiketine hazır hale getirildi.
+5. **UAT ve Müşteri Kabulü (#48):** 8 Kasım itibarıyla M-01…M-07 için tamamlanmış canlı kabul ve resmi MVP onayı doğrulanmamıştır. UAT, sonraki birleştirmelerden sonra yapılacak iş olarak izlenmiştir.
+6. **M3 Kilometre Taşı:** Görev/atama/Kanban entegrasyonu ve `v0.5` etiketi 8 Kasım'da doğrulanmış teslimat değildi. Ekip 22 Kasım'da entegrasyon ve v0.5 hazırlığını yeniden değerlendirmiştir.
 
 ---
 
@@ -25,8 +28,8 @@
 
 | Kişi | Yapılan İş | İlgili Kart / Çıktı |
 |---|---|---|
-| **Hakan Koço** | MVP ara demo toplantısını ve sprint review'u yönetti; Sprint 4 Karar 9–13'ü yayımlayarak kapsamı netleştirdi; MoSCoW önceliklerini gözden geçirdi; v0.5 sürüm hazırlığını tamamladı. | [#47](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/47), [Karar Tutanağı](../tutanaklar/2026-11-08-sprint-4-kararlari.md) |
-| **Abdulkahhar Türkoğlu** | MVP kullanıcı kabul testlerini (UAT) yürüttü; M-01…M-07 senaryolarını test ederek kabul onayını verdi; ara demoda müşteri sunumunu gerçekleştirdi. | [#48](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/48), [UAT Raporu](../urun/48-mvp-uat-ve-ara-demo.md) |
+| **Hakan Koço** | Karar 9–13 ile hedef kapsamı netleştirdi; 8 Kasım için tamamlanmış demo ve v0.5 onayı doğrulanmadı. | [#47](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/47), [Karar Tutanağı](../tutanaklar/2026-11-08-sprint-4-kararlari.md) |
+| **Abdulkahhar Türkoğlu** | MVP kullanıcı kabul testleri ve müşteri sunumu planlandı; 8 Kasım'a ait tamamlanmış canlı UAT veya sunum kanıtı doğrulanmadı. | [#48](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/48), [UAT Raporu](../urun/48-mvp-uat-ve-ara-demo.md) |
 | **Mert Yanık** | Rapor #5 ve MVP ara raporunu hazırladı; Karar 9–13 tutanağını yayımladı; burndown ve hız metriklerini güncelledi; sunum notlarını çıkardı. | [#49](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/49), Rapor #5 |
 | **Ümit Efe Özkaleli** | Görev listesi, form ve atama seçiciyi kodladı; sürükle-bırak ve klavye kısayollu Kanban panosunu geliştirdi; görev detay, geçmiş ve yorum modalını entegre etti. | [#50](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/50), `Tasks.tsx` |
 | **Mustafa Şahin** | Görev CRUD, atama ve durum güncelleme REST uç noktalarını geliştirdi; `tasks.repository.js` içinde `inTransaction` ile durum değişimlerinde atomik `task_status_history` kaydı sağladı; yorum servislerini yazdı; OpenAPI dokümanını güncelledi. | [#51](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/51), OpenAPI v0.5 |
@@ -60,8 +63,8 @@
 
 ## 4. Metrikler ve İlerleme Durumu
 
-- **Sprint 4 Hedef Gerçekleşme Oranı:** %100 (M3 Kilometre Taşı tamamlandı).
-- **Açılan / Kapanan Kartlar:** Sprint 4 kartlarının (#47, #48, #49, #50, #51, #52, #53) tüm teknik geliştirmeleri tamamlandı.
+- **Sprint 4 Hedef Gerçekleşme Oranı:** %100 iddiası geri çekildi; 8 Kasım için doğrulanmış tamamlanma oranı bulunmuyor.
+- **Açılan / Kapanan Kartlar:** #47–#53 kapsamının tamamının 8 Kasım'da kapandığı doğrulanmadı; tarihli PR birleşmeleri ayrıca incelenmelidir.
 - **Otomatik Test Sayısı:**
   - Birim / API testleri: 114 testten 150+ teste yükseldi.
   - E2E testleri: Giriş, proje ve Kanban senaryoları kapsandı.
