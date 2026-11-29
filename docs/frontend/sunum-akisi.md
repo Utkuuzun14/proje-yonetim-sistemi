@@ -1,12 +1,12 @@
 # Gerçek ürün sunum ekran akışı — #78 hazırlığı
 
-**Güncelleme:** 28 Kasım 2026. Bu belge prova planıdır; yapılmış prova veya ürün sahibi kabulü değildir. Ortak 10 dakikalık sunumun görev dağılımı `docs/urun/62-rapor-kabul-ve-sunum-kurgusu.md` içindedir. Ümit/Mustafa operasyonel bölümü 02:30–06:30 arasında yürütür.
+**Güncelleme:** 29 Kasım 2026. Bu belge prova planıdır; yapılmış prova veya ürün sahibi kabulü değildir. Ortak 10 dakikalık sunumun görev dağılımı `docs/urun/62-rapor-kabul-ve-sunum-kurgusu.md` içindedir. Ümit/Mustafa operasyonel bölümü 02:30–06:30 arasında yürütür.
 
 ## Hazırlık
 
 - Yönetici ve proje üyesi test hesaplarını ayrı tarayıcı oturumlarında sunumdan önce aç; sunum sırasında yeniden giriş yapma. #146/#154 nedeniyle ortak okul IP’sinden eşzamanlı girişlerde 429 riski sürüyor. Kişisel hesap/parola/token görüntüleme.
 - Demo için ayrılmış projede görevler, üyelikler ve örnek dosya hazır olsun; gerçek ekip verisini değiştirme.
-- Kullanılacak RC sürümünü/commit'ini kaydet. #129 develop'a birleşti; #138 arayüz düzeltmeleri de develop’a birleşti. Rapor bölümü için backend #150 ve frontend #151 aynı ortamda bulunmalı.
+- Kullanılacak RC sürümünü/commit'ini kaydet. #129 develop'a birleşti; #138 arayüz düzeltmeleri de develop’a birleşti. Backend #150 develop’a birleşti; rapor bölümü için frontend #151 de aynı ortamda bulunmalı.
 - Gerçek giriş `/giris`, çalışma alanı `/uygulama/projeler`. `/onizleme` örnek veridir; gerçek ürün kabulü için kullanılmaz.
 - API/veritabanı erişimini, hesap yetkisini ve dosya indirmeyi kontrol et. Kurulum bilgisi README'dedir. Var olan veritabanında `init.sql` çalıştırma.
 
@@ -25,9 +25,11 @@ Klavyede/dokunmatik kullanımda kartın “… durumu” seçimi kullanılabilir
 
 ## Rapor bölümüne geçiş
 
-Raporlar → aynı proje. Abdulkahhar/Buğra'ya ekranı devret. 10 görev / 4 Done / %40, kabul testlerinin geçici veri setidir; demo ortamında hazır bulunduğu varsayılmamalıdır. Utku’nun PR #151 incelemesinde seed proje 1 için 6 görev / 3 Done / %50 doğrulandı; bu da sunum günü için sabit bir vaat değildir. **Karar bekliyor (Hakan/Abdulkahhar):** Kalıcı demo veri betiği mi hazırlanacak, yoksa anlatım ekrandaki güncel sayıların veritabanıyla doğrulanması üzerinden mi yapılacak? Karar verilmeden bu bölümün nihai prova metni onaylanmış sayılmaz. Sonra kişi tablosu ve iki ucu dahil tarih aralığı sorgusu açılır. Görev sayıları performans puanı değildir. Tarih aralığında tamamlanan sayısı geçmiş kaydından gelir; güncel Done sayısıyla aynı olmak zorunda değildir.
+Raporlar → aynı proje. Abdulkahhar/Buğra'ya ekranı devret. **Ekip kararı:** Kalıcı demo verisi betiği kullanılacak; sorumlu Buğra, teslim Salı 1 Aralık. Mustafa onun yerine betiği [PR #159](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/159) içinde hazırladı; PR henüz birleşmedi. Birleşip demo ortamında çalıştırıldıktan sonra “Etkinlik Sitesi” projesinde 10 görev / 4 Done / %40 ve 3 geciken doğrulanmalı. Kişi raporunda Utku ve Buğra beşer görevle gösterilir; Ümit projeye üye değildir ve yetki kontrolünde 404 beklenir. Operasyonel demoyu ayrı projede yap; rapor veri setini canlı görev ekleme/durum değişimiyle bozma. Sonra kişi tablosu ve iki ucu dahil tarih aralığı sorgusu açılır. Görev sayıları performans puanı değildir. Tarih aralığında tamamlanan sayısı geçmiş kaydından gelir; güncel Done sayısıyla aynı olmak zorunda değildir.
 
 Günlük/haftalık/aylık trend, CSV/PDF dışa aktarım ve milestone bu kapsamda değildir. API yanıtı gelmezse örnek veriyi gerçek sonuç olarak sunma; hatayı gösterip hazır kanıt ekranına geç.
+
+Demo betiği `database/demo-veri.sql`, aynı adlı “Etkinlik Sitesi” projesini ve bağlı kayıtlarını silip yeniden kurar. Yalnız ayrılmış demo ortamında, aynı adlı gerçek proje olmadığını doğrulayarak çalıştırılmalı. Sunumdan önce veriler tekrar kontrol edilmeli; tarih aralığı sayıları güncel tarih ve seçilen aralığa göre doğrulanmalı. Bu belge betiğin çalıştırıldığına veya kabulün tamamlandığına dair kanıt değildir.
 
 ## Ekran görüntüsü teslim listesi
 
