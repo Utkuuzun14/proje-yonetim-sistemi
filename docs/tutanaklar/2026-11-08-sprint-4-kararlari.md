@@ -1,5 +1,8 @@
 # Karar Tutanağı — Sprint 4 Kararları (Karar 9–13) ve MVP Değerlendirmesi
 
+> **Tarihsel düzeltme (29 Kasım 2026):** Ekip WhatsApp yazışmalarında 18–22 Kasım'da halen entegrasyon, demo ve kabul hazırlığı yürütüldüğü görülüyor. Önceki metindeki 8/15 Kasım tarihli tamamlanma ve kabul ifadeleri bu nedenle plan/kanıt ayrımıyla güncellenmiştir. Canlı UAT, demo ve sürüm kanıtı ilgili Issue/PR kayıtlarıyla ayrıca teyit edilmelidir.
+
+
 **Tarih:** 1–8 Kasım 2026  
 **Hazırlayan:** Mert Yanık (Raporlama Sorumlusu) / Hakan Koço (Proje Yöneticisi)  
 **İlgili Kartlar:** #47, #48, #49, #50, #51, #52, #53  
@@ -9,11 +12,11 @@
 
 ## 1. Toplantı / Karar Özeti
 
-Sprint 4 başında Utku'nun (#47) teknik netleştirme talebi üzerine Proje Yöneticisi Hakan Koço tarafından Karar 9–13 ilan edilmiştir. Bu kararlar görev modeli, yetki matrisi, veri tabanı şeması ve test beklentilerini bağlayıcı şekilde belirlemiştir. 8 Kasım 2026 tarihinde yapılan ara demo değerlendirmesiyle MVP artışı incelenmiş ve v0.5 sürüm kararı alınmıştır.
+Sprint 4 başında Utku'nun (#47) teknik netleştirme talebi üzerine Proje Yöneticisi Hakan Koço tarafından Karar 9–13 ilan edilmiştir. Bu kararlar görev modeli, yetki matrisi, veri tabanı şeması ve test beklentilerini bağlayıcı şekilde belirlemiştir. 8 Kasım için planlanan MVP ara demosunun o gün yapıldığı ve v0.5 sürümüne nihai onay verildiği doğrulanmamıştır. Ekip yazışmalarında demo ve v0.5 kararı daha sonraki entegrasyon sürecine taşınmıştır.
 
 | Alan | Değer |
 |---|---|
-| Karar tarihi | 1 Kasım 2026 (Karar 9–13); 8 Kasım 2026 (MVP Kararları) |
+| Karar tarihi | 1 Kasım 2026 (Karar 9–13); 8 Kasım MVP değerlendirmesi yalnız plan kaydıdır |
 | Kararları veren / yöneten | Hakan Koço (Proje Yöneticisi) |
 | Teknik danışılanlar | Mustafa Şahin (Backend), Buğra Durmuş (VT/DevOps), Ümit Efe Özkaleli (Frontend), Utku Uzun (QA) |
 | Ürün kabulü | Abdulkahhar Türkoğlu (Müşteri Temsilcisi / Ürün Sahibi) |
@@ -51,8 +54,8 @@ Sprint 4 başında Utku'nun (#47) teknik netleştirme talebi üzerine Proje Yön
 
 ---
 
-## 3. M3 MVP & Ara Demo Değerlendirmesi (8 Kasım 2026)
+## 3. M3 MVP & Ara Demo Planı (8 Kasım 2026; gerçekleşme doğrulanmadı)
 
-1. **Uçtan Uca MVP Doğrulaması:** Rol bazlı giriş, proje oluşturma, görev oluşturma, kullanıcıya atama, Kanban panosu (To Do, In Progress, Done) üzerinde sürükle-bırak ve durum geçmişi takibi çalışan yazılım üzerinde başarıyla gösterilmiştir.
+1. **Planlanan uçtan uca doğrulama:** Rol bazlı giriş, proje oluşturma, görev oluşturma, kullanıcıya atama, Kanban sürükle-bırak ve durum geçmişi akışlarının gösterilmesi planlandı; 8 Kasım'da başarıyla sergilendiği doğrulanmadı.
 2. **Definition of Done Uyumu:** Tüm API uç noktaları için otomatik kabul testleri yazılmış (#53, #125), E2E altyapısı Playwright ile kurulmuştur (#126).
-3. **Sürüm Durumu:** MVP gereksinimlerinin karşılandığı onaylanmış ve `v0.5` sürüm hazırlığı tamamlanmıştır.
+3. **Sürüm Durumu:** 8 Kasım'da nihai MVP onayı veya `v0.5` sürüm tamamlanması doğrulanmadı. 22 Kasım'da PR #141 için onay ve birleştirme/etiketleme adımları ayrıca takip edildi.
