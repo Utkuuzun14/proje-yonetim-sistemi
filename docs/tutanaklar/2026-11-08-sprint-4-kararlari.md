@@ -57,5 +57,5 @@ Sprint 4 başında Utku'nun (#47) teknik netleştirme talebi üzerine Proje Yön
 ## 3. M3 MVP & Ara Demo Planı (8 Kasım 2026; gerçekleşme doğrulanmadı)
 
 1. **Planlanan uçtan uca doğrulama:** Rol bazlı giriş, proje oluşturma, görev oluşturma, kullanıcıya atama, Kanban sürükle-bırak ve durum geçmişi akışlarının gösterilmesi planlandı; 8 Kasım'da başarıyla sergilendiği doğrulanmadı.
-2. **Definition of Done Uyumu:** Tüm API uç noktaları için otomatik kabul testleri yazılmış (#53, #125), E2E altyapısı Playwright ile kurulmuştur (#126).
+2. **Definition of Done planı:** #53/#125 kabul testleri ve #126 Playwright altyapısı ilerleyen sprintlerde teslim/test edildi; 8 Kasım'da bütün DoD koşullarının karşılandığı doğrulanmadı.
 3. **Sürüm Durumu:** 8 Kasım'da nihai MVP onayı veya `v0.5` sürüm tamamlanması doğrulanmadı. 22 Kasım'da PR #141 için onay ve birleştirme/etiketleme adımları ayrıca takip edildi.
