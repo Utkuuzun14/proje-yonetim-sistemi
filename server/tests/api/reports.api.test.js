@@ -3,13 +3,14 @@
  * Kart #67 — Rapor doğruluk testleri (Sprint 6)
  *
  * Rapor API'sinden (#65, Mustafa) ÖNCE, #62/#143'teki kabul planına (R-01 – R-07) ve 14 Kasım
- * kapsam kararına (3 rapor türü) göre yazılmıştır. #65 birleşene kadar kırmızıdır.
+ * kapsam kararına (3 rapor türü) göre yazılmıştır. #65'in uygulaması #150'dir: eşlemede değişiklik
+ * gerekmeden 24/24 geçti (28 Kasım). #150 develop'a girene kadar CI'da kırmızıdır.
  *
  * Hesabı elle bilinen sabit veri seti doğrudan VT'ye yazılır (tarih ve durum geçmişi tam
  * denetlensin diye); raporun bu veriden beklenen sonucu üretip üretmediği sınanır.
  *
- * Sözleşme önerisi (api-sozlesmesi.md'de henüz "periodic" var; #65'te netleşince yalnız
- * aşağıdaki URL ve ALAN eşlemesi güncellenir, testlerin geri kalanı değişmez):
+ * Sözleşme (#150 ile api-sozlesmesi.md'ye işlendi; değişirse yalnız aşağıdaki YOL ve ALAN
+ * eşlemesi güncellenir, testlerin geri kalanı değişmez):
  *
  *  GET /api/projects/:id/reports/progress
  *    { data: { total, status_counts: { 'To Do', 'In Progress', 'Done' }, overdue, completion_rate,

@@ -74,7 +74,7 @@
 |---|---|---|---|
 | Takvim / Gantt | 5 | TS-TKV-01…03, TS-GNT-01 — bileşen testleri ✅ CI (`Timeline.test.tsx`, #129); E2E ✅ CI (`timeline.spec.js`, #140) | #57, #58 |
 | Dosyalar | 5 | TS-DSY-01…04 (tür, boyut, bayt imzası, yetkisiz indirme) — API ✅ CI (`files.api.test.js`, #132); E2E ✅ CI (`files.spec.js`, #140) | #58, #59, #60 |
-| Raporlar | 6 | R-01…R-07 (#143 kabul planı, sabit veri seti) — API doğruluk testleri yazıldı (`reports.api.test.js`), #65 birleşince yeşile döner; E2E #64 ile | #64, #65, #66, #67 |
+| Raporlar | 6 | R-01…R-07 (#143 kabul planı, sabit veri seti) — API doğruluk testleri (`reports.api.test.js`) #150 üzerinde 24/24; E2E `reports.spec.js` (R-01/03/04/05 + yetki, `test/rapor-e2e`) #150 + #151 ile yerelde 4/4. İkisi develop'a girince CI'da koşar | #64, #65, #66, #67 |
 
 ## 7. Manuel kontroller (RC ve sunum öncesi)
 
