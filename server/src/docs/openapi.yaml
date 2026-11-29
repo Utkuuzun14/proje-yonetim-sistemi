@@ -73,7 +73,7 @@ paths:
     post:
       tags: [Auth]
       summary: E-posta ve şifre ile giriş
-      description: 'SRS 4.2 — aynı IP adresinden 15 dakikada en fazla 5 başarısız deneme; aşımda 429.'
+      description: 'SRS 4.2 (#146) — aynı IP + e-posta için 15 dakikada en fazla 5 başarısız (401) deneme, aynı IP için toplam 50; aşımda 429. Başarılı girişler ve doğrulama hataları sayılmaz.'
       requestBody:
         required: true
         content:
@@ -815,7 +815,7 @@ components:
       description: İstek gövdesi 1 MB (JSON) veya yüklenen dosya 10 MB sınırını aşıyor (PAYLOAD_TOO_LARGE)
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     TooManyRequests:
-      description: Aynı IP'den 15 dakikada 5 başarısız giriş denemesi aşıldı (TOO_MANY_REQUESTS). `Retry-After` başlığı bekleme süresini verir.
+      description: 15 dakikada aynı IP + e-posta için 5 ya da aynı IP için toplam 50 başarısız giriş denemesi aşıldı (TOO_MANY_REQUESTS). `Retry-After` başlığı bekleme süresini (saniye) verir.
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     ServiceUnavailable:
       description: Veri tabanına ulaşılamıyor (SERVICE_UNAVAILABLE)

@@ -35,7 +35,7 @@ Hata:
 | 404 | `NOT_FOUND` | Kayıt veya uç nokta yok |
 | 409 | `CONFLICT` | Tekil alan çakışması (ör. kayıtlı e-posta) |
 | 413 | `PAYLOAD_TOO_LARGE` | İstek gövdesi 1 MB sınırını aşıyor |
-| 429 | `TOO_MANY_REQUESTS` | Aynı IP'den 15 dk içinde 5 başarısız giriş (SRS 4.2); `Retry-After` başlığı |
+| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 50 başarısız giriş (SRS 4.2, #146); `Retry-After` başlığı |
 | 500 | `INTERNAL_ERROR` | Beklenmeyen hata — ayrıntı istemciye gönderilmez, sunucu loguna yazılır |
 | 503 | `SERVICE_UNAVAILABLE` | Veri tabanına ulaşılamıyor (`/api/health`) |
 
@@ -51,7 +51,7 @@ alanlarının altına yazılır.
 - Sonraki isteklerde: `Authorization: Bearer <token>` (JWT, 8 saat)
 - Token içeriği: `sub` (kullanıcı id), `role` (`Yönetici` | `Ekip Üyesi`)
 - Parola kuralı (SRS FR-01): en az 8 karakter; büyük harf, küçük harf, rakam ve özel karakter. Özet: bcrypt, maliyet 12.
-- Giriş deneme sınırı (SRS 4.2): IP başına 15 dakikada 5 başarısız deneme → 429.
+- Giriş deneme sınırı (SRS 4.2, #146): yalnız 401 sayılır. Aynı IP + e-posta için 15 dakikada 5 başarısız deneme → 429; aynı IP'nin tüm e-postalar için toplamı en fazla 50. Aynı ağı paylaşan kullanıcılar ve eşzamanlı doğru girişler birbirini kilitlemez.
 - **Açık karar (SRS FR-02):** SRS 1 saatlik access + 7 günlük refresh token istiyor; şu an 8 saatlik tek token var. Ön yüzle birlikte karar verilecek.
 
 ## 3. Yetkilendirme (RBAC, #44)
