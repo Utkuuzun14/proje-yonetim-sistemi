@@ -88,7 +88,7 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | Alan | Senaryo sayısı | Otomatik | Manuel | ✅ | ❌ | ⏸ | Not |
 |---|---|---|---|---|---|---|---|
 | 1. Altyapı ve kurulum | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
-| 2. Kimlik doğrulama | 7 | 7 | 0 | 7 | 0 | 0 | RC öncesi · eşzamanlı giriş bulgusu #146 listede yoktu, R-AUTH-08 olarak eklenecek (düzeltme #154 incelemede) |
+| 2. Kimlik doğrulama | 7 | 7 | 0 | 7 | 0 | 0 | RC öncesi · eşzamanlı giriş bulgusu #146 listede yoktu, R-AUTH-08 listeye eklendi (29 Kas); #154 ara düzeltme olarak giriyor, tam çözüm (IP + e-posta) Buğra'da |
 | 3. Roller ve yetki | 6 | 6 | 0 | 6 | 0 | 0 | RC öncesi |
 | 4. Projeler ve üyelik | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
 | 5. Görevler, Kanban, yorumlar | 12 | 12 | 0 | 12 | 0 | 0 | RC öncesi · R-KNB-01/02 #147 ile · R-YRM-03 manuel kısmı ⏳ |
@@ -197,7 +197,7 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #102 | `GET /api/users/:id` büyük sayıda 500 dönüyor | Orta | Kullanıcılar | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | API |
 | #103 | 1 MB üstü gövde 413 yerine 500 dönüyor | Orta | Altyapı | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | R-INF-04 |
 | #105 | Dizi gövdede doğrulama mesajı İngilizce | Düşük | Altyapı | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | API |
-| #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | | | #154 (incelemede, kısmi) | R-AUTH-08 ⏳ |
+| #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | | | #154 (ara düzeltme, Hakan 29 Kas) | R-AUTH-08 ⏳ |
 | #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | 28 Kas | 3 gün | #138 | R-M-02 (manuel) |
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
@@ -209,7 +209,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 
 | # | Önem | Karar (düzelt / ertele / kabul et) | Gerekçe | Karar veren |
 |---|---|---|---|---|
-| #146 | Orta | ⏳ | #154 kalıcı 15 dk kilidi kaldırıyor; aynı anda gelen 6. ve sonraki doğru girişler yine bir kez 429 alıyor. Ara düzeltme olarak mı alınacak, tam çözüm mü bekleniyor? Sunum önlemi: oturumlar sunumdan önce açılır (#152) | Hakan |
+| #146 | Orta | Ara düzeltme + tam çözüm | #154 kalıcı 15 dk kilidi kaldırıyor, ara düzeltme olarak giriyor. Aynı anda gelen 6. ve sonraki doğru girişler yine bir kez 429 alıyor; tam çözüm (IP + e-posta anahtarı) ayrı PR, Çarşamba 2 Aralık. Sunum önlemi: oturumlar sunumdan önce açılır (#152) | Hakan (29 Kas) |
 
 ### 6.4 Süreç bulguları (hata dışı)
 

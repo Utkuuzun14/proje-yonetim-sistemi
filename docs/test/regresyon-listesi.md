@@ -30,6 +30,7 @@
 | R-AUTH-05 | Bozuk / süresi dolmuş token → giriş ekranı | API + E2E | Y | ✅ CI | TS-AUTH-07 |
 | R-AUTH-06 | Çıkıştan sonra korumalı sayfa açılmaz | E2E | Y | ✅ CI | TS-AUTH-08 |
 | R-AUTH-07 | 5 hatalı girişten sonra 429; **nginx arkasında farklı istemciler birbirini kilitlemez** | API + SMK | Y | ✅ CI | TS-AUTH-10, #93 |
+| R-AUTH-08 | Aynı IP'den eşzamanlı **doğru** girişler kalıcı kilit oluşturmaz: 10 eşzamanlı girişten sonra tek doğru giriş 200; 5 hatalı giriş sonrası kilit sürer | API + M | Y | ⏳ #154 (ara düzeltme; eşzamanlı 6.+ istek hâlâ bir kez 429, tam çözüm Buğra'da) | #146 |
 
 ## 3. Roller ve yetki (US-02)
 
