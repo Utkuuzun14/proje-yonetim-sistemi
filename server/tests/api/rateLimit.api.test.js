@@ -36,7 +36,7 @@ describe('Giriş deneme sınırı (SRS 4.2 · 5 başarısız deneme / 15 dk)', (
     // Okul ağı senaryosu: aynı dış IP'den 10 eşzamanlı başarılı giriş isteği
     await Promise.all(Array.from({ length: 10 }, () => login(app, 'Password123!')));
 
-    // İstekler tamamlandığında başarılı istekler ve 429'lar sayaçtan düşer;
+    // İstekler tamamlandığında başarılı istekler ve 429'lar sayaçtan düşer (eşzamanlı olanlar bitene kadar sayılır);
     // IP 15 dakika boyunca kilitli kalmaz, hemen sonraki doğru parola 200 döner
     const single = await login(app, 'Password123!');
     expect(single.status).toBe(200);
