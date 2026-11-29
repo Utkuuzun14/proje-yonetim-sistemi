@@ -443,7 +443,7 @@ Mustafa'nın dosya yükleme ve indirme API'sini geliştirmesini kolaylaştırmak
 2. **Kişi Bazlı Tamamlama ve İş Yükü Dağılımı (R-03, R-04):**
    - Proje üyeleri (`project_members`) ile projede görevi olup üyeliği bulunmayan kullanıcılar `CTE (people)` üzerinden birleştirilir (`UNION`).
    - Her üyenin atanan toplam görev sayısı, durum dağılımı, geciken iş sayısı ve bireysel tamamlama oranı hesaplanır.
-   - Görevi bulunmayan aktif üyeler 0 sayılarıyla listelenir; atanmamış görevler ise ayrı bir satır olarak proje toplamıyla tam mutabakat sağlar.
+   - Görevi bulunmayan aktif üyeler 0 sayılarıyla listelenir. Kişi sorgusunda atanmamış görevler için ayrı satır yoktur; atanmamış görev sayısı ilerleme sorgusundaki `unassigned` alanında döner.
 3. **Tarih Aralıklı İlerleme Raporu (R-05, R-06):**
    - Seçilen `from` ve `to` sınırları (iki uç dahil) arasında `created_at::date` ile oluşturulan görev sayısı,
    - `task_status_history` tablosunda `new_status = 'Done'` ve `changed_at::date BETWEEN $2 AND $3` koşuluyla tamamlanan farklı görevler (`COUNT(DISTINCT h.task_id)`) atomik olarak listelenir.
@@ -469,8 +469,14 @@ Prodüksiyon ve Staging ortamlarında veri güvenliğini sağlamak, sunum önces
   - `scripts/restore.sh` (Linux / Bash / Docker)
   - `scripts/restore.ps1` (Windows / PowerShell)
   - Belirtilen `.sql` yedek dosyasını hedef PostgreSQL sunucusuna hatasız şekilde geri yükler.
+- **Port:** Betiklerin varsayılan portu 5432'dir. Yerel Docker Compose VT'yi 5433'te açtığı için yerelde `DB_PORT=5433` verin.
+- **Repo dışı tutma:** `database/backups/` `.gitignore`'dadır. Yedekler seed kullanıcılarının parola özetlerini içerdiği için commit'lenmez.
 
 ### 8.4 M4 Özellik Dondurma Uyumu ve Doğrulama
 
 - `database/migrations/004_raporlama_indeksleri.sql` idempotent (`IF NOT EXISTS`) olarak test edilmiş ve `server/tests/helpers/globalSetup.js` tarafından otomatik olarak test veri tabanına yüklenmiştir.
-- Mustafa'nın Rapor API'si (#65) ve Utku'nun Rapor Doğruluk Testleri (#67) ile %100 uyumlu olduğu doğrulanmıştır.
+- Docker Compose'da `docker-compose.yml` 004'ü `01d-raporlama-indeksleri.sql` olarak bağlar; yeni volume'lerde otomatik uygulanır. **Mevcut volume'lerde** `init` tekrar çalışmadığı için bir kez elle uygulayın:
+  ```bash
+  docker exec -i sektech-db psql -U admin -d sektech < database/migrations/004_raporlama_indeksleri.sql
+  ```
+- Sorgular rapor sözleşmesine (#144) göre yazıldı. Rapor API'si (#65) develop'a girdi; tam doğrulama #144'teki rapor doğruluk testleri develop'a girince yapılacak.

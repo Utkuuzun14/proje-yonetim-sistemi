@@ -3,6 +3,7 @@
 # SEK TECH — Veri Tabanı Geri Yükleme Betiği (Issue #66)
 # Sorumlu: Buğra Durmuş (Veri Tabanı Yöneticisi / DevOps)
 # Kullanım: ./scripts/restore.sh <yedek_dosyasi.sql>
+# Yerel Docker Compose VT'yi 5433'te açar: DB_PORT=5433 ile çalıştırın (varsayılan 5432).
 # =============================================================================
 set -euo pipefail
 

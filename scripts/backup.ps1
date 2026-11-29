@@ -2,6 +2,7 @@
 # SEK TECH — Veri Tabanı Yedekleme Betiği (PowerShell) (Issue #66)
 # Sorumlu: Buğra Durmuş (Veri Tabanı Yöneticisi / DevOps)
 # Kullanım: .\scripts\backup.ps1 [-BackupDir "database/backups"]
+# Yerel Docker Compose VT'yi 5433'te açar: önce $env:DB_PORT = "5433" (varsayılan 5432).
 # =============================================================================
 param(
     [string]$BackupDir = "database/backups"

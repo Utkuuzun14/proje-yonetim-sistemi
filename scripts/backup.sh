@@ -3,6 +3,7 @@
 # SEK TECH — Veri Tabanı Yedekleme Betiği (Issue #66)
 # Sorumlu: Buğra Durmuş (Veri Tabanı Yöneticisi / DevOps)
 # Kullanım: ./scripts/backup.sh [yedek_dizini]
+# Yerel Docker Compose VT'yi 5433'te açar: DB_PORT=5433 ile çalıştırın (varsayılan 5432).
 # =============================================================================
 set -euo pipefail
 

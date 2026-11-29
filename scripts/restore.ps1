@@ -2,6 +2,7 @@
 # SEK TECH — Veri Tabanı Geri Yükleme Betiği (PowerShell) (Issue #66)
 # Sorumlu: Buğra Durmuş (Veri Tabanı Yöneticisi / DevOps)
 # Kullanım: .\scripts\restore.ps1 -BackupFile "database/backups/sektech_backup_xyz.sql"
+# Yerel Docker Compose VT'yi 5433'te açar: önce $env:DB_PORT = "5433" (varsayılan 5432).
 # =============================================================================
 param(
     [Parameter(Mandatory=$true)]
