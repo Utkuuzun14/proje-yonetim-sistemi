@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 const { SEED, login, apiLogin, createTask, deleteTask, suffix } = require('./helpers');
 
 const PROJECT_ID = 1; // Seed: Hakan ve Utku üye
+const PROJECT_NAME = 'SEK TECH Proje Yönetim Platformu';
 const FILES_URL = `/uygulama/projeler/${PROJECT_ID}/dosyalar`;
 // Geçerli en küçük PDF: sunucu bayt imzasına (%PDF-) bakar
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
@@ -13,7 +14,9 @@ const fileList = (page) => page.locator('.file-list');
 
 async function openFiles(page) {
   await page.goto(FILES_URL);
-  await expect(page.getByRole('heading', { name: 'Dosyalar', exact: true })).toBeVisible();
+  // Başlık proje adı yüklenince "<proje> · Dosyalar" olur (#149); yüklenirken kısa süre yalnız "Dosyalar" görünür.
+  // Ara başlığı değil son hâli bekle: hızlı makinede ara hâl hiç yakalanamıyor, test zamanlamaya bağlı kalıyordu.
+  await expect(page.getByRole('heading', { level: 1, name: `${PROJECT_NAME} · Dosyalar`, exact: true })).toBeVisible();
   await expect(page.getByText('Dosyalar yükleniyor…')).toHaveCount(0);
   await expect(fileInput(page)).toBeEnabled();
 }
