@@ -14,6 +14,8 @@
 > **Durum: İSKELET.** Bu belge RC haftası boyunca doldurulur. `⏳` ile işaretli hücreler RC ölçümünü bekler.
 > v0.5 sütunları 22 Kasım ölçümüdür ve karşılaştırma için tutulur. "RC öncesi" sütunları 25 Kasım'da develop `cfb6e0c` üzerinde
 > koşulan tam otomatik regresyondur (rapor modülü hariç). RC'de yalnız rapor modülü eklenip kısa tekrar koşulacak.
+> **29 Kasım güncellemesi:** Rapor API'si (#150) ve rapor ekranları (#151) onaylı, ancak henüz develop'ta değil. Rapor testleri
+> bu dallar üzerinde yerelde koşuldu (§3.1, §4). #148 ve #149 #138 ile kapandı (§6). İki yeni kararsız test düzeltildi (§3.3).
 
 ## 1. Özet ve RC kararı
 
@@ -49,19 +51,23 @@
 | Katman | Araç | v0.5 (22 Kasım) | RC öncesi (25 Kasım) | RC: koşulan | Geçen | Başarısız | Atlanan / todo |
 |---|---|---|---|---|---|---|---|
 | Sunucu birim + API | Jest + Supertest | 215 geçti, 7 todo | 215/215 geçti, 7 todo (14 dosya) | ⏳ | ⏳ | ⏳ | ⏳ |
-| ↳ Rapor doğruluğu (`reports.api.test.js`, #144) | Jest + Supertest | — (yazıldı, #65 bekliyor) | — (#65 yok) | ⏳ | ⏳ | ⏳ | ⏳ |
+| ↳ Rapor doğruluğu (`reports.api.test.js`, #144) | Jest + Supertest | — (yazıldı, #65 bekliyor) | — (#65 yok) · **28 Kas, #150 dalında: 24/24** | ⏳ | ⏳ | ⏳ | ⏳ |
 | İstemci bileşen | Vitest + Testing Library | 92 geçti | 92/92 geçti (10 dosya) | ⏳ | ⏳ | ⏳ | ⏳ |
 | Docker Compose smoke | `scripts/compose-smoke.mjs` | geçti | 2/2 adım geçti | ⏳ | ⏳ | ⏳ | — |
 | E2E | Playwright (Chromium) | 20 geçti, 6 dosya | 18/20 → düzeltmeyle 20/20 (#147, §3.3) | ⏳ | ⏳ | ⏳ | ⏳ |
+| ↳ Raporlar (`reports.spec.js`, `test/rapor-e2e`) | Playwright (Chromium) | — | — · **29 Kas, develop + #150 + #151 yerelde: 4/4, 3 tekrarda 12/12** | ⏳ | ⏳ | ⏳ | ⏳ |
 | **Toplam** | | **327 + smoke** | **327/327 + smoke** (2 test düzeltmesiyle) | ⏳ | ⏳ | ⏳ | ⏳ |
 
 CI çalışması (RC): ⏳ *bağlantı* · Artefaktlar: `coverage-server`, `playwright-report`
+
+**Rapor modülüyle ara ölçüm (28 Kasım, #150 dalı + #144 testleri, yerel):** sunucu 259 geçti, 7 todo, 266 test (16 dosya).
+4 tam koşunun birinde giriş sınırı pencere testi zamanlama yüzünden düştü (§3.3), diğer 3 koşu temiz.
 
 ### 3.2 Kapsam
 
 | Katman | v0.5 satır | RC öncesi satır / dal | RC satır | RC dal | Hedef |
 |---|---|---|---|---|---|
-| Sunucu (`server/src`) | %97,7 | %97,7 / %87,6 | ⏳ | ⏳ | ≥ %90 |
+| Sunucu (`server/src`) | %97,7 | %97,7 / %87,6 · #150 dalında %97,9 / %88,0 | ⏳ | ⏳ | ≥ %90 |
 | İstemci (`client/src`) | %86,6 | %86,7 / %81,6 | ⏳ | ⏳ | — (izleniyor) |
 
 Ayrıntı: [Kapsam Raporu](kapsam-raporu.md).
@@ -71,8 +77,9 @@ Ayrıntı: [Kapsam Raporu](kapsam-raporu.md).
 | Test | Belirti | Kök neden | Çözüm |
 |---|---|---|---|
 | Giriş rate-limit (R-AUTH-07) | Yavaş makinede ara sıra 429 yerine 401 | Test, sabit zaman penceresine sığmıyordu; uygulama hatası değil | Pencere genişletildi (#139) |
-| Kanban sürükle-bırak (TS-KNB-01/02) | Yerelde (Windows) her seferinde zaman aşımı, PATCH gitmiyor. CI'da (Linux) geçiyor | `dragTo` sütunun ortasına bırakıyor. Windows yazı tiplerinde sütun 720 px görünümden uzun, orta nokta ekran dışında kalıyor. Uygulama hatası değil (1400 px görünümde değişikliksiz geçti) | Sütunun üst kısmına bırakılıyor (#147). 3 tekrarda 6/6, tüm E2E 20/20 |
-| ⏳ | | | |
+| Kanban sürükle-bırak (TS-KNB-01/02) | Yerelde (Windows) her seferinde zaman aşımı, PATCH gitmiyor. CI'da (Linux) geçiyor | `dragTo` sütunun ortasına bırakıyor. Windows yazı tiplerinde sütun 720 px görünümden uzun, orta nokta ekran dışında kalıyor. Uygulama hatası değil (1400 px görünümde değişikliksiz geçti) . İlk düzeltme (sabit üst nokta) CI'da tersine bozuldu: kart sütunun altındayken sürükleme sırasında sayfa kayıyor, bırakma kayboluyordu | Kart hedef sütunda kendi ekran yüksekliğine bırakılıyor, kaydırma gerekmiyor (#147, f6e56d5). Windows'ta 3 tekrarda 6/6, CI yeşil |
+| Dosyalar başlığı (TS-DSY-01…03) | 29 Kas: yerelde (Windows) her seferinde düşüyor, develop CI'da geçiyor | #138'den sonra başlık proje adı yüklenince `<proje> · Dosyalar` oluyor, yüklenirken kısa süre yalnız `Dosyalar`. Test ara başlığı bekliyordu: yavaş CI ara hâli yakalıyor, hızlı makinede ara hâl hiç görünmüyor. Uygulama hatası değil | Son başlık bekleniyor (#147, 32fd2d2); #149 için regresyon kontrolü de oldu. Yerelde 2 tekrarda 12/12, CI yeşil |
+| Giriş sınırı pencere testi (R-AUTH-07) | 28 Kas: kapsam ölçümü açıkken 4 tam koşunun 1'inde düştü, tek başına koşunca geçiyor | #139'daki zamanlama sorununun kalıntısı: kapsam ölçümü bcrypt sürelerini uzatıyor | İzleniyor. RC koşusunda tekrarlarsa pencere yeniden genişletilecek |
 
 ## 4. Regresyon sonuçları
 
@@ -81,13 +88,13 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | Alan | Senaryo sayısı | Otomatik | Manuel | ✅ | ❌ | ⏸ | Not |
 |---|---|---|---|---|---|---|---|
 | 1. Altyapı ve kurulum | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
-| 2. Kimlik doğrulama | 7 | 7 | 0 | 7 | 0 | 0 | RC öncesi · eşzamanlı giriş bulgusu #146 listede yoktu, R-AUTH-08 olarak eklenecek |
+| 2. Kimlik doğrulama | 7 | 7 | 0 | 7 | 0 | 0 | RC öncesi · eşzamanlı giriş bulgusu #146 listede yoktu, R-AUTH-08 olarak eklenecek (düzeltme #154 incelemede) |
 | 3. Roller ve yetki | 6 | 6 | 0 | 6 | 0 | 0 | RC öncesi |
 | 4. Projeler ve üyelik | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
 | 5. Görevler, Kanban, yorumlar | 12 | 12 | 0 | 12 | 0 | 0 | RC öncesi · R-KNB-01/02 #147 ile · R-YRM-03 manuel kısmı ⏳ |
 | 6a. Takvim / Gantt | TS-TKV-01…03, TS-GNT-01 | ✅ | — | 4 | 0 | 0 | RC öncesi |
-| 6b. Dosyalar | TS-DSY-01…04 | ✅ | — | 4 | 0 | 0 | RC öncesi |
-| 6c. Raporlar | R-01…R-07 | API ✅ (#144), E2E ⏳ (#64) | ⏳ | — | — | 7 | #65 bekleniyor · #143 kabul planı |
+| 6b. Dosyalar | TS-DSY-01…04 | ✅ | — | 4 | 0 | 0 | RC öncesi · 29 Kas başlık beklemesi düzeltildi (#147, §3.3) |
+| 6c. Raporlar | R-01…R-07 | API ✅ 24/24 (#144, #150 dalında) · E2E ✅ 4/4 (`reports.spec.js`, yerel) | ✅ tarayıcı (#151 incelemesi) | — | — | 7 | Testler yerelde geçti; #150 ve #151 onaylı/incelendi, develop'a girince CI'da koşulup ✅ sayılacak · #143 kabul planı |
 | 7. Manuel kontroller | 4 | — | 4 | ⏳ | ⏳ | ⏳ | §4.1 |
 
 ### 4.1 Manuel kontroller
@@ -103,8 +110,8 @@ Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasın�
 
 | Bulgu | Önem (öneri) | Açıklama | Kayıt |
 |---|---|---|---|
-| M-1 | Düşük | Kenar çubuğunda kullanıcı adı ve rol metni `rgb(92,110,102)`, arka plan `rgb(16,43,41)`: kontrast 2,77:1 (WCAG AA 4,5:1) | #148 |
-| M-2 | Düşük | Dosyalar ekranının başlığı proje adı yerine kimlik gösteriyor ("Proje #1 dosyaları"). Görevler ve Takvim ekranları proje adını gösteriyor | #149 |
+| M-1 | Düşük | Kenar çubuğunda kullanıcı adı ve rol metni `rgb(92,110,102)`, arka plan `rgb(16,43,41)`: kontrast 2,77:1 (WCAG AA 4,5:1) | #148 · #138 ile kapandı, yeni oran **9,42:1** ✅ |
+| M-2 | Düşük | Dosyalar ekranının başlığı proje adı yerine kimlik gösteriyor ("Proje #1 dosyaları"). Görevler ve Takvim ekranları proje adını gösteriyor | #149 · #138 ile kapandı ✅ |
 
 ### 4.2 Kullanıcı kabul testleri (Abdulkahhar)
 
@@ -112,7 +119,7 @@ Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasın�
 |---|---|---|
 | MVP akışı | ✅ | #136 (`docs/uat/`) |
 | Takvim, dosya, kılavuz | ✅ | #137 |
-| Raporlama modülü (R-01…R-07) | ⏳ | #143 kabul planı |
+| Raporlama modülü (R-01…R-07) | ⏳ · ön kontrol: #151 tarayıcıda gerçek veriyle denendi, sayılar VT ile birebir (Utku, 28 Kas) | #143 kabul planı · kabul #62 |
 
 ## 5. Smoke ve temel performans
 
@@ -125,7 +132,7 @@ Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasın�
 | S-03 | Yönetici girişi → proje listesi | ✅ | ⏳ | ⏳ |
 | S-04 | Görev oluştur → Kanban'da taşı → yenile, kalıcı | ✅ (E2E) | ⏳ | ⏳ |
 | S-05 | Dosya yükle → indir | ✅ (E2E) | ⏳ | ⏳ |
-| S-06 | Rapor ekranı açılır, sayılar seed ile tutarlı | ⏸ #64 | ⏳ | ⏳ |
+| S-06 | Rapor ekranı açılır, sayılar seed ile tutarlı | ⏸ develop'ta yok · yerelde #150 + #151 ile ✅ (28 Kas, seed proje 1: 6 görev, %50, VT ile aynı) | ⏳ | ⏳ |
 | S-07 | Swagger `/api/docs` açılır | ✅ | ⏳ | ⏳ |
 
 ### 5.2 Temel performans
@@ -169,7 +176,7 @@ Ek ölçüm (23 Kasım): 500 görev ve 10 eşzamanlı istemciyle girişler hari�
 
 ## 6. Hata istatistikleri
 
-Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 25 Kasım 2026 · RC sayımı ⏳
+Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 29 Kasım 2026 · RC sayımı ⏳
 
 ### 6.1 Önem ve duruma göre
 
@@ -178,8 +185,8 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | Kritik | 0 | 0 | 0 |
 | Yüksek | 2 | 2 | 0 |
 | Orta | 3 | 2 | 1 (#146) |
-| Düşük | 3 | 1 | 2 (#148, #149) |
-| **Toplam** | **8** | **5** | **3** |
+| Düşük | 3 | 3 | 0 |
+| **Toplam** | **8** | **7** | **1** |
 
 ### 6.2 Hata listesi
 
@@ -190,19 +197,19 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #102 | `GET /api/users/:id` büyük sayıda 500 dönüyor | Orta | Kullanıcılar | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | API |
 | #103 | 1 MB üstü gövde 413 yerine 500 dönüyor | Orta | Altyapı | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | R-INF-04 |
 | #105 | Dizi gövdede doğrulama mesajı İngilizce | Düşük | Altyapı | Tur #1 | 29 Eki | 30 Eki | 1 gün | #108 | API |
-| #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | | | | |
-| #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | | | | |
-| #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | | | | |
+| #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | | | #154 (incelemede, kısmi) | R-AUTH-08 ⏳ |
+| #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | 28 Kas | 3 gün | #138 | R-M-02 (manuel) |
+| #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
 
-**Özet:** Ortalama kapanma süresi 1,2 gün. 5 hatanın 5'i için regresyon testi var. Yüksek önemdeki iki hata da
+**Özet:** Ortalama kapanma süresi 1,7 gün (7 kapanan). 7 hatanın 6'sı için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
 yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olarak korunuyor. ⏳ *RC sonrası güncellenecek.*
 
 ### 6.3 Açık hatalar ve kararlar
 
 | # | Önem | Karar (düzelt / ertele / kabul et) | Gerekçe | Karar veren |
 |---|---|---|---|---|
-| ⏳ | | | | Hakan |
+| #146 | Orta | ⏳ | #154 kalıcı 15 dk kilidi kaldırıyor; aynı anda gelen 6. ve sonraki doğru girişler yine bir kez 429 alıyor. Ara düzeltme olarak mı alınacak, tam çözüm mü bekleniyor? Sunum önlemi: oturumlar sunumdan önce açılır (#152) | Hakan |
 
 ### 6.4 Süreç bulguları (hata dışı)
 
@@ -210,6 +217,8 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 |---|---|---|
 | PR dalı eski develop'a dayanınca onaylar "merge-base changed" ile düşüyordu | M3 zinciri 1 gün gecikti | "Update branch" açıldı (22 Kasım). PR sahibi dalını güncelliyor, sonra başkası onaylıyor |
 | #137'deki kılavuz, var olmayan bir uç noktayı anlatıyordu | Belge hatası, kodda değil | İncelemede yakalandı, 2abb86a ile düzeltildi |
+| Arayüz metnini değiştiren #138 E2E testini güncellemedi; develop CI şans eseri yeşil kaldı | Dosyalar testleri zamanlamaya bağlı hale geldi (§3.3) | Arayüz metni değişen PR'ların incelemesinde E2E de yerelde koşulacak (#138 incelemesinde yapılmamıştı) |
+| Rapor PR'ları (#150, #151) yazılmış ve onaylanmış, ama freeze günü develop'a girmemiş | Rapor modülü CI'da koşulamadı | Onaylı PR'ın sahibi aynı gün birleştirir; ⏳ RC sonrası değerlendirilecek |
 | ⏳ | | |
 
 ## 7. Bilinen sınırlamalar ve riskler
@@ -219,6 +228,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | Tarayıcı | E2E yalnız Chromium'da koşuyor; Firefox manuel (R-M-01) |
 | Performans | Yük/stres testi kapsam dışı; yalnız tek kullanıcılı yanıt süresi |
 | İstemci kapsamı | CI'da ölçülmüyor, yerel ölçüm |
+| Rapor gün sınırı | Rapor sorguları günü VT saat dilimiyle (UTC) hesaplıyor; Türkiye saatiyle 00:00–03:00 arasında oluşturulan görev önceki güne düşüyor. Sunumu etkilemez, RC sonrası kart önerildi (#150 incelemesi) |
 | ⏳ | |
 
 ## 8. Ekler
