@@ -5,17 +5,24 @@
 # Amaç:
 #   Yerel geliştirme ortamından izole, prodüksiyona eşdeğer test ve ön yayın
 #   ortamı. Port çakışmalarını önlemek için alternatif portlar kullanır:
-#   Frontend: http://localhost:3001
-#   API: http://localhost:5001/api/docs
-#   DB: localhost:5434
+#   Frontend: http://localhost:3001  (dışarı açık tek port; /api istekleri nginx üzerinden API'ye gider)
+#   API: http://127.0.0.1:5001/api/docs  (yalnız bu makineden, yönetim/sağlık kontrolü için)
+#   DB: 127.0.0.1:5434                   (yalnız bu makineden, yedekleme için)
+#
+# #73 (Sprint 7, Buğra'nın yerine geçici olarak Mustafa Şahin):
+#   - nginx /api isteklerini "server:5000"e yollar; API servisine "server" ağ takma adı eklendi
+#     (önceden staging arayüzü API'ye ulaşamıyordu).
+#   - TRUST_PROXY=true iken API portu dışarı açılırsa X-Forwarded-For uydurularak giriş sınırı
+#     aşılabilir (#73 yorumu, PR #93). API ve VT portları yalnız 127.0.0.1'e bağlandı.
+#   - CORS_ORIGIN arayüz adresine kısıtlandı. Gizli bilgiler ortam değişkeniyle değiştirilebilir:
+#     STAGING_DB_PASSWORD, STAGING_JWT_SECRET, STAGING_CORS_ORIGIN (.env dosyası veya kabuk).
 #
 # Kullanım:
-#   docker compose -f docker-compose.staging.yml up --build -d
+#   ./scripts/staging-deploy.sh            # kur + doğrula + demo verisini yükle
+#   ./scripts/staging-restore-rehearsal.sh # yedekten geri yükleme provası
 #   docker compose -f docker-compose.staging.yml ps
-#   docker compose -f docker-compose.staging.yml down
+#   docker compose -f docker-compose.staging.yml down      # verileri korur (-v siler)
 # =============================================================================
-
-version: '3.8'
 
 services:
   staging-db:
@@ -24,10 +31,10 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: staging_admin
-      POSTGRES_PASSWORD: staging_password_2026!
+      POSTGRES_PASSWORD: ${STAGING_DB_PASSWORD:-staging_password_2026!}
       POSTGRES_DB: sektech_staging
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - staging_pgdata:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -50,21 +57,25 @@ services:
     container_name: sektech-staging-server
     restart: unless-stopped
     ports:
-      - "5001:5000"
+      - "127.0.0.1:5001:5000"
     depends_on:
       staging-db:
         condition: service_healthy
     environment:
       NODE_ENV: staging
       PORT: 5000
-      DATABASE_URL: postgresql://staging_admin:staging_password_2026!@staging-db:5432/sektech_staging
-      JWT_SECRET: staging-jwt-secret-key-sektech-2026-very-secure
+      DATABASE_URL: postgresql://staging_admin:${STAGING_DB_PASSWORD:-staging_password_2026!}@staging-db:5432/sektech_staging
+      JWT_SECRET: ${STAGING_JWT_SECRET:-staging-jwt-secret-key-sektech-2026-very-secure}
+      # Yalnız nginx'e güvenilir; API portu dışarı açık değildir
       TRUST_PROXY: "true"
+      CORS_ORIGIN: ${STAGING_CORS_ORIGIN:-http://localhost:3001}
       UPLOAD_DIR: /app/uploads
     volumes:
       - staging_uploads:/app/uploads
     networks:
-      - staging-net
+      staging-net:
+        # client/nginx.conf proxy_pass http://server:5000
+        aliases: [server]
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/api/health || exit 1"]
       interval: 10s
@@ -80,7 +91,8 @@ services:
     ports:
       - "3001:80"
     depends_on:
-      - staging-server
+      staging-server:
+        condition: service_healthy
     networks:
       - staging-net
 
