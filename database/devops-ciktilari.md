@@ -540,8 +540,12 @@ Prova, `.github/workflows/staging.yml` iş akışıyla temiz bir Ubuntu 24.04 ma
 ### 9.5 Sunum günü kısa yol
 
 ```bash
-./scripts/staging-deploy.sh                    # sabah: kur + demo verisini tazele
-./scripts/backup.sh                            # (DB_PORT=5434 DB_USER=staging_admin DB_NAME=sektech_staging PGPASSWORD=...) sunum öncesi yedek
-psql ... -f database/demo-veri.sql             # prova sonrası demo sayılarını sıfırla (yalnız "Etkinlik Sitesi")
-./scripts/staging-restore-rehearsal.sh         # yöntemi yeniden sınamak gerekirse
+# Sabah: kur + demo verisini bugünün tarihine göre tazele
+./scripts/staging-deploy.sh
+
+# Sunum öncesi yedek (database/backups/ altına)
+DB_PORT=5434 DB_USER=staging_admin DB_NAME=sektech_staging PGPASSWORD='staging_password_2026!' ./scripts/backup.sh
+
+# Prova sonrası demo sayılarını sıfırla (yalnız "Etkinlik Sitesi" projesine dokunur)
+docker exec -i sektech-staging-db psql -U staging_admin -d sektech_staging -v ON_ERROR_STOP=1 < database/demo-veri.sql
 ```
