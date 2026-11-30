@@ -15,6 +15,9 @@ coverage/
 # Yüklenen dosyalar (yerel geliştirme)
 server/uploads/
 
+# Veri tabanı yedekleri (scripts/backup.*) — parola özetleri içerir, commit'lenmez
+database/backups/
+
 # Loglar
 *.log
 npm-debug.log*
