@@ -66,8 +66,11 @@ Ekip Sprint 0–2'de aşağıdaki yığınla ilerlemektedir; repodaki kod ve CI 
 
 ```
 proje-yonetim-sistemi/
-├── client/            # Ön yüz uygulaması
-├── server/            # Arka yüz / API
+├── client/            # Ön yüz (React + Vite, nginx ile sunulur)
+├── server/            # Arka yüz / API (Express, Swagger: server/src/docs/openapi.yaml)
+├── database/          # Şema, migration'lar, seed ve demo verisi, rapor sorguları
+├── scripts/           # Staging dağıtımı, yedekleme/geri yükleme, yedek demo
+├── e2e/               # Uçtan uca testler (Playwright)
 ├── docs/              # Dokümantasyon
 │   ├── yol-haritasi.pdf
 │   ├── sablonlar/     # Haftalık rapor, karar tutanağı, toplantı notu şablonları
@@ -77,6 +80,18 @@ proje-yonetim-sistemi/
 
 ## Kurulum
 
+Üç yol vardır. Sunum ve değerlendirme için **1. yol** yeterlidir. Docker çalışmazsa **3. yol** yedektir.
+
+| Yol | Ne zaman | Gereksinim | Arayüz |
+|---|---|---|---|
+| 1. Docker Compose | Varsayılan kurulum, değerlendirme | Docker Desktop | http://localhost:3000 |
+| 2. Staging | Yayın ortamı provası, sunum makinesi | Docker Desktop | http://localhost:3001 |
+| 3. Yedek demo (Docker'sız) | Docker kurulamıyor ya da çalışmıyor | Node.js 20+, PostgreSQL 15 | http://127.0.0.1:4173 |
+
+Örnek kullanıcılar (tüm yollarda): `hakan@sektech.com` (Yönetici), `utku@sektech.com` (Ekip Üyesi) … şifre **`Password123!`**
+
+### 1. Docker Compose (tek komut)
+
 Gereksinim: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (veya Docker + Compose).
 
 ```bash
@@ -85,7 +100,7 @@ cd proje-yonetim-sistemi
 docker compose up --build -d
 ```
 
-Tek komutla **veri tabanı + API + arayüz** ayağa kalkar; tablolar ve örnek veri boş volume ilk oluşturulurken otomatik yüklenir.
+Tek komutla **veri tabanı + API + arayüz** ayağa kalkar. Tablolar, migration'lar ve örnek veri, boş volume ilk oluşturulurken otomatik yüklenir.
 
 | Ne | Adres |
 |---|---|
@@ -94,12 +109,53 @@ Tek komutla **veri tabanı + API + arayüz** ayağa kalkar; tablolar ve örnek v
 | Sağlık kontrolü | http://localhost:5000/api/health |
 | PostgreSQL (DBeaver, pgAdmin…) | `localhost:5433` · kullanıcı `admin` · şifre `password` · VT `sektech` |
 
-Örnek kullanıcılar: `hakan@sektech.com` (Yönetici), `utku@sektech.com` (Ekip Üyesi) … şifre **`Password123!`**
-
 Kapatmak için `docker compose down` (verileri de silmek için `docker compose down -v`).
-Arayüz nginx üzerinden servis edilir; `/api` istekleri aynı origin üzerinden backend servisine aktarılır. Ek profil veya frontend `.env` dosyası gerekmez. SPA adresleri yenilenebilir. Yerel geliştirme için [client/README.md](client/README.md) belgesine bakın.
-Geliştirici kurulumu ve testler: [server/README.md](server/README.md).
+Arayüz nginx üzerinden sunulur; `/api` istekleri aynı adres üzerinden API'ye aktarılır. Ek profil veya `.env` dosyası gerekmez.
 
+**Sunum verisi (rapor demosu):** "Etkinlik Sitesi" projesini (10 görev, %40, 3 geciken) bugünün tarihine göre kurar. Tekrar çalıştırınca sayılar sıfırlanır; diğer projelere dokunmaz.
+
+```bash
+docker exec -i sektech-db psql -U admin -d sektech -v ON_ERROR_STOP=1 < database/demo-veri.sql
+```
+
+### 2. Staging (yayın ortamı)
+
+Geliştirme ortamından ayrı portlarda, yalnız arayüz dışarı açık olacak şekilde kurar, uçtan uca doğrular ve demo verisini yükler.
+Yedekten geri yükleme provası ve sunum günü komutları: [database/devops-ciktilari.md §9](database/devops-ciktilari.md).
+
+```bash
+./scripts/staging-deploy.sh                  # Windows: .\scripts\staging-deploy.ps1
+./scripts/staging-restore-rehearsal.sh       # yedek → kaza → geri yükleme provası
+```
+
+### 3. Yedek demo ortamı (Docker'sız, Windows)
+
+Sunum makinesinde Docker açılmazsa sistemi yerel PostgreSQL 15 ve Node.js 20+ ile kurar. Ayrı bir VT (`sektech_demo`) kullanır, geliştirme verisine dokunmaz.
+
+```powershell
+.\scripts\yedek-demo.ps1 -DbPassword <postgres_parolası>    # ilk kurulum ~2 dk (npm ci + derleme)
+.\scripts\yedek-demo.ps1 -DbPassword <...> -SkipInstall    # sonraki açılışlar, birkaç saniye
+.\scripts\yedek-demo.ps1 -Stop                             # kapat
+```
+
+Betik VT'yi oluşturur, şema + migration + örnek veri + demo verisini yükler, API'yi (`:5000`) ve derlenmiş arayüzü (`:4173`) arka planda başlatır, ardından giriş ve demo raporunu doğrular. Seçenekler: `-DbPort`, `-DbUser` (varsayılan `postgres`), `-Reset` (VT'yi sıfırdan kur), `-ApiPort`, `-WebPort`.
+PowerShell betik çalıştırmayı engellerse: `powershell -ExecutionPolicy Bypass -File .\scripts\yedek-demo.ps1 ...`
+
+### Sorun giderme
+
+| Belirti | Çözüm |
+|---|---|
+| `port is already allocated` / port kullanımda | Aynı portu kullanan diğer kurulumu kapatın (`docker compose down`, `.\scripts\yedek-demo.ps1 -Stop`) ya da yerel PostgreSQL servisini durdurun |
+| Yeni tablo/sütun hatası (eski volume) | Migration'lar yalnız boş volume'de otomatik çalışır: `docker compose down -v` ve yeniden `up` (veriler silinir) ya da [database/migrations/README.md](database/migrations/README.md) |
+| Girişte 429 "Çok fazla başarısız deneme" | Aynı hesaba 15 dk içinde 5 yanlış parola. 15 dk bekleyin ya da API'yi yeniden başlatın (`docker compose restart server`) |
+| Rapor sayıları sunumdan farklı | Demo verisini yeniden yükleyin (yukarıdaki `demo-veri.sql` komutu) |
+| Windows'ta `psql` ile Türkçe karakterler bozuk | `PGCLIENTENCODING=UTF8` ayarlayın (betikler kendisi ayarlar) |
+
+### Geliştirici kurulumu ve testler
+
+- API: [server/README.md](server/README.md) (`npm test`: birim + API testleri, gerçek PostgreSQL)
+- Arayüz: [client/README.md](client/README.md) (`npm test`, `npm run check`)
+- Uçtan uca: `e2e/` (Playwright; CI'da Docker Compose üzerinde koşar)
 
 ## Çalışma düzeni
 
