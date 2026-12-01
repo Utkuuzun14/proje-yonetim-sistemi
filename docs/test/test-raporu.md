@@ -101,7 +101,7 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | Alan | Senaryo sayısı | Otomatik | Manuel | ✅ | ❌ | ⏸ | Not |
 |---|---|---|---|---|---|---|---|
 | 1. Altyapı ve kurulum | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
-| 2. Kimlik doğrulama | 8 | 8 | 0 | 8 | 0 | 0 | ⚠️ 1 Ara: listede olmayan iki senaryoda gerileme bulundu, #164 (eşzamanlı kaba kuvvet) ve #165 (IP tavanı); R-AUTH-09/10 olarak eklenecek · R-AUTH-08 (#146) eklendi · #154 ara düzeltme + #158 tam çözüm (IP + e-posta anahtarı, yalnız 401 sayılır) 30 Kas'ta develop'ta, `rateLimit.api.test.js` geçti |
+| 2. Kimlik doğrulama | 8 | 8 | 0 | 8 | 0 | 0 | ⚠️ 1 Ara: listede olmayan iki senaryoda gerileme bulundu, #164 (eşzamanlı kaba kuvvet) ve #165 (IP tavanı); R-AUTH-09/10 olarak listeye eklendi (1 Ara) · R-AUTH-08 (#146) eklendi · #154 ara düzeltme + #158 tam çözüm (IP + e-posta anahtarı, yalnız 401 sayılır) 30 Kas'ta develop'ta, `rateLimit.api.test.js` geçti |
 | 3. Roller ve yetki | 6 | 6 | 0 | 6 | 0 | 0 | RC öncesi |
 | 4. Projeler ve üyelik | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
 | 5. Görevler, Kanban, yorumlar | 12 | 12 | 0 | 12 | 0 | 0 | RC öncesi · R-KNB-01/02 #147 ile · R-YRM-03 manuel kısmı ⏳ |
