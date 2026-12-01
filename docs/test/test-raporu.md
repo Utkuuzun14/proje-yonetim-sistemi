@@ -25,8 +25,8 @@
 
 | Çıkış kriteri ([Test Planı §5](test-plani.md)) | Durum | Kanıt |
 |---|---|---|
-| Kritik ve Yüksek önemde açık hata yok | ✅ (30 Kas: açık hata 0) | §6 |
-| Orta önemdeki açık hatalar için karar verilmiş | ✅ (#146 düzeltildi, kapandı) | §6.3 |
+| Kritik ve Yüksek önemde açık hata yok | ❌ (1 Ara: **#164 Kritik açık**; 30 Kas sayımında 0 idi) | §6 |
+| Orta önemdeki açık hatalar için karar verilmiş | ⏳ (#146 kapandı · #165 açık, karar bekliyor) | §6.3 |
 | Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ (391/391) · Manuel: Chrome ✅, Firefox ve R-M-04 ⏳ (#69) | §3, §4 |
 | Smoke testi yayın ortamında geçti | Yerel ✅ · Staging/yayın ⏳ (#73) | §5.1 |
 | Temel performans ölçüldü | ✅ (rapor uç noktaları dahil, tüm p95 < 10 ms, giriş 113 ms) | §5.2 |
@@ -34,6 +34,11 @@
 
 **Karar (30 Kasım, RC öncesi):** *Koşullu uygun.* Ürün tarafında RC'yi engelleyen bulgu yok. RC etiketi, staging smoke'u (#73) ve
 Firefox/sunum manuel kontrolü (#69) tamamlanınca Perşembe 3 Aralık'ta #68'den verilir.
+
+**Güncelleme (1 Aralık, Utku):** *Koşullu uygun, ek koşul:* #164 (Kritik) düzeltilip yeniden test edilmeden RC verilemez.
+#158 ile gelen giriş sınırlayıcı, aynı hesaba eşzamanlı gönderilen yanlış parolaları sınırlamıyor (100 / 100 değerlendirildi).
+Bulgu #158 incelemesinde (29 Kas) ölçülmüştü, ama inceleme yorumu PR birleşmeden gönderilemedi. 1 Aralık'ta develop `0e188c7` üzerinde yeniden doğrulandı.
+Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak), Mustafa'da. #165 (Orta, IP tavanı) için karar §6.3'te.
 
 ## 2. Kapsam ve ortam
 
@@ -96,7 +101,7 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | Alan | Senaryo sayısı | Otomatik | Manuel | ✅ | ❌ | ⏸ | Not |
 |---|---|---|---|---|---|---|---|
 | 1. Altyapı ve kurulum | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
-| 2. Kimlik doğrulama | 8 | 8 | 0 | 8 | 0 | 0 | R-AUTH-08 (#146) eklendi · #154 ara düzeltme + #158 tam çözüm (IP + e-posta anahtarı, yalnız 401 sayılır) 30 Kas'ta develop'ta, `rateLimit.api.test.js` geçti |
+| 2. Kimlik doğrulama | 8 | 8 | 0 | 8 | 0 | 0 | ⚠️ 1 Ara: listede olmayan iki senaryoda gerileme bulundu, #164 (eşzamanlı kaba kuvvet) ve #165 (IP tavanı); R-AUTH-09/10 olarak eklenecek · R-AUTH-08 (#146) eklendi · #154 ara düzeltme + #158 tam çözüm (IP + e-posta anahtarı, yalnız 401 sayılır) 30 Kas'ta develop'ta, `rateLimit.api.test.js` geçti |
 | 3. Roller ve yetki | 6 | 6 | 0 | 6 | 0 | 0 | RC öncesi |
 | 4. Projeler ve üyelik | 4 | 4 | 0 | 4 | 0 | 0 | RC öncesi |
 | 5. Görevler, Kanban, yorumlar | 12 | 12 | 0 | 12 | 0 | 0 | RC öncesi · R-KNB-01/02 #147 ile · R-YRM-03 manuel kısmı ⏳ |
@@ -210,17 +215,17 @@ Sonuç: tüm ölçümler p95 < 1000 ms; rapor uç noktaları TS-RPR-05'i (< 1 sn
 
 ## 6. Hata istatistikleri
 
-Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 30 Kasım 2026 · RC sayımı ⏳
+Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 1 Aralık 2026 · RC sayımı ⏳
 
 ### 6.1 Önem ve duruma göre
 
 | Önem | Açılan | Kapanan | Açık |
 |---|---|---|---|
-| Kritik | 0 | 0 | 0 |
+| Kritik | 1 | 0 | 1 (#164) |
 | Yüksek | 2 | 2 | 0 |
-| Orta | 3 | 3 | 0 |
+| Orta | 4 | 3 | 1 (#165) |
 | Düşük | 3 | 3 | 0 |
-| **Toplam** | **8** | **8** | **0** |
+| **Toplam** | **10** | **8** | **2** |
 
 ### 6.2 Hata listesi
 
@@ -234,9 +239,11 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | 30 Kas | 7 gün | #154 (ara düzeltme) + #158 (IP + e-posta anahtarı) | R-AUTH-08, `rateLimit.api.test.js` |
 | #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | 28 Kas | 3 gün | #138 | R-M-02 (manuel) |
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
+| #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | ⏳ | ⏳ (tek hesaba eşzamanlı yanlış parola testi) |
+| #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | ⏳ | ⏳ |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
 
-**Özet:** 8 hatanın 8'i kapandı. Ortalama kapanma süresi 2,4 gün. 8 hatanın 7'si için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
+**Özet (30 Kas):** 8 hatanın 8'i kapandı. **1 Ara:** #158'in getirdiği iki gerileme (#164 Kritik, #165 Orta) açık. Ortalama kapanma süresi 2,4 gün. 8 hatanın 7'si için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
 yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olarak korunuyor. En uzun süren #146, ara düzeltme ve tam çözüm olarak iki adımda kapandı. ⏳ *RC haftası bulguları eklenecek.*
 
 ### 6.3 Açık hatalar ve kararlar
@@ -244,8 +251,10 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | # | Önem | Karar (düzelt / ertele / kabul et) | Gerekçe | Karar veren |
 |---|---|---|---|---|
 | #146 | Orta | Düzeltildi (kapandı) | 29 Kas kararı: önce ara düzeltme (#154, kalıcı 15 dk kilidi kaldırır), sonra tam çözüm. İkisi de 30 Kas'ta develop'a girdi: #158 sayacı IP + e-posta anahtarıyla tutuyor ve yalnız 401 yanıtlarını sayıyor, böylece aynı ağdan eşzamanlı doğru girişler birbirini etkilemiyor | Hakan (29 Kas karar, 30 Kas kapanış) |
+| #164 | Kritik | Düzelt (RC öncesi) | Güvenlik açığı; RC çıkış kriteri gereği açıkken RC verilemez. Düzeltme küçük, Mustafa'da. Yeniden test: Utku | ⏳ Hakan |
+| #165 | Orta | ⏳ (öneri: düzelt, varsayılan tavanı yükselt) | Sunum riski (okul ağı). Geçici çözüm: `LOGIN_RATE_MAX_FAILURES_PER_IP` yükseltilir | ⏳ Hakan |
 
-Açık hata kalmadı.
+30 Kasım'da açık hata kalmamıştı. 1 Aralık'ta #158'den gelen iki gerileme açıldı.
 
 ### 6.4 Süreç bulguları (hata dışı)
 
@@ -256,6 +265,7 @@ Açık hata kalmadı.
 | Arayüz metnini değiştiren #138 E2E testini güncellemedi; develop CI şans eseri yeşil kaldı | Dosyalar testleri zamanlamaya bağlı hale geldi (§3.3) | Arayüz metni değişen PR'ların incelemesinde E2E de yerelde koşulacak (#138 incelemesinde yapılmamıştı) |
 | Rapor PR'ları (#150, #151) yazılmış ve onaylanmış, ama freeze günü develop'a girmemiş | Rapor modülü CI'da koşulamadı | 30 Kas'ta proje yöneticisi onay ve birleştirmeleri sırayla yaptı (8 PR). Kural: onaylı PR'ın sahibi aynı gün birleştirir, sahibi yoksa PY birleştirir |
 | Onaylar tek kişide (Utku) birikti | İnceleme kuyruğu bir gün bekledi | Doküman PR'larını PY, kod PR'larını test sorumlusu onaylıyor; test sorumlusunun kendi PR'larını PY onaylıyor |
+| #158 incelemesi (bulgu: #164, #165) taslakta kaldı, PR inceleme yorumu olmadan birleşti | Kritik bir gerileme develop'a girdi, 30 Kas raporunda "açık hata 0" yazıldı | İnceleme bulgusu taslakta bekletilmez, aynı gün PR'a yazılır. Güvenlik değişikliklerinde ölçüm sonucu PR'a eklenmeden onay verilmez |
 | ⏳ | | |
 
 ## 7. Bilinen sınırlamalar ve riskler
