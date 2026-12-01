@@ -28,7 +28,7 @@
 | Kritik ve Yüksek önemde açık hata yok | ❌ (1 Ara: **#164 Kritik açık**; 30 Kas sayımında 0 idi) | §6 |
 | Orta önemdeki açık hatalar için karar verilmiş | ⏳ (#146 kapandı · #165 açık, karar bekliyor) | §6.3 |
 | Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ (391/391) · Manuel: Chrome ✅, Firefox ve R-M-04 ⏳ (#69) | §3, §4 |
-| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging/yayın ⏳ (#73) | §5.1 |
+| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ (1 Ara, #162 dalı; develop'ta tekrar ⏳) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
 | Temel performans ölçüldü | ✅ (rapor uç noktaları dahil, tüm p95 < 10 ms, giriş 113 ms) | §5.2 |
 | Sistem yayın ortamında çalışıyor (Buğra) | ⏳ (#73) | §5.1 |
 
@@ -142,13 +142,15 @@ Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasın�
 
 | # | Kontrol | Yerel / CI | Staging | Yayın |
 |---|---|---|---|---|
-| S-01 | `docker compose up --build` sonrası VT, API, arayüz sağlıklı | ✅ | ⏳ | ⏳ |
-| S-02 | `/api/health` 200, VT bağlantısı var | ✅ | ⏳ | ⏳ |
-| S-03 | Yönetici girişi → proje listesi | ✅ | ⏳ | ⏳ |
-| S-04 | Görev oluştur → Kanban'da taşı → yenile, kalıcı | ✅ (E2E) | ⏳ | ⏳ |
-| S-05 | Dosya yükle → indir | ✅ (E2E) | ⏳ | ⏳ |
-| S-06 | Rapor ekranı açılır, sayılar seed ile tutarlı | ✅ (30 Kas, develop; E2E R-01…R-05 · demo verisi #159: 10 görev, %40, 3 geciken) | ⏳ | ⏳ |
-| S-07 | Swagger `/api/docs` açılır | ✅ | ⏳ | ⏳ |
+| S-01 | `docker compose up --build` sonrası VT, API, arayüz sağlıklı | ✅ | ✅ `staging-deploy.sh` (3 kapsayıcı sağlıklı) | ⏳ |
+| S-02 | `/api/health` 200, VT bağlantısı var | ✅ | ✅ doğrudan ve nginx üzerinden | ⏳ |
+| S-03 | Yönetici girişi → proje listesi | ✅ | ✅ (E2E, nginx üzerinden) | ⏳ |
+| S-04 | Görev oluştur → Kanban'da taşı → yenile, kalıcı | ✅ (E2E) | ✅ (E2E) | ⏳ |
+| S-05 | Dosya yükle → indir | ✅ (E2E) | ✅ (E2E) | ⏳ |
+| S-06 | Rapor ekranı açılır, sayılar seed ile tutarlı | ✅ (30 Kas, develop; E2E R-01…R-05 · demo verisi #159: 10 görev, %40, 3 geciken) | ✅ demo verisi 10 / %40 / 3 (betik + E2E R-01…R-05) | ⏳ |
+| S-07 | Swagger `/api/docs` açılır | ✅ | ✅ (`127.0.0.1:5001/api/docs`, yalnız yerelden) | ⏳ |
+
+Staging sütunu: 1 Aralık, #162 dalı (`4799772`, henüz birleşmedi) yerelde `scripts/staging-deploy.sh` ile kuruldu (Docker Compose, Windows 11). Betiğin 4 adımı (kapsayıcılar, nginx → API, giriş, demo raporu, port güvenliği: API ve VT yalnız `127.0.0.1`) ✅. Ardından tüm E2E takımı staging arayüzüne (`:3001`) karşı koşuldu: **24/24**. SPA derin bağlantısı 200. Geri yükleme provası #162'nin CI işinde koşuldu (32 sn, veri birebir). #162 birleşince develop üzerinde tekrarlanacak.
 
 ### 5.2 Temel performans
 
