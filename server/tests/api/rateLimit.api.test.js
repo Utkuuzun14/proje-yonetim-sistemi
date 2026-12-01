@@ -31,11 +31,14 @@ describe('Giriş deneme sınırı (SRS 4.2 · IP + e-posta başına 5 başarıs�
     expect((await login(app, 'Yanlis123!')).status).toBe(401);
   });
 
-  test('aynı anda gelen doğru girişlerin hepsi 200 döner, kilit oluşmaz (#146)', async () => {
+  test('aynı ağdan farklı kullanıcıların eşzamanlı doğru girişlerinin hepsi 200 döner, kilit oluşmaz (#146)', async () => {
     const app = createApp();
-    // Okul ağı senaryosu: aynı dış IP'den 10 eşzamanlı doğru giriş. Sayaç yalnız 401'de artar.
-    const statuses = (await Promise.all(Array.from({ length: 10 }, () => login(app, 'Password123!')))).map((r) => r.status);
-    expect(statuses).toEqual(Array(10).fill(200));
+    // Okul ağı senaryosu: aynı dış IP'den seed'deki 7 kullanıcı aynı anda, ikişer kez giriş yapar.
+    // Sayaç yalnız 401'de artar; aynı hesaba eşzamanlı istek sınırı (#164) farklı kullanıcıları etkilemez.
+    const users = ['hakan', 'utku', 'mustafa', 'bugra', 'umitefe', 'mert', 'abdulkahhar'].map((u) => `${u}@sektech.com`);
+    const all = [...users, ...users].map((email) => login(app, 'Password123!', email));
+    const statuses = (await Promise.all(all)).map((r) => r.status);
+    expect(statuses).toEqual(Array(users.length * 2).fill(200));
     expect((await login(app, 'Password123!')).status).toBe(200);
   });
 
@@ -66,6 +69,27 @@ describe('Giriş deneme sınırı (SRS 4.2 · IP + e-posta başına 5 başarıs�
       expect((await request(app).post('/api/auth/login').send({ email: 'gecersiz' })).status).toBe(400);
     }
     expect((await login(app, 'Password123!')).status).toBe(200);
+  });
+
+  // R-AUTH-09 (#164): sınır, sayaç artmadan önce kontrol edilirse aynı anda gelen yanlış parolaların hepsi
+  // değerlendirilir ve kaba kuvvet koruması delinir. Devam eden istekler de sayılmalı.
+  test('tek hesaba eşzamanlı yanlış parolalar sınırı aşamaz: en fazla 5 değerlendirilir (#164)', async () => {
+    const app = createApp();
+    const statuses = (await Promise.all(Array.from({ length: 20 }, () => login(app, 'Yanlis123!')))).map((r) => r.status);
+    expect(statuses.filter((s) => s === 401).length).toBeLessThanOrEqual(5);
+    expect(statuses.filter((s) => s === 429).length).toBeGreaterThanOrEqual(15);
+    expect((await login(app, 'Password123!')).status).toBe(429); // hesap kilitli
+  });
+
+  // R-AUTH-10 (#165): okul ağı — aynı dış IP'den bir sınıf birkaç kez yanlış yazınca, hiç hata yapmamış
+  // kullanıcı varsayılan ayarlarla kilitlenmemeli.
+  test("paylaşılan IP'de 30 kişi × 2 hata, hata yapmamış kullanıcıyı kilitlemez (#165)", async () => {
+    const app = createApp();
+    for (let round = 0; round < 2; round += 1) {
+      const r = await Promise.all(Array.from({ length: 30 }, (_, i) => login(app, 'Yanlis123!', `ogrenci${i}@sektech.com`)));
+      expect(r.every((x) => x.status === 401)).toBe(true);
+    }
+    expect((await login(app, 'Password123!', 'utku@sektech.com')).status).toBe(200);
   });
 
   test('pencere süresi dolunca tekrar denenebilir', async () => {
