@@ -38,7 +38,14 @@ Firefox/sunum manuel kontrolü (#69) tamamlanınca Perşembe 3 Aralık'ta #68'de
 **Güncelleme (1 Aralık, Utku):** *Koşullu uygun, ek koşul:* #164 (Kritik) düzeltilip yeniden test edilmeden RC verilemez.
 #158 ile gelen giriş sınırlayıcı, aynı hesaba eşzamanlı gönderilen yanlış parolaları sınırlamıyor (100 / 100 değerlendirildi).
 Bulgu #158 incelemesinde (29 Kas) ölçülmüştü, ama inceleme yorumu PR birleşmeden gönderilemedi. 1 Aralık'ta develop `0e188c7` üzerinde yeniden doğrulandı.
-Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak), Mustafa'da. #165 (Orta, IP tavanı) için karar §6.3'te.
+Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak). #165 (Orta, IP tavanı) için karar §6.3'te.
+
+**Güncelleme (2 Aralık, Utku):** Düzeltme #166'da (Utku yazdı), inceleme bekliyor; **#164 ve #165 hâlâ açık, RC koşulu sürüyor.**
+Kendi gözden geçirmemde #166'nın ilk hâlinde bir eksik çıktı: farklı hesaplara eşzamanlı deneme IP tavanını aşabiliyordu (tavan 50 iken 200/200). İkinci commit'te düzeltildi (50/200), testi eklendi.
+
+**RC öncesi birleşik deneme (2 Aralık):** develop `0e188c7` + #161 + #162 + #163 + #166 + #152, yerelde geçici dalda birleştirildi. Çakışma yok.
+Sunucu 289 geçti, 7 todo (18 dosya) · istemci 104/104 · E2E yerelde 24/24, staging'de 24/24 · staging betiği 4/4 adım.
+Performans: tüm uç noktalar p95 ≤ 8 ms (rapor uçları 3,9 ms), giriş 67,8 ms. **Bu RC koşusu değildir;** PR'lar develop'a girince RC commit'inde tekrarlanır. VT volume'ü sıfırlanmadan koşuldu.
 
 ## 2. Kapsam ve ortam
 
@@ -50,7 +57,7 @@ Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak), Mustafa'
 | CI (GitHub Actions) | ⏳ RC commit | Birim, API, istemci bileşen, Docker Compose smoke, E2E |
 | Yerel (Docker Compose, Windows 11) | develop `cfb6e0c` (25 Kasım, RC öncesi) · RC ⏳ | Tüm otomatik katmanlar, kapsam, performans |
 | Yerel (Linux, PostgreSQL 16 + Node 22, Docker'sız; compose ile aynı SQL sırası) | develop `4ef9b63` (30 Kasım, RC öncesi son koşu) | Tüm otomatik katmanlar, sunucu kapsamı, performans |
-| Staging (`docker-compose.staging.yml`) | ⏳ | Manuel regresyon (§7 maddeleri), UAT |
+| Staging (`docker-compose.staging.yml`) | #162 dalı (1 Ara), birleşik deneme (2 Ara) · RC ⏳ | Smoke, E2E ✅ · manuel regresyon ve UAT ⏳ (#69) |
 | Yayın (production) | ⏳ | Smoke |
 
 **Tarayıcılar:** Chrome ⏳, Firefox ⏳ · **Ekranlar:** 1920×1080 ⏳, 1366×768 ⏳, tablet 768 px ⏳
@@ -241,8 +248,8 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | 30 Kas | 7 gün | #154 (ara düzeltme) + #158 (IP + e-posta anahtarı) | R-AUTH-08, `rateLimit.api.test.js` |
 | #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | 28 Kas | 3 gün | #138 | R-M-02 (manuel) |
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
-| #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | ⏳ | ⏳ (tek hesaba eşzamanlı yanlış parola testi) |
-| #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | ⏳ | ⏳ |
+| #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-09 (#166) |
+| #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-10 (#166) |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
 
 **Özet (30 Kas):** 8 hatanın 8'i kapandı. **1 Ara:** #158'in getirdiği iki gerileme (#164 Kritik, #165 Orta) açık. Ortalama kapanma süresi 2,4 gün. 8 hatanın 7'si için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
@@ -253,7 +260,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | # | Önem | Karar (düzelt / ertele / kabul et) | Gerekçe | Karar veren |
 |---|---|---|---|---|
 | #146 | Orta | Düzeltildi (kapandı) | 29 Kas kararı: önce ara düzeltme (#154, kalıcı 15 dk kilidi kaldırır), sonra tam çözüm. İkisi de 30 Kas'ta develop'a girdi: #158 sayacı IP + e-posta anahtarıyla tutuyor ve yalnız 401 yanıtlarını sayıyor, böylece aynı ağdan eşzamanlı doğru girişler birbirini etkilemiyor | Hakan (29 Kas karar, 30 Kas kapanış) |
-| #164 | Kritik | Düzelt (RC öncesi) | Güvenlik açığı; RC çıkış kriteri gereği açıkken RC verilemez. Düzeltme küçük, Mustafa'da. Yeniden test: Utku | ⏳ Hakan |
+| #164 | Kritik | Düzelt (RC öncesi) · öneri | Güvenlik açığı; RC çıkış kriteri gereği açıkken RC verilemez. Düzeltme #166 (Utku), inceleme: Mustafa. Yazan ve test eden aynı kişi olduğu için bağımsız inceleme gerekli | ⏳ Hakan |
 | #165 | Orta | ⏳ (öneri: düzelt, varsayılan tavanı yükselt) | Sunum riski (okul ağı). Geçici çözüm: `LOGIN_RATE_MAX_FAILURES_PER_IP` yükseltilir | ⏳ Hakan |
 
 30 Kasım'da açık hata kalmamıştı. 1 Aralık'ta #158'den gelen iki gerileme açıldı.
