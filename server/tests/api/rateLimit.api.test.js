@@ -81,6 +81,16 @@ describe('Giriş deneme sınırı (SRS 4.2 · IP + e-posta başına 5 başarıs�
     expect((await login(app, 'Password123!')).status).toBe(429); // hesap kilitli
   });
 
+  // R-AUTH-09 (#164): parola püskürtme — farklı hesaplara eşzamanlı deneme IP tavanını aşamaz
+  test('farklı hesaplara eşzamanlı yanlış parolalar IP tavanını aşamaz (#164)', async () => {
+    const app = createApp({ loginRateLimit: { maxFailuresPerIp: 5 } });
+    const res = await Promise.all(Array.from({ length: 20 }, (_, i) => login(app, 'Yanlis123!', `puskurtme${i}@sektech.com`)));
+    expect(res.filter((r) => r.status === 401).length).toBeLessThanOrEqual(5);
+    const limited = res.filter((r) => r.status === 429);
+    expect(limited.length).toBeGreaterThanOrEqual(15);
+    expect(limited.every((r) => Number(r.headers['retry-after']) >= 1)).toBe(true);
+  });
+
   // R-AUTH-10 (#165): okul ağı — aynı dış IP'den bir sınıf birkaç kez yanlış yazınca, hiç hata yapmamış
   // kullanıcı varsayılan ayarlarla kilitlenmemeli.
   test("paylaşılan IP'de 30 kişi × 2 hata, hata yapmamış kullanıcıyı kilitlemez (#165)", async () => {

@@ -13,7 +13,7 @@ const config = require('../config');
  * - Sınır aşılınca doğru parola da pencere bitene kadar 429 alır (kaba kuvvet koruması).
  *   Yanıtta `Retry-After` (saniye) başlığı döner.
  *
- * - Devam eden istekler de sayılır (#164): bir hesap için `sayaç + yanıtı bekleyen istek` sınıra
+ * - Devam eden istekler de sayılır (#164), hem hesap hem IP tavanı için: bir hesap için `sayaç + yanıtı bekleyen istek` sınıra
  *   ulaşınca yeni istek 429 alır. Böylece aynı hesaba aynı anda gönderilen yanlış parolalar sınırı
  *   aşamaz. Farklı kullanıcıların anahtarı ayrı olduğu için okul ağında eşzamanlı girişler etkilenmez;
  *   yalnız aynı hesaba aynı anda 6. istek 429 alır.
@@ -64,12 +64,16 @@ function createLoginRateLimit(options = {}) {
     const account = active(accountKey, now);
     const ipEntry = active(ipKey, now);
     const pending = inFlight.get(accountKey) || 0;
+    const pendingIp = inFlight.get(ipKey) || 0;
     const blocked =
       (account && account.count >= maxFailures && account) ||
       (ipEntry && ipEntry.count >= maxFailuresPerIp && ipEntry) ||
       null;
     // Sayaç dolmadı ama yanıtı bekleyen isteklerle birlikte sınıra ulaşıldı: kısa süre sonra tekrar denenebilir
-    const busy = !blocked && (account ? account.count : 0) + pending >= maxFailures;
+    const busy =
+      !blocked &&
+      ((account ? account.count : 0) + pending >= maxFailures ||
+        (ipEntry ? ipEntry.count : 0) + pendingIp >= maxFailuresPerIp);
 
     if (blocked || busy) {
       const retryAfter = blocked ? Math.ceil((blocked.resetAt - now) / 1000) : 1;
@@ -77,19 +81,24 @@ function createLoginRateLimit(options = {}) {
       return res.status(429).json({
         error: {
           code: 'TOO_MANY_REQUESTS',
-          message: `Çok fazla başarısız giriş denemesi. Lütfen ${Math.ceil(windowMs / 60000)} dakika sonra tekrar deneyin.`,
+          message: blocked
+            ? `Çok fazla başarısız giriş denemesi. Lütfen ${Math.ceil(windowMs / 60000)} dakika sonra tekrar deneyin.`
+            : 'Aynı anda çok fazla giriş isteği gönderildi. Lütfen birkaç saniye sonra tekrar deneyin.',
         },
       });
     }
 
     inFlight.set(accountKey, pending + 1);
+    inFlight.set(ipKey, pendingIp + 1);
     let settled = false;
     const settle = () => {
       if (settled) return; // 'finish' ardından 'close' da gelir
       settled = true;
-      const left = (inFlight.get(accountKey) || 1) - 1;
-      if (left > 0) inFlight.set(accountKey, left);
-      else inFlight.delete(accountKey);
+      for (const key of [accountKey, ipKey]) {
+        const left = (inFlight.get(key) || 1) - 1;
+        if (left > 0) inFlight.set(key, left);
+        else inFlight.delete(key);
+      }
       if (res.statusCode !== 401) return;
       const t = Date.now();
       recordFailure(accountKey, t);
