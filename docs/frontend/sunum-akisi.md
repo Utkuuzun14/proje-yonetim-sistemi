@@ -33,17 +33,18 @@ Demo betiği `database/demo-veri.sql`, aynı adlı “Etkinlik Sitesi” projesi
 
 ## Ekran görüntüsü teslim listesi
 
-RC üzerinde 1440 px masaüstü ve 390 px mobil genişlikte, kişisel bilgi içermeyen demo verisi kullan. Her dosyanın yanına sürüm, tarih, genişlik ve rolü kaydet. Bu turda görüntü alınmadı.
+Görüntüler 3 Aralık 2026’da yerel Docker prova ortamında güncel develop sürümünden (commit `8f431dc`) alındı. Kayıt sırasında RC etiketi yayımlanmamıştı. Masaüstü 1440 px, mobil 390 px genişlikte çekildi. Proje, görev ve rapor verileri demo ortamına aittir.
 
-| Dosya adı önerisi | Görünüm | Durum |
+| Ekran | Görsel | Oturum |
 | --- | --- | --- |
-| `01-giris-desktop.png` / `01-giris-mobile.png` | Giriş etiketleri ve doğrulama | Bekliyor |
-| `02-projeler-desktop.png` | Gerçek proje listesi | Bekliyor |
-| `03-kanban-desktop.png` / `03-kanban-mobile.png` | Dolu pano, durum seçimi | Bekliyor |
-| `04-gorev-gecmisi.png` | Görev, yorum ve geçmiş | Bekliyor |
-| `05-takvim.png` / `06-gantt.png` | Tarihli görev ve çizelge | Bekliyor |
-| `07-dosyalar.png` | Proje adı, kalıcı dosya ve görev ilişkisi | Bekliyor |
-| `08-raporlar-desktop.png` / `08-raporlar-mobile.png` | Üç rapor, kişi tablosu, tarih sonucu | #150/#151 sonrası |
+| Giriş ve boş form doğrulaması | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/01-giris-desktop.png) · [Mobil](ekran-goruntuleri/prova-2026-12-03/01-giris-mobile.png) | Oturum açılmadı |
+| Proje listesi | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/02-projeler-desktop.png) | Yönetici |
+| Kanban ve durum seçimi | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/03-kanban-desktop.png) · [Mobil](ekran-goruntuleri/prova-2026-12-03/03-kanban-mobile.png) | Masaüstünde yönetici, mobilde ekip üyesi |
+| Görev ayrıntısı, yorumlar ve durum geçmişi | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/04-gorev-gecmisi.png) | Yönetici |
+| Kasım 2026 görev takvimi | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/05-takvim.png) | Yönetici |
+| Gantt zaman çizelgesi | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/06-gantt.png) | Yönetici |
+| Proje dosyaları ve prova PDF’i | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/07-dosyalar.png) | Yönetici |
+| Proje ilerlemesi, kişi tablosu ve tarih sonucu | [Masaüstü](ekran-goruntuleri/prova-2026-12-03/08-raporlar-desktop.png) · [Mobil](ekran-goruntuleri/prova-2026-12-03/08-raporlar-mobile.png) | Masaüstünde yönetici, mobilde ekip üyesi |
 
 ## Prova ve manuel kabul kaydı
 
