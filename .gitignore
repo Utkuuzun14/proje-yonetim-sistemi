@@ -31,3 +31,8 @@ Thumbs.db
 # Playwright
 test-results/
 playwright-report/
+
+# Yedek demo ortamı (scripts/yedek-demo.ps1, #80)
+.yedek-demo.pids
+.yedek-demo-log/
+server/uploads-demo/
