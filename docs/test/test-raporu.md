@@ -28,7 +28,7 @@
 | Kritik ve Yüksek önemde açık hata yok | ❌ (1 Ara: **#164 Kritik açık**; 30 Kas sayımında 0 idi) | §6 |
 | Orta önemdeki açık hatalar için karar verilmiş | ⏳ (#146 kapandı · #165 açık, karar bekliyor) | §6.3 |
 | Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ (391/391) · Manuel: Chrome ✅, Firefox ve R-M-04 ⏳ (#69) | §3, §4 |
-| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ (1 Ara, #162 dalı; develop'ta tekrar ⏳) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
+| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ (3 Ara, develop `c9644b1`; RC commit'i ⏳) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
 | Temel performans ölçüldü | ✅ (rapor uç noktaları dahil, tüm p95 < 10 ms, giriş 113 ms) | §5.2 |
 | Sistem yayın ortamında çalışıyor (Buğra) | ⏳ (#73) | §5.1 |
 
@@ -157,7 +157,9 @@ Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasın�
 | S-06 | Rapor ekranı açılır, sayılar seed ile tutarlı | ✅ (30 Kas, develop; E2E R-01…R-05 · demo verisi #159: 10 görev, %40, 3 geciken) | ✅ demo verisi 10 / %40 / 3 (betik + E2E R-01…R-05) | ⏳ |
 | S-07 | Swagger `/api/docs` açılır | ✅ | ✅ (`127.0.0.1:5001/api/docs`, yalnız yerelden) | ⏳ |
 
-Staging sütunu: 1 Aralık, #162 dalı (`4799772`, henüz birleşmedi) yerelde `scripts/staging-deploy.sh` ile kuruldu (Docker Compose, Windows 11). Betiğin 4 adımı (kapsayıcılar, nginx → API, giriş, demo raporu, port güvenliği: API ve VT yalnız `127.0.0.1`) ✅. Ardından tüm E2E takımı staging arayüzüne (`:3001`) karşı koşuldu: **24/24**. SPA derin bağlantısı 200. Geri yükleme provası #162'nin CI işinde koşuldu (32 sn, veri birebir). #162 birleşince develop üzerinde tekrarlanacak.
+Staging sütunu: 1 Aralık, #162 dalı (`4799772`, henüz birleşmedi) yerelde `scripts/staging-deploy.sh` ile kuruldu (Docker Compose, Windows 11). Betiğin 4 adımı (kapsayıcılar, nginx → API, giriş, demo raporu, port güvenliği: API ve VT yalnız `127.0.0.1`) ✅. Ardından tüm E2E takımı staging arayüzüne (`:3001`) karşı koşuldu: **24/24**. SPA derin bağlantısı 200. Geri yükleme provası #162'nin CI işinde koşuldu (32 sn, veri birebir).
+
+**3 Aralık tekrarı:** #162 birleştikten sonra develop `c9644b1` ile yerel staging yeniden kuruldu: betik 4/4 adım, E2E 24/24, Swagger 200. VT volume'ü sıfırlanmadı. #161 ve #166 bu commit'te yok; RC commit'inde tekrarlanacak.
 
 ### 5.2 Temel performans
 
