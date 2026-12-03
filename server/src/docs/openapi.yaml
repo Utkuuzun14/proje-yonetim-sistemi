@@ -1,19 +1,26 @@
 openapi: 3.0.3
 info:
   title: SEK TECH Proje Yönetim Sistemi API
-  version: 0.5.0
+  version: 1.0.0
   description: |
-    API sözleşmesi **v0.5** (kart #30), kimlik doğrulama API'si (kart #37), RBAC ve proje API'si (kart #44), görev ve yorum API'si (kart #51), dosya API'si (kart #58), rapor API'si (kart #65).
+    **API dokümanı v1** (kart #72, M5 sürüm adayı). Sözleşme v0.5 (#30) üzerine auth (#37), RBAC ve proje (#44),
+    görev ve yorum (#51), dosya (#58) ve rapor (#65) API'leri eklenerek tamamlandı. Tüm uç noktalar **uygulandı**;
+    taslak uç nokta kalmadı. Uygulamadaki rotalarla birebir uyumu `server/tests/unit/openapi.test.js` denetler.
 
     - Tüm yanıtlar JSON. Başarılı yanıt `{ "data": ... }`, hata yanıtı `{ "error": { "code", "message", "details?" } }`.
-    - Kimlik doğrulama: `POST /api/auth/login` ile alınan token `Authorization: Bearer <token>` başlığında gönderilir.
+      Hata kodlarının listesi `Error` şemasında ve `docs/backend/api-sozlesmesi.md` §1'dedir.
+    - Kimlik doğrulama: `POST /api/auth/login` ile alınan token (JWT, HS256, 8 saat) `Authorization: Bearer <token>`
+      başlığında gönderilir. Geçersiz, süresi dolmuş ya da başka algoritmayla imzalanmış token → 401.
     - Yetki (RBAC, #44): rol izinleri `roles.permissions` alanından her istekte okunur; yetkisiz işlem → 403 `FORBIDDEN`.
-    - **Uygulanan** uç noktalar: `Health`, `Auth`, `Users`, `Projects`, `Tasks`, `Comments`, `Files`, `Reports`. Diğer etiketlerdeki uç noktalar sözleşme taslağıdır
-      (`x-durum: planlandı`), ilgili sprint'te uygulanacak ve Sprint 2 sonunda (Hakan, #33) dondurulacaktır.
+      Üyesi olunmayan projenin görev/rapor uçları 404, dosya uçları 403 döner (varlık sızdırılmaz).
+    - Girdi doğrulama: gövde en fazla 1 MB JSON; kimlikler 1 – 2147483647 arası tam sayı; tarihler `YYYY-AA-GG`,
+      takvimde var olan gün ve 0001 – 9999 yılları arası. Bozuk URL kodlaması → 400 `BAD_REQUEST`.
     - Seed kullanıcıları: `hakan@sektech.com` (Yönetici), `utku@sektech.com` (Ekip Üyesi) … parola `Password123!`.
 servers:
   - url: http://localhost:5000
-    description: Yerel geliştirme
+    description: Yerel geliştirme (docker compose up)
+  - url: http://localhost:5001
+    description: Staging (docker-compose.staging.yml, #73)
 tags:
   - name: Health
   - name: Auth
@@ -283,6 +290,7 @@ paths:
       security: [{ bearerAuth: [] }]
       responses:
         '204': { description: Silindi }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -395,6 +403,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /api/tasks/{id}:
     parameters: [{ $ref: '#/components/parameters/Id' }]
@@ -426,12 +435,14 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
     delete:
       tags: [Tasks]
       summary: Görevi sil (Yönetici) — yorumları ve durum geçmişi birlikte silinir
       security: [{ bearerAuth: [] }]
       responses:
         '204': { description: Silindi }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -454,6 +465,7 @@ paths:
                 type: object
                 properties:
                   data: { type: array, items: { $ref: '#/components/schemas/TaskHistory' } }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -472,6 +484,7 @@ paths:
                 type: object
                 properties:
                   data: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+        '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
     post:
@@ -723,7 +736,7 @@ components:
       properties:
         name: { type: string, minLength: 1, maxLength: 150 }
         description: { type: string, nullable: true, maxLength: 5000, description: Boş metin null sayılır }
-        start_date: { type: string, format: date, nullable: true, description: 'YYYY-AA-GG; boş metin null sayılır' }
+        start_date: { type: string, format: date, nullable: true, description: 'YYYY-AA-GG (yıl 0001–9999); boş metin null sayılır' }
         end_date: { type: string, format: date, nullable: true, description: start_date'ten önce olamaz }
     ProjectUpdateInput:
       type: object
@@ -766,7 +779,7 @@ components:
         priority: { allOf: [{ $ref: '#/components/schemas/TaskPriority' }], default: Medium }
         type: { allOf: [{ $ref: '#/components/schemas/TaskType' }], default: Task }
         assignee_id: { type: integer, nullable: true, description: 'Proje üyesi olmalı. Ekip Üyesi yalnız kendi kimliğini gönderebilir; gönderilmezse görev kendisine atanır.' }
-        start_date: { type: string, format: date, nullable: true, description: 'YYYY-AA-GG; boş metin null sayılır' }
+        start_date: { type: string, format: date, nullable: true, description: 'YYYY-AA-GG (yıl 0001–9999); boş metin null sayılır' }
         end_date: { type: string, format: date, nullable: true, description: 'start_date tarihinden önce olamaz' }
     TaskUpdateInput:
       type: object
@@ -817,7 +830,22 @@ components:
           type: object
           required: [code, message]
           properties:
-            code: { type: string, example: VALIDATION_ERROR }
+            code:
+              type: string
+              example: VALIDATION_ERROR
+              enum:
+                - VALIDATION_ERROR
+                - INVALID_JSON
+                - BAD_REQUEST
+                - UNAUTHORIZED
+                - FORBIDDEN
+                - NOT_FOUND
+                - CONFLICT
+                - PAYLOAD_TOO_LARGE
+                - UNSUPPORTED_MEDIA_TYPE
+                - TOO_MANY_REQUESTS
+                - INTERNAL_ERROR
+                - SERVICE_UNAVAILABLE
             message: { type: string, example: Gönderilen veriler geçersiz. }
             details:
               type: array
@@ -861,10 +889,10 @@ components:
         completed: { type: integer, example: 2 }
   responses:
     ValidationError:
-      description: Doğrulama hatası (VALIDATION_ERROR / INVALID_JSON)
+      description: Girdi geçersiz — alan doğrulaması (VALIDATION_ERROR, `details` alan bazlı), bozuk JSON gövde (INVALID_JSON) veya bozuk URL kodlaması (BAD_REQUEST)
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     Unauthorized:
-      description: Kimlik doğrulaması yok veya geçersiz (UNAUTHORIZED)
+      description: Kimlik doğrulaması yok veya geçersiz (UNAUTHORIZED) — token yok, süresi dolmuş, imzası/algoritması geçersiz ya da kullanıcı silinmiş
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     Forbidden:
       description: Yetki yok (FORBIDDEN)
@@ -873,7 +901,7 @@ components:
       description: Bulunamadı (NOT_FOUND)
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     Conflict:
-      description: Çakışma (CONFLICT)
+      description: Çakışma (CONFLICT) — tekil alan zaten var ya da ilişkili kayıt (proje, görev, kullanıcı) istek sürerken silindi
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
     PayloadTooLarge:
       description: İstek gövdesi 1 MB (JSON) veya yüklenen dosya 10 MB sınırını aşıyor (PAYLOAD_TOO_LARGE)

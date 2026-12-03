@@ -1,12 +1,13 @@
 'use strict';
 const { z } = require('zod');
+const { hasValidYear } = require('../../utils/isoDate');
 
 const FORMAT = 'Tarih YYYY-AA-GG biçiminde olmalıdır.';
 
-/** 'YYYY-AA-GG' takvimde gerçekten var mı (2026-02-30 → hayır)? */
+/** 'YYYY-AA-GG' takvimde gerçekten var mı (2026-02-30 → hayır)? 0000 yılını VT tanımaz (#72). */
 const isRealDate = (s) => {
   const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  return hasValidYear(s) && !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 };
 
 const day = (field) =>
