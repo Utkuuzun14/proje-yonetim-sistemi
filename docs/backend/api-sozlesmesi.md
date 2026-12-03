@@ -51,7 +51,7 @@ alanlarının altına yazılır.
 - Sonraki isteklerde: `Authorization: Bearer <token>` (JWT, 8 saat)
 - Token içeriği: `sub` (kullanıcı id), `role` (`Yönetici` | `Ekip Üyesi`)
 - Parola kuralı (SRS FR-01): en az 8 karakter; büyük harf, küçük harf, rakam ve özel karakter. Özet: bcrypt, maliyet 12.
-- Giriş deneme sınırı (SRS 4.2, #146): yalnız 401 sayılır. Aynı IP + e-posta için 15 dakikada 5 başarısız deneme → 429; aynı IP'nin tüm e-postalar için toplamı en fazla 50. Aynı ağı paylaşan kullanıcılar ve eşzamanlı doğru girişler birbirini kilitlemez.
+- Giriş deneme sınırı (SRS 4.2, #146): yalnız 401 sayılır. Aynı IP + e-posta için 15 dakikada 5 başarısız deneme → 429; aynı IP'nin tüm e-postalar için toplamı en fazla 500. Yanıtı bekleyen istekler de sayılır (#164): aynı hesaba aynı anda 6. istek kısa süreli 429 alır (`Retry-After: 1`). Aynı ağdaki farklı kullanıcıların girişleri birbirini kilitlemez.
 - **Açık karar (SRS FR-02):** SRS 1 saatlik access + 7 günlük refresh token istiyor; şu an 8 saatlik tek token var. Ön yüzle birlikte karar verilecek.
 
 ## 3. Yetkilendirme (RBAC, #44)
