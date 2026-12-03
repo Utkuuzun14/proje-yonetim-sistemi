@@ -480,3 +480,72 @@ Prodüksiyon ve Staging ortamlarında veri güvenliğini sağlamak, sunum önces
   docker exec -i sektech-db psql -U admin -d sektech < database/migrations/004_raporlama_indeksleri.sql
   ```
 - Sorgular rapor sözleşmesine (#144) göre yazıldı. Rapor API'si (#65) develop'a girdi; tam doğrulama #144'teki rapor doğruluk testleri develop'a girince yapılacak.
+
+---
+
+## 9. Sprint 7: Staging Dağıtımı ve Yedekten Geri Yükleme Provası (Issue #73)
+
+> Bu bölüm ve ilgili değişiklikler, kartın sahibi **Buğra Durmuş**'un yerine geçici olarak **Mustafa Şahin** tarafından hazırlanmıştır.
+
+### 9.1 Staging yapılandırması düzeltmeleri (`docker-compose.staging.yml`)
+
+| Sorun | Etki | Düzeltme |
+|---|---|---|
+| Arayüzün nginx'i `/api` isteklerini `server:5000`'e yollar; staging'de servisin adı `staging-server` | nginx başlarken `server` adını çözemez, staging arayüzü API'ye ulaşamaz | `staging-server`'a `server` ağ takma adı (`aliases: [server]`) |
+| `TRUST_PROXY=true` iken API portu (5001) tüm arayüzlere açık | `X-Forwarded-For` uydurularak giriş deneme sınırı aşılabilir (#73 yorumu, PR #93) | API `127.0.0.1:5001`, VT `127.0.0.1:5434`; dışarı açık tek port arayüz (3001) |
+| `CORS_ORIGIN` tanımsız (varsayılan `*`) | Her kaynaktan tarayıcı isteği | `STAGING_CORS_ORIGIN`, varsayılan `http://localhost:3001` |
+| Parola ve JWT anahtarı dosyaya gömülü | Gerçek yayında değiştirilemez | `STAGING_DB_PASSWORD`, `STAGING_JWT_SECRET` ortam değişkenleri (varsayılanlar korunur, tek komut kurulum bozulmaz) |
+| Arayüz, API sağlıklı olmadan başlayabiliyordu | İlk isteklerde 502 | `depends_on: condition: service_healthy` |
+
+### 9.2 Dağıtım (`scripts/staging-deploy.sh`, `scripts/staging-deploy.ps1`)
+
+```bash
+./scripts/staging-deploy.sh          # Windows: .\scripts\staging-deploy.ps1
+```
+
+1. Konteynerleri kurar ve sağlıklı olmalarını bekler.
+2. API'yi doğrudan (`127.0.0.1:5001/api/health`) ve **arayüzün nginx vekili üzerinden** (`localhost:3001/api/health`) doğrular; seed kullanıcısıyla nginx üzerinden giriş yapar.
+3. Demo verisinin son halini (`database/demo-veri.sql`, #159: "Etkinlik Sitesi") yükler ve rapor API'sinden **10 görev / %40 / 3 geciken** sonucunu denetler. Tarihler `CURRENT_DATE`'e göre yazıldığı için betik sunum sabahı yeniden çalıştırılmalıdır.
+4. API ve VT portlarının yalnız `127.0.0.1`'e bağlı olduğunu denetler.
+
+### 9.3 Geri yükleme provası (`scripts/staging-restore-rehearsal.sh`)
+
+Senaryo: sunum günü demo projesi yanlışlıkla silindi.
+
+| Adım | İşlem |
+|---|---|
+| 1 | Demo projesine bir PDF yüklenir (dosya diskte de yedeklensin diye) |
+| 2 | **Yedek:** `pg_dump --clean --if-exists` (VT) + `/app/uploads` (tar). 7 tablonun satır sayısı ve içerik özeti (md5) kaydedilir |
+| 3 | **Kaza:** demo projesi API'den silinir (görevler, geçmiş, yorumlar, dosya kayıtları CASCADE ile gider), yüklenen dosyalar diskten silinir. Raporun 404 döndüğü doğrulanır |
+| 4 | **Geri yükleme:** API durdurulur (yazma olmasın) → VT geri yüklenir → API başlatılıp sağlıklı olması beklenir → dosyalar geri konur |
+| 5 | **Doğrulama:** 7 tablonun sayıları ve özetleri yedekle **birebir aynı**; rapor yine 10 / %40 / 3; dosya indirilir ve md5'i yüklenenle aynı |
+
+### 9.4 Prova sonucu (30 Kasım 2026)
+
+Prova, `.github/workflows/staging.yml` iş akışıyla temiz bir Ubuntu 24.04 makinesinde (GitHub Actions) koşturuldu. Log, her koşuda `staging-prova-log` adlı artifact olarak 30 gün saklanır.
+
+| Kontrol | Sonuç |
+|---|---|
+| Konteynerler (VT, API, arayüz) sağlıklı | ✅ |
+| Arayüz → nginx → API, giriş | ✅ |
+| Demo verisi: 10 görev, %40, 3 geciken | ✅ |
+| API ve VT yalnız 127.0.0.1 | ✅ |
+| VT yedeği | ✅ 40 KB |
+| Kaza sonrası proje yok, rapor 404 | ✅ |
+| Geri yükleme süresi (API durdurma → VT → API ayakta → dosyalar) | ✅ **33 sn** |
+| 7 tablo birebir aynı, rapor aynı, dosya içeriği aynı | ✅ |
+
+İş akışı `server/`, `client/`, `database/` veya staging dosyaları değişen her PR'da ve develop/main'e her push'ta yeniden çalışır. Böylece staging kurulumu ve geri yükleme yöntemi kod dondurmaya (3 Aralık) kadar sürekli sınanır.
+
+### 9.5 Sunum günü kısa yol
+
+```bash
+# Sabah: kur + demo verisini bugünün tarihine göre tazele
+./scripts/staging-deploy.sh
+
+# Sunum öncesi yedek (database/backups/ altına)
+DB_PORT=5434 DB_USER=staging_admin DB_NAME=sektech_staging PGPASSWORD='staging_password_2026!' ./scripts/backup.sh
+
+# Prova sonrası demo sayılarını sıfırla (yalnız "Etkinlik Sitesi" projesine dokunur)
+docker exec -i sektech-staging-db psql -U staging_admin -d sektech_staging -v ON_ERROR_STOP=1 < database/demo-veri.sql
+```
