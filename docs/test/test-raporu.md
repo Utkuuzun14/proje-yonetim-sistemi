@@ -226,7 +226,7 @@ Sonuç: tüm ölçümler p95 < 1000 ms; rapor uç noktaları TS-RPR-05'i (< 1 sn
 
 ## 6. Hata istatistikleri
 
-Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 1 Aralık 2026 · RC sayımı ⏳
+Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 4 Aralık 2026 · RC sayımı ⏳
 
 ### 6.1 Önem ve duruma göre
 
@@ -235,8 +235,8 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | Kritik | 1 | 0 | 1 (#164) |
 | Yüksek | 2 | 2 | 0 |
 | Orta | 4 | 3 | 1 (#165) |
-| Düşük | 3 | 3 | 0 |
-| **Toplam** | **10** | **8** | **2** |
+| Düşük | 4 | 3 | 1 (#171) |
+| **Toplam** | **11** | **8** | **3** |
 
 ### 6.2 Hata listesi
 
@@ -252,6 +252,7 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
 | #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-09 (#166) |
 | #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-10 (#166) |
+| #171 | Görev geçmişinde proje üyesi olmayan kişi "Kullanıcı #1" görünüyor (demo projesinde Hakan) | Düşük | Arayüz | #167 incelemesi (prova görüntüsü) | 4 Ara | | | ⏳ | ⏳ |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
 
 **Özet (30 Kas):** 8 hatanın 8'i kapandı. **1 Ara:** #158'in getirdiği iki gerileme (#164 Kritik, #165 Orta) açık. Ortalama kapanma süresi 2,4 gün. 8 hatanın 7'si için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
