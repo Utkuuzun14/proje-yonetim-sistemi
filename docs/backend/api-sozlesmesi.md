@@ -1,10 +1,11 @@
-# API Sözleşmesi — v0.5
+# API Sözleşmesi — v1.0
 
 | | |
 |---|---|
-| Kart | #30 (iskelet + sözleşme) · #37 (auth API) · #44 (RBAC + proje API) |
-| Makine tarafından okunur hali | `server/src/docs/openapi.yaml` · çalışırken **http://localhost:5000/api/docs** |
-| Dondurma | Sprint 2 sonunda Hakan tarafından (#33). Sonraki değişiklikler PR açıklamasında belirtilir. |
+| Kart | #30 (iskelet + sözleşme v0.5) · #37 (auth) · #44 (RBAC + proje) · #51 (görev/yorum) · #58 (dosya) · #65 (rapor) · **#72 (v1.0, stabilizasyon)** |
+| Makine tarafından okunur hali | `server/src/docs/openapi.yaml` (sürüm 1.0.0) · çalışırken **http://localhost:5000/api/docs**, JSON: `/api/openapi.json` |
+| Uyum denetimi | `server/tests/unit/openapi.test.js`: uygulamadaki her rota dokümanda, dokümandaki her rota uygulamada olmalı |
+| Dondurma | v0.5: Sprint 2 sonunda Hakan (#33). v1.0: M5 sürüm adayı (#72); 21 uç noktanın hepsi uygulandı, taslak kalmadı. |
 
 ## 1. Ortak yanıt formatı
 
@@ -30,12 +31,14 @@ Hata:
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | Girdi doğrulaması başarısız (`details` alan bazlı) |
 | 400 | `INVALID_JSON` | İstek gövdesi bozuk JSON |
+| 400 | `BAD_REQUEST` | Adres okunamadı (ör. bozuk URL kodlaması `%E0%A4`) (#72) |
 | 401 | `UNAUTHORIZED` | Token yok, geçersiz, süresi dolmuş; yanlış e-posta/şifre |
 | 403 | `FORBIDDEN` | Giriş yapılmış ama rolün bu işlem için izni yok (RBAC, #44) |
 | 404 | `NOT_FOUND` | Kayıt veya uç nokta yok |
-| 409 | `CONFLICT` | Tekil alan çakışması (ör. kayıtlı e-posta) |
-| 413 | `PAYLOAD_TOO_LARGE` | İstek gövdesi 1 MB sınırını aşıyor |
-| 429 | `TOO_MANY_REQUESTS` | Aynı IP'den 15 dk içinde 5 başarısız giriş (SRS 4.2); `Retry-After` başlığı |
+| 409 | `CONFLICT` | Tekil alan çakışması (ör. kayıtlı e-posta) ya da ilişkili kayıt istek sürerken silindi (#72) |
+| 413 | `PAYLOAD_TOO_LARGE` | İstek gövdesi 1 MB (JSON) ya da yüklenen dosya 10 MB sınırını aşıyor |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Gövde UTF-8 dışı bir kodlamayla gönderildi |
+| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 50 başarısız giriş (SRS 4.2, #146); `Retry-After` başlığı |
 | 500 | `INTERNAL_ERROR` | Beklenmeyen hata — ayrıntı istemciye gönderilmez, sunucu loguna yazılır |
 | 503 | `SERVICE_UNAVAILABLE` | Veri tabanına ulaşılamıyor (`/api/health`) |
 
@@ -48,10 +51,10 @@ alanlarının altına yazılır.
 ## 2. Kimlik doğrulama
 
 - `POST /api/auth/login` → `{ data: { user, token } }`
-- Sonraki isteklerde: `Authorization: Bearer <token>` (JWT, 8 saat)
+- Sonraki isteklerde: `Authorization: Bearer <token>` (JWT, HS256, 8 saat). Başka algoritmayla imzalanmış (`alg: none` dahil) ya da `sub` değeri geçerli kimlik olmayan token → 401 (#72).
 - Token içeriği: `sub` (kullanıcı id), `role` (`Yönetici` | `Ekip Üyesi`)
 - Parola kuralı (SRS FR-01): en az 8 karakter; büyük harf, küçük harf, rakam ve özel karakter. Özet: bcrypt, maliyet 12.
-- Giriş deneme sınırı (SRS 4.2): IP başına 15 dakikada 5 başarısız deneme → 429.
+- Giriş deneme sınırı (SRS 4.2, #146): yalnız 401 sayılır. Aynı IP + e-posta için 15 dakikada 5 başarısız deneme → 429; aynı IP'nin tüm e-postalar için toplamı en fazla 500. Yanıtı bekleyen istekler de sayılır (#164): aynı hesaba aynı anda 6. istek kısa süreli 429 alır (`Retry-After: 1`). Aynı ağdaki farklı kullanıcıların girişleri birbirini kilitlemez.
 - **Açık karar (SRS FR-02):** SRS 1 saatlik access + 7 günlük refresh token istiyor; şu an 8 saatlik tek token var. Ön yüzle birlikte karar verilecek.
 
 ## 3. Yetkilendirme (RBAC, #44)
@@ -72,9 +75,22 @@ alanlarının altına yazılır.
   doğrulanır, uyuşmazsa 400. 10 MB üstü 413. Dosya diskte UUID anahtarla (`UPLOAD_DIR`) saklanır, statik olarak
   sunulmaz. Üye olmayan dosya uçlarında **403** alır (FR-14.2).
 
-## 4. Uç noktalar
+## 4. Girdi doğrulama ve güvenlik kontrolleri (#72)
 
-✅ uygulandı · 📝 sözleşme taslağı (uygulanacağı kart)
+| Kontrol | Kural |
+|---|---|
+| Gövde | En fazla 1 MB JSON; nesne olmayan gövde 400. Bilinmeyen alanlar yok sayılır. |
+| Kimlikler (`:id`, `userId`, `assignee_id`, `taskId`) | 1 – 2147483647 arası tam sayı; aksi 400. |
+| Tarihler | `YYYY-AA-GG`, takvimde var olan gün (`2026-02-30` → 400), yıl 0001 – 9999 (`0000-01-01` → 400). |
+| Metin alanları | Başta/sonda boşluk kırpılır; ad 150, açıklama/yorum 5000, e-posta 100 karakter sınırı. |
+| VT hataları | Doğrulamadan kaçan veri hatası (SQLSTATE 22xxx) 400, ilişkili kaydın arada silinmesi (23503) 409 döner; ayrıntı istemciye gönderilmez. |
+| Yetki | Her istekte rol izinleri VT'den okunur; üye olmayan proje kaynakları 404 (dosyalar 403). Yazar/sahip alanları istemciden alınmaz. |
+| Giriş | Yalnız 401 sayan, IP + e-posta anahtarlı deneme sınırı (§2). |
+| Dosya | Uzantı izin listesi + bayt imzası, UUID ile saklama, statik sunum yok (§3). |
+
+## 5. Uç noktalar
+
+✅ uygulandı (21/21)
 
 | Yöntem | Yol | Açıklama | Durum |
 |---|---|---|---|
@@ -96,12 +112,12 @@ alanlarının altına yazılır.
 | GET/POST | `/api/tasks/:id/comments` | Yorumlar, kronolojik / ekle (yazar sunucuda belirlenir) | ✅ #51 |
 | GET/POST | `/api/projects/:id/files` | Dosyalar (`?taskId=`) / yükle (multipart `file`, isteğe bağlı `task_id`; en fazla 10 MB) | ✅ #58 |
 | GET | `/api/files/:id/download` | İndir (yalnız proje üyeleri ve Yönetici, `attachment`) | ✅ #58 |
-| GET | `/api/projects/:id/reports/progress` | İlerleme % ve kişi bazlı | 📝 #65 |
-| GET | `/api/projects/:id/reports/periodic?period=` | Günlük/haftalık/aylık | 📝 #65 |
+| GET | `/api/projects/:id/reports/progress` | İlerleme %, durum dağılımı, geciken, kişi bazlı tamamlama (proje üyeleri ve Yönetici) | ✅ #65 |
+| GET | `/api/projects/:id/reports/range?from=&to=` | Tarih aralıklı ilerleme: oluşturulan / tamamlanan görev (iki uç dahil, YYYY-AA-GG; 14 Kasım kararıyla `periodic` yerine) | ✅ #65 |
 
 İstek/yanıt örnekleri ve şemalar için Swagger UI'a bakın.
 
-## 5. Örnek istekler
+## 6. Örnek istekler
 
 ```bash
 # Giriş

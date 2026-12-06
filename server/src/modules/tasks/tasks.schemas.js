@@ -1,5 +1,6 @@
 'use strict';
 const { z } = require('zod');
+const { isoDate } = require('../../utils/isoDate');
 const { datesInOrder, DATE_ORDER_MESSAGE } = require('../projects/projects.schemas');
 
 const TASK_STATUSES = ['To Do', 'In Progress', 'Done'];
@@ -11,7 +12,7 @@ const MAX_INT = 2147483647;
 const emptyToNull = (v) => (v === '' ? null : v);
 const oneOf = (values, label) => z.enum(values, { error: `${label} şunlardan biri olmalıdır: ${values.join(', ')}.` });
 
-const date = z.preprocess(emptyToNull, z.iso.date({ error: 'Tarih YYYY-AA-GG biçiminde olmalıdır.' }).nullable());
+const date = z.preprocess(emptyToNull, isoDate().nullable());
 const id = (message) => z.number({ error: message }).int(message).positive(message).max(MAX_INT, message);
 
 const fields = {
@@ -64,8 +65,8 @@ const listTasksQuery = z
     priority: fields.priority.optional(),
     type: fields.type.optional(),
     assigneeId: z.coerce.number({ error: 'assigneeId sayı olmalıdır.' }).pipe(id('Geçersiz kullanıcı kimliği (assigneeId).')).optional(),
-    from: z.iso.date({ error: 'from YYYY-AA-GG biçiminde olmalıdır.' }).optional(),
-    to: z.iso.date({ error: 'to YYYY-AA-GG biçiminde olmalıdır.' }).optional(),
+    from: isoDate('from YYYY-AA-GG biçiminde olmalıdır.').optional(),
+    to: isoDate('to YYYY-AA-GG biçiminde olmalıdır.').optional(),
   })
   .superRefine((v, ctx) => {
     if (v.from && v.to && v.from > v.to) {

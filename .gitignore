@@ -15,6 +15,9 @@ coverage/
 # Yüklenen dosyalar (yerel geliştirme)
 server/uploads/
 
+# Veri tabanı yedekleri (scripts/backup.*) — parola özetleri içerir, commit'lenmez
+database/backups/
+
 # Loglar
 *.log
 npm-debug.log*
@@ -28,3 +31,8 @@ Thumbs.db
 # Playwright
 test-results/
 playwright-report/
+
+# Yedek demo ortamı (scripts/yedek-demo.ps1, #80)
+.yedek-demo.pids
+.yedek-demo-log/
+server/uploads-demo/
