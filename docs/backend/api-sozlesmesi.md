@@ -38,7 +38,7 @@ Hata:
 | 409 | `CONFLICT` | Tekil alan çakışması (ör. kayıtlı e-posta) ya da ilişkili kayıt istek sürerken silindi (#72) |
 | 413 | `PAYLOAD_TOO_LARGE` | İstek gövdesi 1 MB (JSON) ya da yüklenen dosya 10 MB sınırını aşıyor |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Gövde UTF-8 dışı bir kodlamayla gönderildi |
-| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 50 başarısız giriş (SRS 4.2, #146); `Retry-After` başlığı |
+| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 500 başarısız giriş (SRS 4.2, #146, #165); yanıtı bekleyen istekler de sayılır (#164); `Retry-After` başlığı |
 | 500 | `INTERNAL_ERROR` | Beklenmeyen hata — ayrıntı istemciye gönderilmez, sunucu loguna yazılır |
 | 503 | `SERVICE_UNAVAILABLE` | Veri tabanına ulaşılamıyor (`/api/health`) |
 
