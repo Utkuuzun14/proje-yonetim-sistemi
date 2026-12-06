@@ -17,8 +17,9 @@ const config = {
     // SRS 4.2/5: 15 dakikada en fazla 5 başarısız giriş denemesi (#146: anahtar IP + e-posta)
     windowMs: Number(process.env.LOGIN_RATE_WINDOW_MS) || 15 * 60 * 1000,
     maxFailures: Number(process.env.LOGIN_RATE_MAX_FAILURES) || 5,
-    // Aynı IP'nin tüm e-postalar için toplam başarısız deneme tavanı (parola püskürtmeye karşı)
-    maxFailuresPerIp: Number(process.env.LOGIN_RATE_MAX_FAILURES_PER_IP) || 50,
+    // Aynı IP'nin tüm e-postalar için toplam başarısız deneme tavanı (parola püskürtmeye karşı).
+    // Okul ağı gibi paylaşılan IP'de bir sınıfın yazım hataları tetiklemesin diye yüksek (#165).
+    maxFailuresPerIp: Number(process.env.LOGIN_RATE_MAX_FAILURES_PER_IP) || 500,
   },
   corsOrigin: process.env.CORS_ORIGIN || '*',
   // Yüklenen dosyalar (FR-13/14): statik olarak sunulmaz, yalnız GET /api/files/:id/download ile okunur
