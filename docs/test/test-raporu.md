@@ -6,12 +6,12 @@
 | Kart | #74 · Sprint 7 ("Tam regresyon ve Test Raporu v1") · M5 |
 | Sorumlu | Utku Uzun (Test Uzmanı / CI Sorumlusu) |
 | Onay | Hakan Koço (Proje Yöneticisi) |
-| Sürüm | RC etiketi ⏳ · `main` @ ⏳ *(RC atılınca doldurulacak)* |
+| Sürüm | **RC adayı: develop `1092e34`** (6 Aralık 2026, #166 dahil) · RC etiketi ve `main` ⏳ (Hakan, #68 / #75) |
 | Önceki sürüm | `v0.5` · `main` @ `edb4118` (22 Kasım 2026, ara demo) |
 | Test dönemi | 23 – 30 Kasım 2026 (H8) · RC öncesi son tam koşu: 30 Kasım, develop `4ef9b63` |
 | İlgili | [Test Planı](test-plani.md) · [Test Stratejisi](test-stratejisi.md) · [Regresyon Listesi](regresyon-listesi.md) · [Kapsam Raporu](kapsam-raporu.md) · [Test Turu #1](test-turlari/tur-01.md) |
 
-> **Durum: v1, RC öncesi (30 Kasım).** Otomatik regresyon, kapsam, performans ve hata istatistikleri dolu; RC etiketi, staging smoke'u ve Firefox/sunum kontrolleri RC günü eklenir. `⏳` ile işaretli hücreler RC ölçümünü bekler.
+> **Durum: v1, RC koşusu tamam (6 Aralık, develop `1092e34`).** Otomatik regresyon, kapsam, staging ve hata istatistikleri RC commit'inde dolu (§1). Bekleyen: Firefox görsel kontrolü (#172), RC etiketi ve kararı (Hakan, #68 / #75). `⏳` hücreleri bunları bekler.
 > v0.5 sütunları 22 Kasım ölçümüdür ve karşılaştırma için tutulur. "RC öncesi" sütunları 25 Kasım'da develop `cfb6e0c` üzerinde
 > koşulan tam otomatik regresyondur (rapor modülü hariç). RC'de yalnız rapor modülü eklenip kısa tekrar koşulacak.
 > **29 Kasım güncellemesi:** Rapor API'si (#150) ve rapor ekranları (#151) onaylı, ancak henüz develop'ta değil. Rapor testleri
@@ -25,12 +25,12 @@
 
 | Çıkış kriteri ([Test Planı §5](test-plani.md)) | Durum | Kanıt |
 |---|---|---|
-| Kritik ve Yüksek önemde açık hata yok | ❌ (1 Ara: **#164 Kritik açık**; 30 Kas sayımında 0 idi) | §6 |
-| Orta önemdeki açık hatalar için karar verilmiş | ⏳ (#146 kapandı · #165 açık, karar bekliyor) | §6.3 |
-| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ (391/391) · Manuel: Chrome ✅, Firefox ve R-M-04 ⏳ (#69) | §3, §4 |
-| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ (3 Ara, develop `c9644b1`; RC commit'i ⏳) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
-| Temel performans ölçüldü | ✅ (rapor uç noktaları dahil, tüm p95 < 10 ms, giriş 113 ms) | §5.2 |
-| Sistem yayın ortamında çalışıyor (Buğra) | ⏳ (#73) | §5.1 |
+| Kritik ve Yüksek önemde açık hata yok | ✅ (6 Ara: #164 #166 ile kapandı; açık yalnız #171 Düşük) | §6 |
+| Orta önemdeki açık hatalar için karar verilmiş | ✅ (#146 ve #165 düzeltildi, kapandı; açık Orta yok) | §6.3 |
+| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ RC commit'inde **417/417** (CI) · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ⏳ | §3, §4 |
+| Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ RC commit'inde (CI `Staging` işi + 3 Ara yerel) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
+| Temel performans ölçüldü | ✅ (2 Ara, #166 dahil birleşik hal: tüm p95 ≤ 8 ms, giriş 67,8 ms) · RC commit'inde yerel tekrar ⏳ | §5.2 |
+| Sistem yayın ortamında çalışıyor (Buğra) | ✅ staging dağıtımı ve 32 sn geri yükleme provası RC commit'inde CI'da geçti (#73 kapandı) | §5.1 |
 
 **Karar (30 Kasım, RC öncesi):** *Koşullu uygun.* Ürün tarafında RC'yi engelleyen bulgu yok. RC etiketi, staging smoke'u (#73) ve
 Firefox/sunum manuel kontrolü (#69) tamamlanınca Perşembe 3 Aralık'ta #68'den verilir.
@@ -39,6 +39,13 @@ Firefox/sunum manuel kontrolü (#69) tamamlanınca Perşembe 3 Aralık'ta #68'de
 #158 ile gelen giriş sınırlayıcı, aynı hesaba eşzamanlı gönderilen yanlış parolaları sınırlamıyor (100 / 100 değerlendirildi).
 Bulgu #158 incelemesinde (29 Kas) ölçülmüştü, ama inceleme yorumu PR birleşmeden gönderilemedi. 1 Aralık'ta develop `0e188c7` üzerinde yeniden doğrulandı.
 Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak). #165 (Orta, IP tavanı) için karar §6.3'te.
+
+**RC koşusu (6 Aralık, Utku):** #166 Mustafa'nın onayıyla develop'a girdi (`1092e34`), #164 ve #165 kapandı.
+RC commit'inde CI ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503)) temiz kurulumla: **sunucu 289/289 (7 todo, 18 dosya) · istemci 104/104 (11 dosya) · E2E 24/24 · Docker Compose smoke ✅**.
+Sunucu kapsamı: komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1. Staging dağıtımı ve geri yükleme provası ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793509)): tüm adımlar ✅, geri yükleme 32 sn.
+Yerel kontrol (aynı commit): istemci 104/104, TypeScript temiz, üretim derlemesi başarılı. Yerel sunucu/E2E tekrarı Docker başlamadığı için yapılamadı; CI sonucu esas alındı.
+
+**Test önerisi (Utku):** *RC uygun.* Kritik/Yüksek ve Orta açık hata yok. Açık kalan: Firefox görsel kontrolü (#172, Abdulkahhar) ve #171 (Düşük, sunumda Proje 1 kullanılarak önlendi). **RC kararı ve etiket Hakan'da (#68, #75).**
 
 **Güncelleme (2 Aralık, Utku):** Düzeltme #166'da (Utku yazdı), inceleme bekliyor; **#164 ve #165 hâlâ açık, RC koşulu sürüyor.**
 Kendi gözden geçirmemde #166'nın ilk hâlinde bir eksik çıktı: farklı hesaplara eşzamanlı deneme IP tavanını aşabiliyordu (tavan 50 iken 200/200). İkinci commit'te düzeltildi (50/200), testi eklendi.
@@ -54,7 +61,7 @@ Performans: tüm uç noktalar p95 ≤ 8 ms (rapor uçları 3,9 ms), giriş 67,8 
 
 | Ortam | Sürüm | Ne koşuldu |
 |---|---|---|
-| CI (GitHub Actions) | ⏳ RC commit | Birim, API, istemci bileşen, Docker Compose smoke, E2E |
+| CI (GitHub Actions) | develop `1092e34` (RC adayı, 6 Ara) | Birim, API, istemci bileşen, Docker Compose smoke, E2E, staging + geri yükleme ✅ |
 | Yerel (Docker Compose, Windows 11) | develop `cfb6e0c` (25 Kasım, RC öncesi) · RC ⏳ | Tüm otomatik katmanlar, kapsam, performans |
 | Yerel (Linux, PostgreSQL 16 + Node 22, Docker'sız; compose ile aynı SQL sırası) | develop `4ef9b63` (30 Kasım, RC öncesi son koşu) | Tüm otomatik katmanlar, sunucu kapsamı, performans |
 | Staging (`docker-compose.staging.yml`) | #162 dalı (1 Ara), birleşik deneme (2 Ara) · RC ⏳ | Smoke, E2E ✅ · manuel regresyon ve UAT ⏳ (#69) |
@@ -85,7 +92,7 @@ Performans: tüm uç noktalar p95 ≤ 8 ms (rapor uçları 3,9 ms), giriş 67,8 
 
 | Katman | v0.5 satır | RC öncesi satır / dal | RC satır | RC dal | Hedef |
 |---|---|---|---|---|---|
-| Sunucu (`server/src`) | %97,7 | %97,7 / %87,6 · #150 dalında %97,9 / %88,0 | %97,7 (30 Kas) | %86,6 (30 Kas) | ≥ %90 ✅ |
+| Sunucu (`server/src`) | %97,7 | %97,7 / %87,6 · #150 dalında %97,9 / %88,0 | **%98,1** (RC, 6 Ara) · %97,7 (30 Kas) | **%89,55** (RC) · %86,6 (30 Kas) | ≥ %90 ✅ |
 | İstemci (`client/src`) | %86,6 | %86,7 / %81,6 | ⏳ (yerel ölçüm aracı RC'de) | ⏳ | — (izleniyor) |
 
 30 Kasım sunucu ölçümü: komut %96,8 · dal %86,6 · fonksiyon %100 · satır %97,7 (752 satırın 735'i).
@@ -226,17 +233,17 @@ Sonuç: tüm ölçümler p95 < 1000 ms; rapor uç noktaları TS-RPR-05'i (< 1 sn
 
 ## 6. Hata istatistikleri
 
-Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: 4 Aralık 2026 · RC sayımı ⏳
+Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: **6 Aralık 2026 (RC)**
 
 ### 6.1 Önem ve duruma göre
 
 | Önem | Açılan | Kapanan | Açık |
 |---|---|---|---|
-| Kritik | 1 | 0 | 1 (#164) |
+| Kritik | 1 | 1 | 0 |
 | Yüksek | 2 | 2 | 0 |
-| Orta | 4 | 3 | 1 (#165) |
+| Orta | 4 | 4 | 0 |
 | Düşük | 4 | 3 | 1 (#171) |
-| **Toplam** | **11** | **8** | **3** |
+| **Toplam** | **11** | **10** | **1** (#171 Düşük) |
 
 ### 6.2 Hata listesi
 
@@ -250,8 +257,8 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #146 | Aynı IP'den eşzamanlı **başarılı** girişler giriş kilidini tetikliyor: 5'ten fazla eşzamanlı istekte 429, ardından doğru parola da 15 dk 429 | Orta | Kimlik doğrulama | Performans ölçümü | 23 Kas | 30 Kas | 7 gün | #154 (ara düzeltme) + #158 (IP + e-posta anahtarı) | R-AUTH-08, `rateLimit.api.test.js` |
 | #148 | Kenar çubuğunda kullanıcı adı ve rol kontrastı 2,77:1 (WCAG AA 4,5:1) | Düşük | Arayüz | Manuel kontrol (R-M-02) | 25 Kas | 28 Kas | 3 gün | #138 | R-M-02 (manuel) |
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
-| #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-09 (#166) |
-| #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | | | #166 (incelemede) | R-AUTH-10 (#166) |
+| #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | 6 Ara | 5 gün | #166 | R-AUTH-09 (#166) |
+| #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | 6 Ara | 5 gün | #166 | R-AUTH-10 (#166) |
 | #171 | Görev geçmişinde proje üyesi olmayan kişi "Kullanıcı #1" görünüyor (demo projesinde Hakan) | Düşük | Arayüz | #167 incelemesi (prova görüntüsü) | 4 Ara | | | ⏳ | ⏳ |
 | ⏳ | *RC haftası bulguları* | | | | | | | | |
 
@@ -263,8 +270,8 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | # | Önem | Karar (düzelt / ertele / kabul et) | Gerekçe | Karar veren |
 |---|---|---|---|---|
 | #146 | Orta | Düzeltildi (kapandı) | 29 Kas kararı: önce ara düzeltme (#154, kalıcı 15 dk kilidi kaldırır), sonra tam çözüm. İkisi de 30 Kas'ta develop'a girdi: #158 sayacı IP + e-posta anahtarıyla tutuyor ve yalnız 401 yanıtlarını sayıyor, böylece aynı ağdan eşzamanlı doğru girişler birbirini etkilemiyor | Hakan (29 Kas karar, 30 Kas kapanış) |
-| #164 | Kritik | Düzelt (RC öncesi) · öneri | Güvenlik açığı; RC çıkış kriteri gereği açıkken RC verilemez. Düzeltme #166 (Utku), inceleme: Mustafa. Yazan ve test eden aynı kişi olduğu için bağımsız inceleme gerekli | ⏳ Hakan |
-| #165 | Orta | ⏳ (öneri: düzelt, varsayılan tavanı yükselt) | Sunum riski (okul ağı). Geçici çözüm: `LOGIN_RATE_MAX_FAILURES_PER_IP` yükseltilir | ⏳ Hakan |
+| #164 | Kritik | Düzeltildi (6 Ara) | #166; inceleme Mustafa (yerelde doğruladı). R-AUTH-09 ile korunuyor | Hakan (karar) · Mustafa (inceleme) |
+| #165 | Orta | Düzeltildi (6 Ara) | #166: varsayılan IP tavanı 500. R-AUTH-10 ile korunuyor | Mustafa (inceleme) |
 
 30 Kasım'da açık hata kalmamıştı. 1 Aralık'ta #158'den gelen iki gerileme açıldı.
 
@@ -293,7 +300,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 
 ## 8. Ekler
 
-- CI çalışması (RC): ⏳
-- Playwright raporu artefaktı: ⏳
-- Kapsam artefaktı: ⏳
+- CI çalışması (RC, `1092e34`): https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503
+- Playwright raporu artefaktı: aynı çalışmanın `playwright-report` artefaktı (yalnız başarısızlıkta yüklenir; bu koşuda hata yok)
+- Kapsam artefaktı: `coverage-server` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503) · Staging/geri yükleme logu: `staging-prova-log` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793509)
 - Performans ham çıktısı: ⏳
