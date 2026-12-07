@@ -11,7 +11,7 @@
 | Test dönemi | 23 – 30 Kasım 2026 (H8) · RC öncesi son tam koşu: 30 Kasım, develop `4ef9b63` |
 | İlgili | [Test Planı](test-plani.md) · [Test Stratejisi](test-stratejisi.md) · [Regresyon Listesi](regresyon-listesi.md) · [Kapsam Raporu](kapsam-raporu.md) · [Test Turu #1](test-turlari/tur-01.md) |
 
-> **Durum: v1, RC koşusu tamam (6 Aralık, develop `1092e34`).** Otomatik regresyon, kapsam, staging ve hata istatistikleri RC commit'inde dolu (§1). Bekleyen: Firefox görsel kontrolü (#172), RC etiketi ve kararı (Hakan, #68 / #75). `⏳` hücreleri bunları bekler.
+> **Durum: v1, RC koşusu tamam (6 Aralık CI, develop `1092e34`; 7 Aralık yerel Docker tekrarı ve performans, `ce3bfda`).** Otomatik regresyon, kapsam, performans, staging ve hata istatistikleri RC commit'inde dolu (§1). Bekleyen: Firefox görsel kontrolü (#172), RC etiketi ve kararı (Hakan, #68 / #75). `⏳` hücreleri bunları bekler.
 > v0.5 sütunları 22 Kasım ölçümüdür ve karşılaştırma için tutulur. "RC öncesi" sütunları 25 Kasım'da develop `cfb6e0c` üzerinde
 > koşulan tam otomatik regresyondur (rapor modülü hariç). RC'de yalnız rapor modülü eklenip kısa tekrar koşulacak.
 > **29 Kasım güncellemesi:** Rapor API'si (#150) ve rapor ekranları (#151) onaylı, ancak henüz develop'ta değil. Rapor testleri
@@ -29,7 +29,7 @@
 | Orta önemdeki açık hatalar için karar verilmiş | ✅ (#146 ve #165 düzeltildi, kapandı; açık Orta yok) | §6.3 |
 | Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ RC commit'inde **417/417** (CI) · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ⏳ | §3, §4 |
 | Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ RC commit'inde (CI `Staging` işi + 3 Ara yerel) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
-| Temel performans ölçüldü | ✅ (2 Ara, #166 dahil birleşik hal: tüm p95 ≤ 8 ms, giriş 67,8 ms) · RC commit'inde yerel tekrar ⏳ | §5.2 |
+| Temel performans ölçüldü | ✅ RC commit'inde (7 Ara, `ce3bfda`, yerel Docker: tüm p95 ≤ 18,4 ms, giriş 69 ms, paket 115 KB gzip) | §5.2 |
 | Sistem yayın ortamında çalışıyor (Buğra) | ✅ staging dağıtımı ve 32 sn geri yükleme provası RC commit'inde CI'da geçti (#73 kapandı) | §5.1 |
 
 **Karar (30 Kasım, RC öncesi):** *Koşullu uygun.* Ürün tarafında RC'yi engelleyen bulgu yok. RC etiketi, staging smoke'u (#73) ve
@@ -43,7 +43,9 @@ Düzeltme küçük (hesap anahtarında devam eden istekleri de saymak). #165 (Or
 **RC koşusu (6 Aralık, Utku):** #166 Mustafa'nın onayıyla develop'a girdi (`1092e34`), #164 ve #165 kapandı.
 RC commit'inde CI ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503)) temiz kurulumla: **sunucu 289/289 (7 todo, 18 dosya) · istemci 104/104 (11 dosya) · E2E 24/24 · Docker Compose smoke ✅**.
 Sunucu kapsamı: komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1. Staging dağıtımı ve geri yükleme provası ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793509)): tüm adımlar ✅, geri yükleme 32 sn.
-Yerel kontrol (aynı commit): istemci 104/104, TypeScript temiz, üretim derlemesi başarılı. Yerel sunucu/E2E tekrarı Docker başlamadığı için yapılamadı; CI sonucu esas alındı.
+**Yerel RC tekrarı (7 Aralık, Utku):** develop `ce3bfda` (`1092e34` + #167, yalnız doküman), Docker Compose ile sıfırdan derlendi (Windows 11).
+Sunucu **289/289** (7 todo, 18 dosya), kapsam komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1 (CI ile birebir) · istemci lint ✅, derleme ✅, **104/104** · Docker Compose smoke **2/2** · E2E (Chromium) **24/24** · performans: tüm uç noktalar p95 ≤ 18,4 ms, giriş 69 ms (§5.2). CI ve yerel sonuçlar aynı.
+Not: Docker Desktop'ın önceki çökmesi `node:22-alpine` temel imajını bozmuştu (istemci derlemesi `dist` üretmeden geçiyordu); imaj ve derleme önbelleği silinip yeniden indirildi. Uygulama hatası değil.
 
 **Test önerisi (Utku):** *RC uygun.* Kritik/Yüksek ve Orta açık hata yok. Açık kalan: Firefox görsel kontrolü (#172, Abdulkahhar) ve #171 (Düşük, sunumda Proje 1 kullanılarak önlendi). **RC kararı ve etiket Hakan'da (#68, #75).**
 
@@ -62,7 +64,7 @@ Performans: tüm uç noktalar p95 ≤ 8 ms (rapor uçları 3,9 ms), giriş 67,8 
 | Ortam | Sürüm | Ne koşuldu |
 |---|---|---|
 | CI (GitHub Actions) | develop `1092e34` (RC adayı, 6 Ara) | Birim, API, istemci bileşen, Docker Compose smoke, E2E, staging + geri yükleme ✅ |
-| Yerel (Docker Compose, Windows 11) | develop `cfb6e0c` (25 Kasım, RC öncesi) · RC ⏳ | Tüm otomatik katmanlar, kapsam, performans |
+| Yerel (Docker Compose, Windows 11) | develop `cfb6e0c` (25 Kasım, RC öncesi) · **`ce3bfda` (7 Ara, RC)** ✅ | Tüm otomatik katmanlar, kapsam, performans |
 | Yerel (Linux, PostgreSQL 16 + Node 22, Docker'sız; compose ile aynı SQL sırası) | develop `4ef9b63` (30 Kasım, RC öncesi son koşu) | Tüm otomatik katmanlar, sunucu kapsamı, performans |
 | Staging (`docker-compose.staging.yml`) | #162 dalı (1 Ara), birleşik deneme (2 Ara) · RC ⏳ | Smoke, E2E ✅ · manuel regresyon ve UAT ⏳ (#69) |
 | Yayın (production) | ⏳ | Smoke |
@@ -227,9 +229,29 @@ Ek ölçüm (23 Kasım): 500 görev ve 10 eşzamanlı istemciyle girişler hari�
 
 Sonuç: tüm ölçümler p95 < 1000 ms; rapor uç noktaları TS-RPR-05'i (< 1 sn) geniş farkla karşılıyor. Donanım 25 Kasım ölçümünden farklı olduğu için iki tablo mutlak değer olarak karşılaştırılmamalı.
 
-#### RC ölçümü (staging)
+#### RC ölçümü (7 Aralık, develop `ce3bfda`, yerel Docker Compose)
 
-⏳ *#73 staging dağıtımından sonra aynı betikle*
+**Ölçüm koşulları:** 2026-12-07 13:53 UTC · http://localhost:5000 · Windows_NT 10.0.26200 · 20 × 13th Gen Intel(R) Core(TM) i7-13700H · 15.6 GB RAM · Node v24.21.0
+· veri seti: 200 görevli geçici proje + seed verisi · 50 ölçüm/uç nokta, 5 ısınma · eşzamanlı istemci: 1 · araç: `scripts/perf-smoke.mjs`
+
+| Uç nokta | Hedef | p50 (ms) | p95 (ms) | Maks (ms) | İstek/sn | Sonuç |
+|---|---|---|---|---|---|---|
+| `POST /api/auth/login (sıralı)` | < 1 sn | 61.7 | 69 | 93.4 | 15.9 | ✅ |
+| `GET /api/auth/me` | < 1 sn | 3.9 | 5.7 | 7.2 | 255.6 | ✅ |
+| `GET /api/projects` | < 1 sn | 4.1 | 6.1 | 8.6 | 238.6 | ✅ |
+| `GET /api/projects/:id` | < 1 sn | 3.7 | 4.9 | 6.8 | 250.2 | ✅ |
+| `GET /api/projects/:id/tasks (200 görev)` | < 1 sn | 7.2 | 11.4 | 14.3 | 122.7 | ✅ |
+| `GET /api/projects/:id/tasks (durum + kişi + tarih filtresi)` | < 1 sn (FR-09) | 5 | 9.7 | 10.9 | 165.9 | ✅ |
+| `PATCH /api/tasks/:id (durum)` | < 1 sn | 11.8 | 18.4 | 19.8 | 80.5 | ✅ |
+| `GET /api/tasks/:id/history` | < 1 sn | 3.8 | 4.8 | 5.4 | 250.8 | ✅ |
+| `GET /api/projects/:id/reports/progress` | < 1 sn (TS-RPR-05) | 6 | 14.4 | 22.4 | 134.7 | ✅ |
+| `GET /api/projects/:id/reports/range` | < 1 sn (TS-RPR-05) | 6.7 | 12.2 | 13.3 | 134.5 | ✅ |
+
+| İstemci | Hedef | Ölçülen |
+|---|---|---|
+| Üretim paketi (3 dosya, gzip) | ≤ 2 MB (SRS §4.1) | 115.1 KB (ham 379.1 KB) ✅ |
+
+Sonuç: tüm ölçümler p95 < 1000 ms, en yavaş uç 18,4 ms. Değerler 2 Aralık birleşik denemesinden (≤ 8 ms) biraz yüksek: kapsayıcılar ölçümden hemen önce sıfırdan başlatıldı ve aynı makinede birim/E2E testleri yeni bitmişti. Hedefin %2'sinin altında, risk yok.
 
 ## 6. Hata istatistikleri
 
@@ -303,4 +325,4 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 - CI çalışması (RC, `1092e34`): https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503
 - Playwright raporu artefaktı: aynı çalışmanın `playwright-report` artefaktı (yalnız başarısızlıkta yüklenir; bu koşuda hata yok)
 - Kapsam artefaktı: `coverage-server` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503) · Staging/geri yükleme logu: `staging-prova-log` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793509)
-- Performans ham çıktısı: ⏳
+- Performans ham çıktısı: §5.2 tabloları (betik çıktısı birebir; ham JSON yerelde, `PERF_OUT`)
