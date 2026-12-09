@@ -12,7 +12,7 @@ export type Task = {
 export type Member = {id: number; name: string};
 export type TaskProject = {id: number; name: string; members: Member[]};
 export type Comment = {id: number; task_id: number; author_id: number | null; content: string; created_at: string};
-export type History = {id: number; task_id: number; old_status: Status | null; new_status: Status; changed_by_id: number | null; changed_at: string};
+export type History = {id: number; task_id: number; old_status: Status | null; new_status: Status; changed_by_id: number | null; changed_by_name?: string | null; changed_at: string};
 type RecordValue = Record<string, unknown>;
 function record(value: unknown): RecordValue {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Sunucu yanıtı beklenen biçimde değil.');
@@ -52,7 +52,8 @@ export function comment(value: unknown, taskId: number): Comment {
 }
 export function history(value: unknown, taskId: number): History {
   const v=record(value);
-  if(!id(v.id) || v.task_id !== taskId || !(v.old_status === null || oneOf(statuses,v.old_status)) || !oneOf(statuses,v.new_status) || !nullableId(v.changed_by_id) || !timestamp(v.changed_at)) throw new Error('Geçmiş yanıtı API sözleşmesiyle uyuşmuyor.');
+  const validName = v.changed_by_name === undefined || v.changed_by_name === null || typeof v.changed_by_name === 'string';
+  if(!id(v.id) || v.task_id !== taskId || !(v.old_status === null || oneOf(statuses,v.old_status)) || !oneOf(statuses,v.new_status) || !nullableId(v.changed_by_id) || !validName || !timestamp(v.changed_at)) throw new Error('Geçmiş yanıtı API sözleşmesiyle uyuşmuyor.');
   return v as History;
 }
 export function taskError(error: unknown) {
