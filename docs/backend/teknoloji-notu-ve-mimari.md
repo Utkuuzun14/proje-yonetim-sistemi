@@ -92,9 +92,12 @@ server/
 
 **Seçim: JWT (HS256); şifreler bcrypt (maliyet 12, SRS FR-02) ile özetlenir.** Şu an 8 saatlik tek token
 kullanılıyor; SRS'teki 1 saatlik access + 7 günlük refresh token modeli ön yüzle birlikte değerlendirilecek.
-Giriş uç noktasında IP başına 15 dakikada 5 başarısız deneme sınırı uygulanır (SRS 4.2).
+Giriş uç noktasında aynı IP + e-posta için 15 dakikada 5 başarısız deneme sınırı uygulanır (SRS 4.2, #146);
+aynı IP için toplam tavan 500'dür ve yanıtı bekleyen istekler de sayılır (#164, #165).
 Token içeriği: `sub` (kullanıcı id), `role`. Rol bazlı yetki (RBAC) Sprint 3'te (#44) `authorize(...)`
-middleware'i ile eklenecek; roller ve izinler `roles.permissions` (JSONB) alanından okunur.
+middleware'i ile eklendi; roller ve izinler her istekte `roles.permissions` (JSONB) alanından okunur.
+
+> Sunumda kullanılacak güncel mimari anlatımı: [docs/final/mimari-anlatimi.md](../final/mimari-anlatimi.md) (#79).
 
 ## 4. Ortak standartlar
 

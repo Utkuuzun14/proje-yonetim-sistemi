@@ -334,8 +334,8 @@ describe('Görev durum geçmişi uç noktası (Karar 12, US-05)', () => {
     const res = await request(app).get(`/api/tasks/${t.id}/history`).set(auth(member.token));
     expect(res.status).toBe(200);
     expect(res.body.data.slice(-2)).toEqual([
-      expect.objectContaining({ old_status: 'To Do', new_status: 'In Progress', changed_by_id: member.user.id }),
-      expect.objectContaining({ old_status: 'In Progress', new_status: 'Done', changed_by_id: admin.user.id }),
+      expect.objectContaining({ old_status: 'To Do', new_status: 'In Progress', changed_by_id: member.user.id, changed_by_name: member.user.name }),
+      expect.objectContaining({ old_status: 'In Progress', new_status: 'Done', changed_by_id: admin.user.id, changed_by_name: admin.user.name }),
     ]);
   });
 

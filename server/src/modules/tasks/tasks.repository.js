@@ -5,7 +5,7 @@ const COLUMNS =
   't.id, t.project_id, t.title, t.description, t.status, t.priority, t.type, t.assignee_id, ' +
   't.start_date, t.end_date, t.created_at, t.updated_at';
 const UPDATABLE = ['title', 'description', 'status', 'priority', 'type', 'assignee_id', 'start_date', 'end_date'];
-const HISTORY_COLUMNS = 'id, task_id, old_status, new_status, changed_by_id, changed_at';
+const HISTORY_COLUMNS = 'h.id, h.task_id, h.old_status, h.new_status, h.changed_by_id, u.name AS changed_by_name, h.changed_at';
 const COMMENT_COLUMNS = 'id, task_id, author_id, content, created_at';
 
 /** fn(client) bir transaction içinde çalışır; hata olursa her şey geri alınır (FR-08.2). */
@@ -117,7 +117,11 @@ module.exports = {
 
   async listHistory(taskId) {
     const { rows } = await db.query(
-      `SELECT ${HISTORY_COLUMNS} FROM task_status_history WHERE task_id = $1 ORDER BY changed_at, id`,
+      `SELECT ${HISTORY_COLUMNS}
+       FROM task_status_history h
+       LEFT JOIN users u ON u.id = h.changed_by_id
+       WHERE h.task_id = $1
+       ORDER BY h.changed_at, h.id`,
       [taskId],
     );
     return rows;

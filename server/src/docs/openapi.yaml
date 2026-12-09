@@ -802,6 +802,7 @@ components:
         old_status: { allOf: [{ $ref: '#/components/schemas/TaskStatus' }], nullable: true, description: Görev oluşturulduğunda null }
         new_status: { $ref: '#/components/schemas/TaskStatus' }
         changed_by_id: { type: integer, nullable: true, description: Kullanıcı silindiyse null }
+        changed_by_name: { type: string, nullable: true, description: Değişikliği yapan kullanıcının adı; kullanıcı silindiyse null }
         changed_at: { type: string, format: date-time }
     Comment:
       type: object
