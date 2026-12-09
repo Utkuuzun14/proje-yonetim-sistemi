@@ -2,7 +2,7 @@
 
 **Güncelleme Tarihi:** 5 Aralık 2026 · **Kart:** #62 · **Sprint:** Sprint 6–7 (Canlı UAT Kapanışı)  
 **Test ve Sunum Sorumlusu:** Abdulkahhar Türkoğlu (Ürün Sahibi / Müşteri Temsilcisi)  
-**Değerlendirilen Sürüm ve Ortam:** `develop` (`c9644b1`) · PostgreSQL 16 (`init.sql` + `001`–`004` migration + `seed.sql` + `database/demo-veri.sql` `#159`) · Express REST API (`:5000`) · React üretim derlemesi (`:3000`)  
+**Değerlendirilen Sürüm ve Ortam:** `develop` (`c9644b1`) · PostgreSQL 16 (`init.sql` (001) + `002`–`004` migration + `seed.sql` + `database/demo-veri.sql` `#159`) · Express REST API (`:5000`) · React üretim derlemesi (`:3000`)  
 **İlgili Bağımlılıklar:** `#65` (PR `#150` Raporlama API — birleşti), `#66` (PR `#153` Raporlama SQL & İndeksler — birleşti), `#64` (PR `#151` Raporlama Arayüzü — birleşti), `#67` (PR `#144`/`#160` Rapor Doğruluk & E2E Testleri — birleşti), `#159` (Demo Veri Betiği — birleşti)  
 **UAT Kararı:** **KABUL EDİLDİ (ONAYLANDI)** — 5 Aralık 2026 canlı kabul koşusunda `R-01` – `R-07` senaryolarının tamamı (**7/7**) ve API/UI doğrulamaları sıfır hatayla geçti.
 
