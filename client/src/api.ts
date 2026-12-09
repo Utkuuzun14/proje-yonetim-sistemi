@@ -26,7 +26,7 @@ export function validateAuth(fields: AuthFields, register: boolean): string | nu
 }
 export async function apiRequest<T>(path: string, options: { method?: string; body?: unknown; auth?: boolean; signal?: AbortSignal; expectData?: boolean; responseType?: 'blob'; timeoutMs?: number } = {}): Promise<T> {
   const base = import.meta.env.VITE_API_URL;
-  if (!base) throw new Error('Sunucu bağlantısı henüz yapılandırılmadı. Şimdilik arayüz önizlemesini inceleyebilirsin.');
+  if (!base) throw new Error('Sunucu bağlantısı henüz yapılandırılmadı.');
   const token = options.auth ? readToken() : null;
   if (options.auth && !token) {
     window.dispatchEvent(new Event(SESSION_EXPIRED));

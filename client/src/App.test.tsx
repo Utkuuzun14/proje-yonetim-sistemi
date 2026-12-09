@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 import { authenticate, validateAuth } from "./api";
 function page(path = "/giris") {
-  render(
+  return render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
@@ -49,11 +49,11 @@ describe("Hesap ekranları", () => {
     );
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
-  it("önizleme ve tasarım sistemine erişim sağlar", async () => {
-    page();
-    await userEvent.click(
-      screen.getByRole("link", { name: /Arayüz önizlemesi/ }),
-    );
+  it("girişte önizlemeyi göstermez; doğrudan önizleme adresi tasarım sistemini açar", async () => {
+    const login = page();
+    expect(screen.queryByRole("link", { name: /Arayüz önizlemesi/ })).not.toBeInTheDocument();
+    login.unmount();
+    page("/onizleme");
     expect(
       screen.getByText(/Gösterilen içerikler örnektir/),
     ).toBeInTheDocument();
