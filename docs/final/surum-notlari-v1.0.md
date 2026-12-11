@@ -8,14 +8,14 @@
 | Önceki sürüm | `v0.5` · `main` @ `edb4118` (22 Kasım 2026, ara demo) |
 | İlgili | [Mimari anlatımı](mimari-anlatimi.md) · [Test Raporu](../test/test-raporu.md) · [API sözleşmesi](../backend/api-sozlesmesi.md) · Swagger: `/api/docs` |
 
-> Bu belge 15 Aralık kod dondurmasından önce yazıldı. Dondurmaya kadar giren PR'lar (özellikle üye yönetimi ekranı, #185) etiket öncesi bu sayfaya işlenir. `⏳` işaretli satırlar bunu bekler.
+> Bu belge 15 Aralık kod dondurmasından önce yazıldı ve üye yönetimi ekranını (#185) içerir; #185'ten sonra birleştirilmelidir. Dondurmaya kadar giren başka bir PR olursa etiketten önce buraya eklenir.
 
 ## 1. Modüller
 
 | Kod | Modül | v1.0'da |
 |---|---|---|
 | M1 | Proje & Görev Yönetimi | Proje oluşturma, düzenleme, silme; görev oluşturma, kişiye atama, To Do / In Progress / Done; Kanban panosu; görev detayı, durum geçmişi (değiştiren kişinin adıyla, #182) ve yorumlar |
-| M2 | Kullanıcı & Rol Yönetimi | Yönetici ve Ekip Üyesi rolleri; Yönetici kullanıcı ekler ve rol değiştirir; proje üyeliği API'de (`POST/DELETE /api/projects/:id/members`). Arayüzden üye yönetimi ⏳ #185 (#179) |
+| M2 | Kullanıcı & Rol Yönetimi | Yönetici ve Ekip Üyesi rolleri; Yönetici kullanıcı ekler ve rol değiştirir; proje ayrıntısında üye listesi; Yönetici arayüzden üye ekler ve onay penceresiyle çıkarır, Ekip Üyesi listeyi yalnız görür (#179 → #185). Sunucu tarafı mevcut uç noktalarla karşılandı, API değişmedi |
 | M3 | Takvim & Zaman Yönetimi | Görev tarihlerinin takvimde gösterimi; salt okunur Gantt (zaman çizelgesi) |
 | M4 | Doküman & Dosya Paylaşımı | Projeye dosya yükleme ve indirme (yalnız proje üyeleri); görev yorumları |
 | M5 | Raporlama & Analiz | Proje ilerleme yüzdesi, kişi bazlı tamamlama, tarih aralığı raporu (üç temel rapor) |
@@ -53,8 +53,8 @@ Ayrıntı ve sayılar [Test Raporu](../test/test-raporu.md)'nda. Her PR'da CI: s
 - **Raporlar:** üç temel rapor var; günlük / haftalık / aylık ayrı raporlar dönem sonrası kapsam.
 - **Giriş sınırı sayaçları bellekte:** tek sunucu örneği için yeterli; birden çok örnekte ortak depoya (ör. Redis) taşınmalı. Sunucu yeniden başlarsa sayaçlar sıfırlanır.
 - **Otomatik E2E yalnız Chromium'da;** Firefox manuel kontrolle doğrulandı (#172). Yük testi kapsam dışı.
-- **Üye yönetimi arayüzü:** ⏳ #185 girince bu madde kalkar; girmezse üyelik API ya da hazır demo verisiyle yapılır (#168).
-- Giriş sayfasındaki "Arayüz önizlemesi" örnek veriyle çalışır; gerçek veri uygulamanın kendisindedir (#168).
+- **Üye ekleme yalnız kayıtlı kullanıcılar arasından:** davet e-postası yok; kullanıcı önce kayıt olur ya da Yönetici ekler.
+- Örnek veriyle çalışan "Arayüz önizlemesi" giriş sayfasından kaldırıldı (#185, #168); doğrudan rota geliştirme amaçlı duruyor.
 
 ## 6. v0.5'ten bu yana öne çıkanlar
 
@@ -62,6 +62,7 @@ Ayrıntı ve sayılar [Test Raporu](../test/test-raporu.md)'nda. Her PR'da CI: s
 - Backend stabilizasyonu ve Swagger v1 (#72 → #161)
 - Giriş sınırı: okul ağında toplu kilit sorunu (#146) ve eşzamanlı deneme açığı (#164, #165) giderildi (#154, #158, #166)
 - Görev geçmişinde üye olmayan kişinin adı (#171 → #182)
+- Projeye arayüzden üye ekleme ve çıkarma (#179 → #185)
 - Staging dağıtımı ve geri yükleme provası (#73 → #162), yedek demo betiği (#80, #169 → #163, #173)
 - Demo verisi (#159), mimari anlatımı (#79 → #174)
 - `react-router` güvenlik yaması (#180)
