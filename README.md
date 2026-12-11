@@ -81,6 +81,7 @@ proje-yonetim-sistemi/
 ## Kurulum
 
 Üç yol vardır. Sunum ve değerlendirme için **1. yol** yeterlidir. Docker çalışmazsa **3. yol** yedektir.
+Çalışan sistemin örnek demo kaydı: [docs/final/demo-video.webm](docs/final/demo-video.webm).
 
 | Yol | Ne zaman | Gereksinim | Arayüz |
 |---|---|---|---|
