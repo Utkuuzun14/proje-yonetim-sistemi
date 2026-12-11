@@ -10,7 +10,7 @@
 ## Anlatım
 
 1. **Yaklaşım (20 sn).** Her PR'da CI koşar: sunucu ve istemci testleri, sıfırdan Docker kurulumu, uçtan uca (E2E) testler. Yeşil olmadan ve bir ekip arkadaşı onaylamadan develop'a girilmez.
-2. **Katmanlar (30 sn).** Toplam 417 otomatik test: sunucu 289, istemci 104, E2E 24, hepsi yeşil. Sunucu satır kapsamı %98,1. Manuel kontroller Chrome ve Firefox'ta. Rapor sayıları elle hesaplanmış sabit bir veri setiyle doğrulanır.
+2. **Katmanlar (30 sn).** Toplam 418 otomatik test: sunucu 289, istemci 105, E2E 24, hepsi yeşil. Sunucu satır kapsamı %98,1. Manuel kontroller Chrome ve Firefox'ta. Rapor sayıları elle hesaplanmış sabit bir veri setiyle doğrulanır.
 3. **Hata yönetimi (30 sn).** Dönem boyunca 11 hata kaydı açıldı, hepsi kapandı; RC'de açık hata yok. Her kaydın önem derecesi, düzelten PR'ı ve regresyon testi test raporunda.
 4. **Örnek olay: giriş sınırı (30 sn).** Performans ölçümü, okul ağında eşzamanlı girişlerin herkesi kilitlediğini gösterdi (#146). Düzeltmesi, eşzamanlı yanlış parolaların sınırı aşmasına yol açtı (#164). İnceleme bulgusu zamanında paylaşılmadığı için bu develop'a girdi. Düzeltme (#166) artık otomatik testle korunuyor. **Ders:** inceleme bulgusu aynı gün PR'a yazılır.
 5. **Sınırlar (10 sn).** Otomatik E2E yalnız Chromium'da (Firefox manuel kontrolle). Yük testi kapsam dışı; yanıt süreleri tek kullanıcıyla ölçüldü.

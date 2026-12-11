@@ -27,7 +27,7 @@
 |---|---|---|
 | Kritik ve Yüksek önemde açık hata yok | ✅ (9 Ara: açık hata yok · #164 6 Ara #166 ile, #171 9 Ara #182 ile kapandı) | §6 |
 | Orta önemdeki açık hatalar için karar verilmiş | ✅ (#146 ve #165 düzeltildi, kapandı; açık Orta yok) | §6.3 |
-| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ RC commit'inde **417/417** (CI) · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ✅ (Abdulkahhar 9 Ara, Firefox 142.0.1, #172) · D2 üye ekleme ekranını bekliyor (#179) | §3, §4 |
+| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ `v1.0-rc1`'de **418/418** (CI: sunucu 289, istemci 105, E2E 24; `1092e34`'te 417/417) · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ✅ (Abdulkahhar 9 Ara, Firefox 142.0.1, #172) · D2 üye ekleme ekranını bekliyor (#179) | §3, §4 |
 | Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ RC commit'inde (CI `Staging` işi + 3 Ara yerel) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
 | Temel performans ölçüldü | ✅ RC commit'inde (7 Ara, `ce3bfda`, yerel Docker: tüm p95 ≤ 18,4 ms, giriş 69 ms, paket 115 KB gzip) | §5.2 |
 | Sistem yayın ortamında çalışıyor (Buğra) | ✅ staging dağıtımı ve 32 sn geri yükleme provası RC commit'inde CI'da geçti (#73 kapandı) | §5.1 |
@@ -133,7 +133,7 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | ID | Kontrol | Chrome | Firefox | Not |
 |---|---|---|---|---|
 | R-M-01 | Görsel tutarlılık, responsive (1366, 1920, tablet 768) | ✅ | ✅ | 6 ekran × 3 genişlik, hiçbirinde yatay kaydırma yok. Tablette takvim ızgarası etiketli, kaydırılabilir bölge içinde yatay kayıyor (tasarım gereği). Dosyalar başlığı proje adı yerine "Proje #1 dosyaları" (bulgu M-2) |
-| R-M-02 | Klavye ile gezinme, odak görünürlüğü, renk kontrastı | ⚠️ → ✅ (#148) | ✅ | Giriş ve Kanban'da sekme sırası mantıklı, her öğede odak halkası var. "İçeriğe geç" bağlantısı ana içeriğe odaklıyor. Klavyeyle giriş ve durum değiştirme çalışıyor. Form alanlarının hepsi etiketli. **Kontrast:** kenar çubuğundaki kullanıcı adı ve rol 2,77:1 (AA için 4,5:1 gerekir), tüm ekranlarda (bulgu M-1). Diğer metinlerin hepsi AA'yı geçiyor |
+| R-M-02 | Klavye ile gezinme, odak görünürlüğü, renk kontrastı | ⚠️ → ✅ (#148) | ✅ | Giriş ve Kanban'da sekme sırası mantıklı, her öğede odak halkası var. "İçeriğe geç" bağlantısı ana içeriğe odaklıyor. Klavyeyle giriş ve durum değiştirme çalışıyor. Form alanlarının hepsi etiketli. **Kontrast:** kenar çubuğundaki kullanıcı adı ve rol 2,77:1 (AA için 4,5:1 gerekir), tüm ekranlarda (bulgu M-1). Diğer metinlerin hepsi AA'yı geçiyor. **#148 ile düzeltildi (28 Kas, #138): yeni oran 9,42:1** |
 | R-M-03 | Boş / yükleniyor / hata durumları (her ekran) | ✅ | ✅ | **Boş:** görev, takvim ve dosyada açıklayıcı mesaj var. **Yükleniyor:** 6 ekranda da `aria-live` ile duyuruluyor. **Hata:** API kapalıyken 7–9 sn sonra hata mesajı ve "Tekrar dene" / "Listeyi yenile" çıkıyor, API açılınca düğme veriyi geri getiriyor. Mesajlar ekranlar arasında farklı ("Sunucu zamanında yanıt vermedi" / "İşlem tamamlanamadı"), işlevi etkilemiyor |
 | R-M-04 | Sunum senaryosu baştan sona | ✅ (D2 hariç) | ✅ (D2 hariç) | Abdulkahhar, #69 UAT ([Manuel Kontrol Listesi](manuel-kontrol-listesi.md) §D): D1, D3–D9 geçti. D2 (arayüzden üye ekleme) yapılamıyor, hazır üyelikli projeyle geçildi; #179 girince yeniden koşulacak |
 
