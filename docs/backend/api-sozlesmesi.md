@@ -5,7 +5,7 @@
 | Kart | #30 (iskelet + sözleşme v0.5) · #37 (auth) · #44 (RBAC + proje) · #51 (görev/yorum) · #58 (dosya) · #65 (rapor) · **#72 (v1.0, stabilizasyon)** |
 | Makine tarafından okunur hali | `server/src/docs/openapi.yaml` (sürüm 1.0.0) · çalışırken **http://localhost:5000/api/docs**, JSON: `/api/openapi.json` |
 | Uyum denetimi | `server/tests/unit/openapi.test.js`: uygulamadaki her rota dokümanda, dokümandaki her rota uygulamada olmalı |
-| Dondurma | v0.5: Sprint 2 sonunda Hakan (#33). v1.0: M5 sürüm adayı (#72); 21 uç noktanın hepsi uygulandı, taslak kalmadı. |
+| Dondurma | v0.5: Sprint 2 sonunda Hakan (#33). v1.0: M5 sürüm adayı (#72); 19 yoldaki 27 uç noktanın (işlem) hepsi uygulandı ve Swagger'da belgeli (`openapi.test.js`), taslak kalmadı. |
 
 ## 1. Ortak yanıt formatı
 
