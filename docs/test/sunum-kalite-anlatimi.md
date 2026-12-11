@@ -5,17 +5,17 @@
 | Kart | #81 · Sprint 8 · M6 |
 | Sorumlu | Utku Uzun |
 | Süre | ~2 dk (ortak 10 dakikalık akışta yeri Abdulkahhar ile netleşecek) |
-| Durum | **Taslak.** Sayılar 2 Aralık birleşik denemesinden; RC koşusundan sonra güncellenir |
+| Durum | Sayılar `v1.0-rc1` RC koşusundan (6 Ara CI, 7 Ara yerel). 15 Aralık son koşusundan sonra tekrar kontrol edilir |
 
 ## Anlatım
 
 1. **Yaklaşım (20 sn).** Her PR'da CI koşar: sunucu ve istemci testleri, sıfırdan Docker kurulumu, uçtan uca (E2E) testler. Yeşil olmadan ve bir ekip arkadaşı onaylamadan develop'a girilmez.
-2. **Katmanlar (30 sn).** Sunucu 289, istemci 104, E2E 24 test. Sunucu satır kapsamı %97,7 (30 Kasım). Rapor sayıları elle hesaplanmış sabit bir veri setiyle doğrulanır.
-3. **Hata yönetimi (30 sn).** Dönem boyunca 10 hata kaydı açıldı. Her kaydın önem derecesi, düzelten PR'ı ve regresyon testi test raporunda.
+2. **Katmanlar (30 sn).** Toplam 418 otomatik test: sunucu 289, istemci 105, E2E 24, hepsi yeşil. Sunucu satır kapsamı %98,1. Manuel kontroller Chrome ve Firefox'ta. Rapor sayıları elle hesaplanmış sabit bir veri setiyle doğrulanır.
+3. **Hata yönetimi (30 sn).** Dönem boyunca 11 hata kaydı açıldı, hepsi kapandı; RC'de açık hata yok. Her kaydın önem derecesi, düzelten PR'ı ve regresyon testi test raporunda.
 4. **Örnek olay: giriş sınırı (30 sn).** Performans ölçümü, okul ağında eşzamanlı girişlerin herkesi kilitlediğini gösterdi (#146). Düzeltmesi, eşzamanlı yanlış parolaların sınırı aşmasına yol açtı (#164). İnceleme bulgusu zamanında paylaşılmadığı için bu develop'a girdi. Düzeltme (#166) artık otomatik testle korunuyor. **Ders:** inceleme bulgusu aynı gün PR'a yazılır.
-5. **Sınırlar (10 sn).** E2E yalnız Chromium'da. Yük testi kapsam dışı; yanıt süreleri tek kullanıcıyla ölçüldü.
+5. **Sınırlar (10 sn).** Otomatik E2E yalnız Chromium'da (Firefox manuel kontrolle). Yük testi kapsam dışı; yanıt süreleri tek kullanıcıyla ölçüldü.
 
-> #166 birleşmeden 4. maddedeki "düzeltme" cümlesi sunulmaz.
+> #166 6 Aralık'ta birleşti; 4. madde olduğu gibi sunulabilir.
 
 ## Olası sorular
 
@@ -25,7 +25,7 @@
 | Yük altında ne olur? | Ölçülmedi. 10 eşzamanlı istemciyle, girişler hariç, p95 ≤ 84 ms (23 Kasım) |
 | Kaba kuvvet saldırısı? | Hesap başına 5, IP başına toplam tavan; 15 dk kilit (#166 ile eşzamanlı istekler de sayılır) |
 
-## Sunum sabahı smoke (7 Aralık, ~10 dk)
+## Sunum sabahı smoke (21 Aralık, ~10 dk)
 
 Sunum makinesinde, sunumdan en az 1 saat önce. Her satıra ✅ / ❌ ve saat yaz.
 
