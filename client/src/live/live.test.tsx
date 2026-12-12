@@ -6,7 +6,7 @@ import App from '../App';
 import { apiRequest, SESSION_KEY } from '../api';
 const admin = {id: 1, name: 'Hakan', email: 'hakan@test.com', role: 'Yönetici'};
 const member = {...admin, id: 2, name: 'Ümit', role: 'Ekip Üyesi'};
-const project = {id: 7, name: 'Gerçek proje', description: 'API kaydı', start_date: '2026-10-26', end_date: '2026-11-01'};
+const project = {id: 7, name: 'Gerçek proje', description: 'API kaydı', start_date: '2026-10-26', end_date: '2026-11-01', members: [admin]};
 function reply(data: unknown, status = 200) { return new Response(JSON.stringify({data}), {status, headers: {'Content-Type':'application/json'}}); }
 function error(status: number, details: unknown[] = []) { return new Response(JSON.stringify({error:{message:'Geçersiz alan',details}}), {status}); }
 function page(path = '/uygulama/projeler') {render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);}
@@ -129,5 +129,53 @@ describe('Gerçek oturum ve projeler', () => {
     await userEvent.click(screen.getByRole('button',{name:'Hesap oluştur'}));
     await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('özel karakter'));
     expect(fetcher).not.toHaveBeenCalled();
+  });
+});
+
+describe('Proje üyeleri', () => {
+  it('üye olmayan hesabı seçtirir ve 409 çakışmasında seçimi korur', async () => {
+    sessionStorage.setItem(SESSION_KEY, 'saved');
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(reply(admin))
+      .mockResolvedValueOnce(reply(project))
+      .mockResolvedValueOnce(reply([admin, member]))
+      .mockResolvedValueOnce(error(409));
+    vi.stubGlobal('fetch', fetcher);
+    page('/uygulama/projeler/7');
+    await userEvent.click(await screen.findByRole('button', {name:'Üye ekle'}));
+    const select = await screen.findByRole('combobox', {name:'Kullanıcı'});
+    expect(screen.queryByRole('option', {name:/Hakan/})).not.toBeInTheDocument();
+    await userEvent.selectOptions(select, '2');
+    await userEvent.click(screen.getByRole('button', {name:'Üyeyi ekle'}));
+    expect(await screen.findByRole('alert')).toHaveTextContent('zaten projeye üye');
+    expect(select).toHaveValue('2');
+    expect(fetcher).toHaveBeenLastCalledWith('https://api.test/api/projects/7/members', expect.objectContaining({
+      method:'POST', body:JSON.stringify({userId:2}),
+    }));
+  });
+
+  it('kullanıcı listesi 403 olduğunda boş liste yerine yetki hatası gösterir', async () => {
+    sessionStorage.setItem(SESSION_KEY, 'saved');
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(reply(admin))
+      .mockResolvedValueOnce(reply(project))
+      .mockResolvedValueOnce(error(403)));
+    page('/uygulama/projeler/7');
+    await userEvent.click(await screen.findByRole('button', {name:'Üye ekle'}));
+    expect(await screen.findByRole('alert')).toHaveTextContent('erişim iznin yok');
+    expect(screen.queryByText('Eklenebilecek kullanıcı yok.')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', {name:'Üyeyi ekle'})).toBeDisabled();
+  });
+
+  it('ekip üyesi boş üye listesini görür; yetkili işlemler ve kullanıcı dizini açılmaz', async () => {
+    sessionStorage.setItem(SESSION_KEY, 'saved');
+    const fetcher = vi.fn().mockResolvedValueOnce(reply(member))
+      .mockResolvedValueOnce(reply({...project, members:[]}));
+    vi.stubGlobal('fetch', fetcher);
+    page('/uygulama/projeler/7');
+    expect(await screen.findByText('Henüz proje üyesi yok.')).toBeVisible();
+    expect(screen.queryByRole('button', {name:'Üye ekle'})).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', {name:/çıkar/i})).not.toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
 });

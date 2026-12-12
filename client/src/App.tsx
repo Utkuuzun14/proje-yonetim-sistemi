@@ -191,16 +191,6 @@ function AuthPage({ register = false }: { register?: boolean }) {
               <ArrowRight size={18} />
             </Button>
           </form>
-          <div className="preview-link">
-            <span>Çalışma alanını keşfet</span>
-            <Link to="/onizleme">
-              Arayüz önizlemesi <ArrowRight size={16} />
-            </Link>
-          </div>
-          <p className="form-note">
-            Gerçek çalışma alanı için giriş yap. Önizleme için hesap
-            gerekmez.
-          </p>
         </div>
         <footer className="auth-footer">
           DAHA NET PLANLAR. DAHA İYİ BİR EKİP.
