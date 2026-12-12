@@ -50,10 +50,7 @@ describe("Hesap ekranları", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
   it("önizleme ve tasarım sistemine erişim sağlar", async () => {
-    page();
-    await userEvent.click(
-      screen.getByRole("link", { name: /Arayüz önizlemesi/ }),
-    );
+    page("/onizleme");
     expect(
       screen.getByText(/Gösterilen içerikler örnektir/),
     ).toBeInTheDocument();

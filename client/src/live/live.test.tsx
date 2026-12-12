@@ -87,14 +87,14 @@ describe('Gerçek oturum ve projeler', () => {
   });
   it('güncelleme hatasında form verisini korur ve alan hatasını ilişkilendirir', async () => {
     sessionStorage.setItem(SESSION_KEY,'saved');
-    const fetcher=vi.fn().mockResolvedValueOnce(reply(admin)).mockResolvedValueOnce(reply(project)).mockResolvedValueOnce(error(400,[{field:'name',message:'Ad uygun değil.'}]));
+    const fetcher=vi.fn().mockResolvedValueOnce(reply(admin)).mockResolvedValueOnce(reply(project)).mockResolvedValueOnce(reply([])).mockResolvedValueOnce(error(400,[{field:'name',message:'Ad uygun değil.'}]));
     vi.stubGlobal('fetch',fetcher);page('/uygulama/projeler/7');
     await userEvent.click(await screen.findByRole('button',{name:'Projeyi düzenle'}));
     await userEvent.click(screen.getByRole('button',{name:'Projeyi kaydet'}));
     expect(await screen.findByText('Ad uygun değil.')).toBeInTheDocument();
     expect(screen.getByLabelText('Proje adı')).toHaveValue('Gerçek proje');
     expect(screen.getByLabelText('Proje adı')).toHaveAttribute('aria-invalid','true');
-    expect(fetcher.mock.calls[2][1].method).toBe('PATCH');
+    expect(fetcher.mock.calls[3][1].method).toBe('PATCH');
   });
   it('404 proje servisi yanıtında demo veri göstermez; tekrar denemeyle toparlanır', async () => {
     sessionStorage.setItem(SESSION_KEY,'saved');

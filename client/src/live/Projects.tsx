@@ -8,8 +8,9 @@ import { LiveTasks } from './Tasks';
 import { LiveFiles } from './ProjectFiles';
 import { LiveTimeline } from './Timeline';
 import { LiveReports } from './Reports';
+import { ProjectMembers, type Member } from './ProjectMembers';
 
-type Project = { id: number; name: string; description?: string | null; start_date?: string | null; end_date?: string | null; owner_id?: number | null };
+type Project = { id: number; name: string; description?: string | null; start_date?: string | null; end_date?: string | null; owner_id?: number | null; members?: Member[] };
 function project(value: unknown): Project {
   if (!value || typeof value !== 'object') throw new Error('Proje yanıtı beklenen biçimde değil.');
   const p = value as Project;
@@ -108,7 +109,7 @@ function ProjectDetail({id}: {id: string}) {
     {notice && <p role="status" className="success">{notice}</p>}
     {loading && <p role="status">Proje yükleniyor…</p>}
     {error && <><p role="alert" className="alert">{error}</p><Button onClick={reload}>Tekrar dene</Button></>}
-    {!loading && !error && p && <><h1>{p.name}</h1><p><Link to={`/uygulama/projeler/${p.id}/gorevler`}>Görevler ve Kanban</Link> · <Link to={`/uygulama/projeler/${p.id}/takvim`}>Takvim ve Gantt</Link> · <Link to={`/uygulama/projeler/${p.id}/dosyalar`}>Dosyalar</Link> · <Link to={`/uygulama/projeler/${p.id}/raporlar`}>Raporlar</Link></p><Card><p>{p.description || 'Açıklama eklenmemiş.'}</p><dl><dt>Başlangıç</dt><dd>{p.start_date?.slice(0,10) || 'Belirtilmedi'}</dd><dt>Bitiş</dt><dd>{p.end_date?.slice(0,10) || 'Belirtilmedi'}</dd></dl>{user?.role === 'Yönetici' && <Button onClick={() => setEditing(true)}>Projeyi düzenle</Button>}</Card>{editing && user?.role === 'Yönetici' && <ProjectEditor value={p} onClose={() => setEditing(false)} onSaved={() => {setEditing(false);setNotice('Proje kaydedildi.');reload();}} />}</>}
+    {!loading && !error && p && <><h1>{p.name}</h1><p><Link to={`/uygulama/projeler/${p.id}/gorevler`}>Görevler ve Kanban</Link> · <Link to={`/uygulama/projeler/${p.id}/takvim`}>Takvim ve Gantt</Link> · <Link to={`/uygulama/projeler/${p.id}/dosyalar`}>Dosyalar</Link> · <Link to={`/uygulama/projeler/${p.id}/raporlar`}>Raporlar</Link></p><Card><p>{p.description || 'Açıklama eklenmemiş.'}</p><dl><dt>Başlangıç</dt><dd>{p.start_date?.slice(0,10) || 'Belirtilmedi'}</dd><dt>Bitiş</dt><dd>{p.end_date?.slice(0,10) || 'Belirtilmedi'}</dd></dl>{user?.role === 'Yönetici' && <Button onClick={() => setEditing(true)}>Projeyi düzenle</Button>}</Card>{user?.role === 'Yönetici' && <ProjectMembers id={p.id} members={p.members ?? []} reload={reload} />}{editing && user?.role === 'Yönetici' && <ProjectEditor value={p} onClose={() => setEditing(false)} onSaved={() => {setEditing(false);setNotice('Proje kaydedildi.');reload();}} />}</>}
   </>;
 }
 function DetailRoute() {
