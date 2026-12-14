@@ -1,13 +1,13 @@
 # SEK TECH — Final Teslim Paketi | güncel hedef 21 Aralık 2026
 
-**Sorumlu:** Mert Yanık · **Kart:** [#77](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/77) · **Güncelleme:** 11 Aralık 2026. Güncel ekip takvimi: **15 Aralık kod dondurma, 21 Aralık final teslim**. **İncelemeye hazır; nihai onay ve bazı bağımlılıklar açık.**
+**Sorumlu:** Mert Yanık · **Kart:** [#77](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/77) · **Güncelleme:** 14 Aralık 2026. Güncel ekip takvimi: **15 Aralık kod dondurma, 21 Aralık final teslim**. **İncelemeye hazır; nihai onay ve bazı bağımlılıklar açık.**
 
 Bu belge teslim dosyalarını, kanıt bağlantılarını ve onay kapılarını tek yerde toplar. Ürün sahibinin/öğretim üyesinin nihai kabulü, yalnızca belgenin hazırlanmış olmasından çıkarılamaz.
 
 ## 1. Ürün belgeleri
 - [SRS v1.1](../SEK_TECH_SRS_v1.1.md) — gereksinimler.
 - [Birleşik doküman v0.9](dokuman-v0.9.md) — mimari, kurulum, kullanım, API ve sınırlamalar; nihai kabul bekliyor.
-- [Teknik mimari](../backend/teknoloji-notu-ve-mimari.md) — katmanlar; [PR #174](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/174) mimari sunum anlatımı **incelemede**, birleşmeden develop teslimatı sayılmaz.
+- [Teknik mimari](../backend/teknoloji-notu-ve-mimari.md) — katmanlar; [PR #174](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/174) mimari sunum anlatımı 9 Aralık’ta birleşti.
 - [Kurulum README](../../README.md), [Backend README](../../server/README.md), [Docker Compose](../../docker-compose.yml), [staging Compose](../../docker-compose.staging.yml).
 - [API sözleşmesi](../backend/api-sozlesmesi.md) ve [OpenAPI](../../server/src/docs/openapi.yaml).
 - [Kullanıcı kılavuzu](../kilavuz.md).
@@ -30,24 +30,25 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 **Tarihsel düzeltme:** Rapor #5/#6 ve 8 Kasım tutanağındaki tarih düzeltmeleri [PR #157](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/157) ile Hakan onayı ve CI başarısı sonrasında 11 Aralık'ta **birleşti** (squash commit `09031f5`).
 
 ## 3. Kalite, kabul ve işletim kanıtları
-- [6 Aralık RC CI sonucu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503): **417/417 otomatik test başarılı** (289 sunucu, 104 istemci, 24 E2E); satır kapsamı **%98,1** (dal %89,6, fonksiyon %100). Açık kritik/yüksek hata **0**, #171 düşük öncelik. 2 Aralık'ta p95 ≤ 8 ms ve staging/geri yükleme kanıtları kaydedildi. Bu ölçüm RC'nin belirtilen SHA'sına aittir; sonraki değişikliklere otomatik taşınamaz.
+- 14 Aralık 2026, develop `921621f` (#188 sonrası) — [CI 49336819583](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819583) ve [#186 test raporu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/186) **422/422** otomatik testi doğruluyor (289 Jest sunucu, 108 Vitest istemci, 25 Chromium E2E). Sunucu satır kapsamı %98,1. 7 todo ve manuel D2 tekrarı (#181) bu toplama dahil değil. #186 aynı sonucu yerelde de bildiriyor. 9 Aralık sürüm adayı `v1.0-rc1` (`a75a544`) 418/418 idi. #182 ile #171 kapandı.
 - [v0.5 tarihsel kapsam](../test/kapsam-raporu.md): 22 Kasım'da 215 sunucu / 92 istemci / 20 E2E; yeni RC sonucu yerine kullanılmaz.
-- [PR #145 — Test Raporu v1](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/145): **açık**, nihai rapor olarak kabul edilmeden önce inceleme gerekir.
-- [PR #172 — UAT ve demo senaryosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/172): **açık**; 7/7 rapor UAT beyanları PR kapsamındadır, develop'a birleştiği iddia edilmez.
+- [PR #145 — Test Raporu v1](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/145): 10 Aralık’ta birleşti.
+- [PR #172 — UAT ve demo senaryosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/172): 9 Aralık’ta birleşti. Rapor UAT 7/7.
 - [PR #162 — staging/geri yükleme](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/162), [PR #163 — Docker'sız yedek demo](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/163), [PR #166 — giriş sınırı düzeltmesi](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/166): **birleşti**. PR'lardaki prova/test kanıtları, final sürümde ayrı onay gerektirir.
-- [PR #173 — yedek demo iyileştirmesi](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/173): **incelemede**.
+- [PR #173 — yedek demo iyileştirmesi](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/173): 9 Aralık’ta birleşti.
 - [#68 — RC kararı](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/68), [#75 — v1.0 etiketi ve iki prova](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/75), [#76 — prova](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/76): karar/prova kanıtları ve nihai sürüm etiketi ekip tarafından teyit edilecek.
 
 ## 4. Sunum ve teslim hazırlığı
 - [Final slayt içeriği](final-sunum.md), [önceki slayt taslağı](sunum-slayt-taslagi.md), [ekran akışı](../frontend/sunum-akisi.md).
-- Gerçek ekran görüntüsü ve demo videosu için [#78](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/78), [#80](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/80) kaynakları kontrol edilecek. **Dosya doğrulanmadan temsilî görsel üretilmez.**
-- Slayt PPTX ve PDF dışa aktarımı ayrıca teslim paketine eklenmelidir; GitHub'daki Markdown bu dosyaların yerine geçmez.
+- [Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35, 01:45).
+- Sunumdaki altı kare #187 kaydından alındı. #78 kapsamındaki ayrı ekran teslimi teyit bekliyor.
 
 ## 5. Son kontrol / onay kapıları
 - [x] #157 tarihsel rapor düzeltmesi Hakan onayı ve başarılı CI ardından birleştirildi.
-- [ ] #145 Test Raporu v1 ve #172 UAT sonuçlarının onaylı sürümde doğrulanması.
+- [ ] #186 incelemesi ve manuel D2 tekrarı (#181).
 - [ ] Hakan'ın 15 Aralık kod dondurma / v1.0 / 21 Aralık teslim kararlarının ilgili issue/etiket üzerinden nihai teyidi.
-- [ ] İki prova, demo ekran görüntüleri ve video linklerinin gerçek kanıtlarla eklenmesi.
-- [ ] Nihai belgelerin öğretim üyesi ve ekip kontrolü; sunum PPTX/PDF teslimi.
+- [ ] İki prova kaydı ve #78 teyidi.
+- [x] Sunum PPTX/PDF ve #187 video bağlantısı.
+- [ ] Öğretim üyesi ve ekip kontrolü.
 
 **Durum:** Belge ve derleme hazırdır; yukarıdaki dış bağımlılıklar nedeniyle #77'nin bütün Definition of Done ölçütleri tamamlandı diye kapatılmamalıdır. Refs #77.
