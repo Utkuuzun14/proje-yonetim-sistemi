@@ -682,3 +682,15 @@ small {
 
 /* Account text sits on the dark sidebar, not the light page background. */
 .sidebar p { color: #c0d1c7; }
+
+.project-members { margin-top: 1rem; }
+.project-members-list { padding: 0; list-style: none; }
+.project-members-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid #cad8cf;
+}

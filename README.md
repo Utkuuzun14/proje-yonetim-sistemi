@@ -112,6 +112,8 @@ Tek komutla **veri tabanı + API + arayüz** ayağa kalkar. Tablolar, migration'
 Kapatmak için `docker compose down` (verileri de silmek için `docker compose down -v`).
 Arayüz nginx üzerinden sunulur; `/api` istekleri aynı adres üzerinden API'ye aktarılır. Ek profil veya `.env` dosyası gerekmez.
 
+**Yedek sunum kaydı:** [Canlı uygulama demosunu indir (MP4)](docs/final/demo-video.mp4).
+
 **Sunum verisi (rapor demosu):** "Etkinlik Sitesi" projesini (10 görev, %40, 3 geciken) bugünün tarihine göre kurar. Tekrar çalıştırınca sayılar sıfırlanır; diğer projelere dokunmaz.
 
 ```bash
