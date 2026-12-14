@@ -4,7 +4,7 @@
 
 #77 takvimi H9/Sprint 8 (30 Kasım–6 Aralık) ile sona eriyor. 21 Aralık'a ertelenen teslim nedeniyle H10 ek hafta raporudur; resmî Sprint 9 kartı doğrulanmadı.
 
-## Bu hafta yapılanlar
+## Bu hafta yapılanlar (7–12 Aralık kesiti)
 | Kişi | Yapılan iş | Kart / PR |
 |---|---|---|
 | Hakan Koço | 9 Aralık RC kararı ve Karar 16 üyelik istisnası. | #68, #168 |
@@ -38,7 +38,7 @@
 | Buğra Durmuş | #183 kapatma, yedek demo kontrolü. | #80 |
 | Utku Uzun | D2 ve son entegre regresyon, #186 final test raporu. | #74, #181 |
 
-## Riskler
+## Riskler (12 Aralık itibarıyla)
 #185/#187/#188 açık; son entegre CI ve D2 bekliyor. Üye çıkarma atanan görevlerde kişi adını etkileyebilir; demo yeni projede yapılmalı. H10 günlük burndown bulunmadı; #40 yalnız Sprint 3. Gerçek ekran görüntüsü doğrulanmadığından eklenmedi. Nihai kabul/prova tamamlandı sayılmadı.
 
 ## 14 Aralık 2026 güncellemesi
@@ -48,6 +48,10 @@
 #188 sonrası develop `921621f` üzerinde CI ve Staging başarılı. #186, CI ve yerel koşu için 422/422 otomatik test bildiriyor (289 sunucu, 108 istemci, 25 Chromium E2E). Sunucu satır kapsamı %98,1. Yedi todo bu toplama dahil değil. 9 Aralık v1.0-rc1 (`a75a544`) sonucu 418/418 idi.
 
 Üye ekleme E2E testi geçti. Firefox D2 manuel tekrarı (#181), #186 incelemesi, v1.0 kararı (#75) ve prova kanıtları (#76) ayrıca izleniyor. Final teslim hedefi 21 Aralık.
+
+#178 açık. PPTX, PDF ve konuşma notları PR dalında bulunuyor. develop dalına henüz birleşmedi. #186 da açık. #81’de 14 Aralık tam koşusu kayıtlı.
+
+Takvim • #168 ve #188, 15 Aralık kod dondurma hedefini destekliyor. 15 Aralık 21.00 sunum teslim saati ekip teyidi bekliyor. #81’de 16 Aralık prova öncesi kontrol planlanıyor. #181’de 16 ve 18 Aralık öneri. 21 Aralık final hedefi korunuyor. v1.0 etiketi henüz yok.
 
 ## Kaynaklar
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/77
@@ -65,3 +69,5 @@
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819791
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/181
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/178
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/81
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/75
