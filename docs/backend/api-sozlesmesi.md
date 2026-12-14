@@ -5,7 +5,7 @@
 | Kart | #30 (iskelet + sözleşme v0.5) · #37 (auth) · #44 (RBAC + proje) · #51 (görev/yorum) · #58 (dosya) · #65 (rapor) · **#72 (v1.0, stabilizasyon)** |
 | Makine tarafından okunur hali | `server/src/docs/openapi.yaml` (sürüm 1.0.0) · çalışırken **http://localhost:5000/api/docs**, JSON: `/api/openapi.json` |
 | Uyum denetimi | `server/tests/unit/openapi.test.js`: uygulamadaki her rota dokümanda, dokümandaki her rota uygulamada olmalı |
-| Dondurma | v0.5: Sprint 2 sonunda Hakan (#33). v1.0: M5 sürüm adayı (#72); 21 uç noktanın hepsi uygulandı, taslak kalmadı. |
+| Dondurma | v0.5: Sprint 2 sonunda Hakan (#33). v1.0: M5 sürüm adayı (#72); 19 yoldaki 27 uç noktanın (işlem) hepsi uygulandı ve Swagger'da belgeli (`openapi.test.js`), taslak kalmadı. |
 
 ## 1. Ortak yanıt formatı
 
@@ -38,7 +38,7 @@ Hata:
 | 409 | `CONFLICT` | Tekil alan çakışması (ör. kayıtlı e-posta) ya da ilişkili kayıt istek sürerken silindi (#72) |
 | 413 | `PAYLOAD_TOO_LARGE` | İstek gövdesi 1 MB (JSON) ya da yüklenen dosya 10 MB sınırını aşıyor |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Gövde UTF-8 dışı bir kodlamayla gönderildi |
-| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 50 başarısız giriş (SRS 4.2, #146); `Retry-After` başlığı |
+| 429 | `TOO_MANY_REQUESTS` | 15 dk içinde aynı IP + e-posta için 5 ya da aynı IP için toplam 500 başarısız giriş (SRS 4.2, #146, #165); yanıtı bekleyen istekler de sayılır (#164); `Retry-After` başlığı |
 | 500 | `INTERNAL_ERROR` | Beklenmeyen hata — ayrıntı istemciye gönderilmez, sunucu loguna yazılır |
 | 503 | `SERVICE_UNAVAILABLE` | Veri tabanına ulaşılamıyor (`/api/health`) |
 

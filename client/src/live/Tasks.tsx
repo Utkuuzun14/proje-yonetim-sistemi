@@ -104,7 +104,7 @@ function Discussion({value,members}: {value:Task;members:Member[]}) {
       <ol className="task-comments">{comments.map(c=><li key={c.id}><strong>{c.author_id===null?'Silinmiş kullanıcı':person(members,c.author_id)}</strong> <time dateTime={c.created_at}>{time(c.created_at)}</time><p className="task-text">{c.content}</p></li>)}</ol>
       <form onSubmit={send}><label className="field"><span>Yorum yaz</span><textarea value={content} onChange={e=>setContent(e.target.value)} rows={3} disabled={busy} required/></label>{sendError && <p role="alert" className="alert">{sendError}</p>}<Button type="submit" disabled={busy||!content.trim()}>{busy?'Gönderiliyor…':'Yorum gönder'}</Button></form>
       <h3>Durum geçmişi</h3>{!changes.length && <p>Henüz durum değişikliği yok.</p>}
-      <ol>{changes.map(h=><li key={h.id}>{h.old_status?labels[h.old_status]:'Oluşturuldu'} → {labels[h.new_status]} · {h.changed_by_id===null?'Silinmiş kullanıcı':person(members,h.changed_by_id)} · <time dateTime={h.changed_at}>{time(h.changed_at)}</time></li>)}</ol>
+      <ol>{changes.map(h=><li key={h.id}>{h.old_status?labels[h.old_status]:'Oluşturuldu'} → {labels[h.new_status]} · {h.changed_by_id===null?'Silinmiş kullanıcı':(h.changed_by_name||person(members,h.changed_by_id))} · <time dateTime={h.changed_at}>{time(h.changed_at)}</time></li>)}</ol>
     </>}
   </>;
 }

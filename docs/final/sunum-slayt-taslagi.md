@@ -14,7 +14,7 @@ Proje/rol, görev/Kanban, takvim/salt okunur Gantt, dosya, üç temel rapor. Gü
 
 ## Slayt 3 — Mimari
 
-React/TypeScript → Express → PostgreSQL. JWT, proje üyeliği/yetki kontrolü, doğrulama ve dosya saklama. Kaynak: [mimari](../backend/teknoloji-notu-ve-mimari.md).
+React/TypeScript → Express → PostgreSQL. JWT, proje üyeliği/yetki kontrolü, doğrulama ve dosya saklama. Konuşma metni ve olası sorular: [mimari anlatımı](mimari-anlatimi.md) (#79); gerekçeler: [teknoloji notu](../backend/teknoloji-notu-ve-mimari.md).
 
 ## Slayt 4 — Demo başlangıcı
 

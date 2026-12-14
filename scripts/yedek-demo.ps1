@@ -9,7 +9,8 @@
 # Kullanım (depo kökünden, PowerShell):
 #   .\scripts\yedek-demo.ps1 -DbPassword <postgres_parolası>          # kur ve başlat
 #   .\scripts\yedek-demo.ps1 -DbPassword ... -Reset                   # VT'yi silip sıfırdan kur
-#   .\scripts\yedek-demo.ps1 -DbPassword ... -SkipInstall             # npm ci ve derlemeyi atla (2. çalıştırma)
+#   .\scripts\yedek-demo.ps1 -DbPassword ... -SkipInstall             # npm ci ve derlemeyi atla (2. çalıştırma;
+#                                                                     derleme başka API adresi içinse yine derlenir, #169)
 #   .\scripts\yedek-demo.ps1 -Stop                                    # API ve arayüzü durdur
 # Varsayılan bağlantı: postgres@localhost:5432, VT adı sektech_demo (geliştirme VT'sine dokunmaz).
 # =============================================================================
@@ -108,23 +109,33 @@ $ApiUrl = "http://127.0.0.1:$ApiPort"
 $WebUrl = "http://127.0.0.1:$WebPort"
 
 Step '3/5 Bağımlılıklar ve arayüz derlemesi'
-if (-not $SkipInstall -or -not (Test-Path (Join-Path $Root 'client/dist/index.html'))) {
-    foreach ($dir in @('server', 'client')) {
-        Push-Location (Join-Path $Root $dir)
-        try {
-            npm ci --no-audit --no-fund --loglevel=error
-            if ($LASTEXITCODE -ne 0) { Fail "npm ci başarısız ($dir)" }
-        } finally { Pop-Location }
-    }
+# API adresi derleme anında arayüze gömülür (VITE_API_URL). client/dist başka bir adresle derlenmişse
+# (ör. Docker'daki '/api' ya da farklı -ApiPort) -SkipInstall'da bile yeniden derlenir (#169).
+$ClientApiUrl = "$ApiUrl/api"
+$BuildStamp = Join-Path $Root 'client/dist/.yedek-demo-api-url'
+$builtFor = if (Test-Path $BuildStamp) { (Get-Content $BuildStamp -Raw).Trim() } else { $null }
+$installed = 0
+foreach ($dir in @('server', 'client')) {
+    if ($SkipInstall -and (Test-Path (Join-Path $Root "$dir/node_modules"))) { continue }
+    Push-Location (Join-Path $Root $dir)
+    try {
+        npm ci --no-audit --no-fund --loglevel=error
+        if ($LASTEXITCODE -ne 0) { Fail "npm ci başarısız ($dir)" }
+    } finally { Pop-Location }
+    $installed++
+}
+if (-not $SkipInstall -or $builtFor -ne $ClientApiUrl -or -not (Test-Path (Join-Path $Root 'client/dist/index.html'))) {
+    if ($SkipInstall) { Write-Host "   Mevcut derleme bu demo için değil ($(if ($builtFor) { $builtFor } else { 'adres bilinmiyor' })), yeniden derleniyor..." }
     Push-Location (Join-Path $Root 'client')
     try {
-        $env:VITE_API_URL = "$ApiUrl/api"
+        $env:VITE_API_URL = $ClientApiUrl
         npx vite build --logLevel error
         if ($LASTEXITCODE -ne 0) { Fail 'Arayüz derlenemedi' }
     } finally { Remove-Item Env:VITE_API_URL -ErrorAction SilentlyContinue; Pop-Location }
-    Ok 'Bağımlılıklar kuruldu, arayüz derlendi'
+    Set-Content -Path $BuildStamp -Value $ClientApiUrl -Encoding ASCII
+    Ok "Arayüz derlendi (API: $ClientApiUrl)$(if ($installed) { ", $installed klasörde bağımlılıklar kuruldu" })"
 } else {
-    Ok 'Atlandı (-SkipInstall)'
+    Ok "Atlandı (-SkipInstall): derleme zaten $ClientApiUrl için"
 }
 
 Step '4/5 API ve arayüz başlatılıyor'

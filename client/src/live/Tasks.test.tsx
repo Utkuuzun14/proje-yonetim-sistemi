@@ -147,4 +147,15 @@ describe('Gerçek görev/Kanban sözleşme entegrasyonu',()=>{
     const fetcher=backend();const original=fetcher.getMockImplementation()!;
     fetcher.mockImplementation((url,o)=>url.endsWith('/tasks')?Promise.resolve(failure(401)):original(url,o));page();expect(await screen.findByRole('button',{name:'Giriş yap'})).toBeInTheDocument();expect(sessionStorage.getItem(SESSION_KEY)).toBeNull();
   });
+  it('durum geçmişinde proje üyesi olmayan kullanıcının adını changed_by_name ile gösterir',async()=>{
+    const fetcher=backend(member);const original=fetcher.getMockImplementation()!;
+    fetcher.mockImplementation((url,o)=>url.endsWith('/history')?Promise.resolve(json([
+      {id:1,task_id:10,old_status:null,new_status:'To Do',changed_by_id:99,changed_by_name:'Hakan Koço',changed_at:'2026-11-02T10:00:00Z'},
+      {id:2,task_id:10,old_status:'To Do',new_status:'Done',changed_by_id:null,changed_by_name:null,changed_at:'2026-11-03T10:00:00Z'},
+    ])):original(url,o));
+    page();await open();
+    expect(screen.getByText(/Hakan Koço/)).toBeInTheDocument();
+    expect(screen.queryByText(/Kullanıcı #99/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Silinmiş kullanıcı/)).toBeInTheDocument();
+  });
 });
