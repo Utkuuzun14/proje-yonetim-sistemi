@@ -40,8 +40,8 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 
 ## 4. Sunum ve teslim hazırlığı
 - [Final slayt içeriği](final-sunum.md), [önceki slayt taslağı](sunum-slayt-taslagi.md), [ekran akışı](../frontend/sunum-akisi.md).
-- [Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35, 01:45).
-- Sunumdaki altı kare #187 kaydından alındı. #78 kapsamındaki ayrı ekran teslimi teyit bekliyor.
+- [Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35).
+- Sunumdaki beş kare #187 kaydından alındı. #78 kapsamındaki ayrı ekran teslimi teyit bekliyor.
 
 ## 5. Son kontrol / onay kapıları
 - [x] #157 tarihsel rapor düzeltmesi Hakan onayı ve başarılı CI ardından birleştirildi.
@@ -52,3 +52,5 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 - [ ] Öğretim üyesi ve ekip kontrolü.
 
 **Durum:** Belge ve derleme hazırdır; yukarıdaki dış bağımlılıklar nedeniyle #77'nin bütün Definition of Done ölçütleri tamamlandı diye kapatılmamalıdır. Refs #77.
+
+[Konuşmacı notları ve ekran kaynakları](konusmaci-notlari.md) · [Mert’in iki dakikası](mert-raporlama.md) · [Altıncı ekran, yerel raporlar](ekranlar/07.png)

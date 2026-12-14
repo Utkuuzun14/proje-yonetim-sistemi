@@ -36,8 +36,10 @@ JWT doğrulama, yetki izolasyonu, dosya sınırları, giriş sınırlayıcı (#1
 **Önerilen 10 dakikalık akış:** 1 dk problem/ürün → 1 dk mimari/rol → 4 dk proje, Kanban, takvim ve dosya demosu → 2 dk üç rapor → 1 dk test/kalite → 1 dk sonuç/soru. Bu süre dağılımı bir **öneridir**, yapılmış prova iddiası değildir. Konuşmacılar, ekran kayıtları ve yedek kurulum prova sırasında netleştirilecek.
 
 ## Sunum dosyaları ve açık işler
-[Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35, 01:45).
+[Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35).
 
 - [x] #145, #172, #173 ve #174 develop dalına alındı.
 - [ ] Manuel D2 (#181), #186 incelemesi ve #78 ekran kanıtlarının teyidi.
 - [ ] #75 sürüm onayı, #76 iki prova ve nihai ekip onayı.
+
+[Konuşmacı notları ve ekran kaynakları](konusmaci-notlari.md) · [Mert’in iki dakikası](mert-raporlama.md) · [Altıncı ekran, yerel raporlar](ekranlar/07.png)
