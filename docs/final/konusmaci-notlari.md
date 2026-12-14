@@ -1,33 +1,123 @@
-# SEK TECH • 10 dakikalık prova metni
+# SEK TECH • 10 dakikalık prova akışı
 
-[Sunum](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Yerel MP4](demo-video.mp4) · [Mert’in metni](mert-raporlama.md)
+Konuşmacı dağılımı öneridir. İlk prova hedefi 16 Aralık 2026. Yedekler 16–26 soru-cevap içindir. [Teknik sorular](sunum-soru-cevap.md) · [Prova listesi](prova-kontrol-listesi.md)
 
-14 Aralık 2026. Konuşmacı dağılımı öneridir. Her satırdaki süre ekran geçişini de kapsar. Ekip henüz bu akış için süreli prova kaydı sunmadı.
+## 1. Hakan • 00:00–00:15 (15 sn)
 
-| Slayt | Süre | Önerilen konuşmacı | Söylenecek söz ve gösterilecek işlem |
-|---|---|---|---|
-| 1 | 00:00–00:25 | Hakan | “Yedi kişilik ekibimizle bir projenin kuruluşundan sonuç raporuna kadar aynı işi takip edeceğiz.” Giriş ekranını göster. |
-| 2 | 00:25–01:00 | Hakan | “Bir ekip üyesi bugün hangi işten sorumlu olduğunu, yönetici ise hangi işin geciktiğini görmek istiyor.” Proje listesinden demo senaryosuna geç. |
-| 3 | 01:00–02:00 | Mustafa | “Görev formu React üzerinden Express API’ye ulaşır. Sunucu kimliği ve üyeliği kontrol eder. PostgreSQL hem görevi hem durum değişikliklerini saklar.” [Mimari anlatımını](mimari-anlatimi.md) kullan. |
-| 4 | 02:00–03:15 | Ümit | “Önce ayrı bir prova projesi açıyorum. Üye ekleme seçeneğini yönetici kullanabiliyor.” Bir üye seç, kaydet, ekip üyesi görünümüyle karşılaştır. |
-| 5 | 03:15–05:00 | Ümit | Bir görev oluştur, ata, Kanban’da taşı ve geçmişi aç. “Bu hareketi kimin yaptığını burada görebiliriz.” Takvimde tarihi ve salt okunur Gantt çizelgesini göster. |
-| 6 | 05:00–06:00 | Buğra | Küçük bir örnek PDF yükle ve indir. “Dosya bu projeye bağlı. Erişim için sunucu üyeliği kontrol eder.” Mert’e geçerken Etkinlik Sitesi’ni aç. |
-| 7 | 06:00–08:00 | Mert | Proje ilerlemesini, kişi dağılımını ve tarih aralığını sırayla göster. [Okuma metni](mert-raporlama.md). |
-| 8 | 08:00–09:00 | Utku | “14 Aralık sürümünde 289 sunucu, 108 istemci ve 25 Chromium testi geçti. Yedi planlı test sayıya dahil değil. Manuel Firefox D2 ayrı izleniyor.” [CI kaydı](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819583). |
-| 9 | 09:00–09:30 | Buğra | “Giriş denemelerine sınır koyduk. Ekip geri yüklemeyi denedi. Bağlantı kesilirse aynı akışı yerel videodan sürdürebiliriz.” |
-| 10 | 09:30–10:00 | Hakan | “21 Aralık teslimi için manuel kontrol, prova ve sürüm kararı ayrı kayıtlarla izleniyor.” Son soruyu al. |
+Bir etkinlik sitesini yayına hazırladığımızı düşünün. Kimin hangi işi üstlendiğini ve teslimi neyin geciktirdiğini aynı projede nasıl takip ettiğimizi göstereceğiz.
 
-## Çevrimdışı yedek
+**Uygulama ve vurgu** — Kanban ekranını işaretle.
 
-Önceden [MP4 kaydını indir](https://github.com/Utkuuzun14/proje-yonetim-sistemi/raw/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4). PPTX, PDF ve demo-video.mp4 dosyalarını aynı klasöre koy. Wi-Fi kapalıyken videoyu VLC ile açıp 00:25 ve 01:45’e atlayarak dene. Canlı demo kesilirse kronometreyi sürdür, ilgili bölüme atla ve anlatımı devam ettir. Rapor verisini değiştirmemek için görevleri ayrı prova projesinde düzenle.
+**Geçiş** — İhtiyacı Abdulkahhar anlatacak.
 
-## Görsellerin kaynağı
+## 2. Abdulkahhar • 00:15–00:35 (20 sn)
 
-[PR #187](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/187) videosunun develop 921621f kopyası, 1440 × 1000. Kayıt anındaki uygulama SHA’sı ayrıca doğrulanmadı. Slayt ve video zamanı eşlemesi şöyledir.
+Bir iş mesajda, son dosya başka bir klasörde kalınca ekibin hangi bilgiye güveneceği belirsizleşiyor. Bu yüzden sorumluyu, kararı ve teslim tarihini aynı göreve bağladık.
 
-- 1 [Giriş](ekranlar/01.jpg) 00:05
-- 2 [Projeler](ekranlar/02.jpg) 02:15
-- 4 [Üyelik](ekranlar/04.jpg) 00:25
-- 5 [Kanban](ekranlar/05.jpg) 00:55
-- 6 [Dosyalar](ekranlar/06.jpg) 01:35
-- 7 [Raporlar](ekranlar/07.png) 14 Aralık yerel Chromium, develop 921621f, [#159 veri seti](../../database/demo-veri.sql). Sunumda aynı ekranın JPEG kopyası var.
+**Uygulama ve vurgu** — Görev ve yorum satırlarını eşleştir.
+
+**Geçiş** — Bunu beş modül üzerinden izleyelim.
+
+## 3. Abdulkahhar • 00:35–00:55 (20 sn)
+
+Küçük bir yazılım ekibinde yönetici üyeyi seçiyor, işi atıyor. Üye tarihini görüyor, dosyasını paylaşıyor. Yönetici aynı veriden ilerlemeyi okuyor.
+
+**Uygulama ve vurgu** — Akışı soldan sağa izle.
+
+**Geçiş** — Hakan, bu akışı kimler geliştirdi?
+
+## 4. Hakan • 00:55–01:15 (20 sn)
+
+Ürün sahibi kabul koşullarını belirledi. Arayüz, API ve veri tarafını üç arkadaşımız üstlendi. Test ve raporlama sorumlularımız da sonuçları kontrol etti ve kaydetti.
+
+**Uygulama ve vurgu** — İsimleri tek tek okuma. Sorumluluk ayrımını göster.
+
+**Geçiş** — Takvimdeki en büyük değişiklik MVP aşamasındaydı.
+
+## 5. Hakan • 01:15–01:50 (35 sn)
+
+İlk planda MVP için 8 Kasım’ı hedeflemiştik. v0.5 birleşmesi 22 Kasım’da, canlı kabul bir gün sonra gerçekleşti. Özellikleri 29 Kasım’da dondurduk. Sürüm adayı 9 Aralık’ta çıktı. Ek haftada üyelik akışını tamamladık. 21 Aralık final hedefimiz.
+
+**Uygulama ve vurgu** — Plan ile fiilî tarihleri karşılaştır. Prova yapılmış gibi konuşma.
+
+**Geçiş** — Bir değişikliğin nasıl ilerlediğini göstereyim.
+
+## 6. Hakan • 01:50–02:20 (30 sn)
+
+Üyelik ekranını eklemek için önce istisna kararı aldık. Ümit kartı üstlendi. Utku değişikliği inceledi. Testler ve staging kontrolünden sonra ekip kodu birleştirdi. Haftalık raporda bu adımları izledik. Kullanıcı kontrolünü ise ayrı takip ediyoruz.
+
+**Uygulama ve vurgu** — #179 ve #185 kaydına işaret et.
+
+**Geçiş** — Mustafa, bu işlem sistemde nasıl ilerliyor?
+
+## 7. Mustafa • 02:20–03:00 (40 sn)
+
+Kullanıcı üye ekle dediğinde React bir istek gönderiyor. Express önce oturumu ve yetkiyi denetliyor. İzin varsa üyelik ilişkisini PostgreSQL’e yazıyoruz. Bu ayrım sayesinde arayüz değişse bile yetki kuralları sunucuda kalıyor. OpenAPI, iki tarafın hangi veriyi beklediğini tanımlıyor.
+
+**Uygulama ve vurgu** — İstek, kontrol ve kayıt yönünü izle.
+
+**Geçiş** — Ümit aynı işlemi uygulamada gösterecek.
+
+## 8. Ümit • 03:00–03:50 (50 sn)
+
+Yönetici olarak giriş yaptım. Yeni proje için ad ve tarih giriyorum. Projeyi açıp Üye ekle ile ekipten birini seçiyorum. Listede artık adı var. Çıkar işlemi de burada. Üyenin görebildiği projeler erişimine bağlı.
+
+**Uygulama ve vurgu** — Ayrı prova projesi oluştur. İki üyeden yalnızca görevsiz deneme üyesini çıkar. Etkinlik Sitesi verisini değiştirme.
+
+**Geçiş** — Şimdi bir görev atayalım.
+
+## 9. Ümit • 03:50–04:45 (55 sn)
+
+Göreve bir sorumlu ve bitiş tarihi veriyorum. Kartı devam eden işlere taşıyorum. Bir yorum ekleyip işi tamamladığımda değişikliği geçmişte görebiliyoruz. Aynı tarihler takvimde ve Gantt’ta görünüyor. Tarih değişikliğini görev formundan yapıyoruz.
+
+**Uygulama ve vurgu** — Önceden hazırlanmış prova görevini taşı. Geçmişi ve Gantt’ı göster.
+
+**Geçiş** — Buğra, dosyayı nasıl paylaşıyoruz?
+
+## 10. Buğra / Mert • 04:45–07:10 (145 sn)
+
+Buğra: Küçük bir PDF seçip projeye yüklüyorum. Listede dosyanın adını ve indirme seçeneğini görüyoruz. Sunucu erişimi tekrar denetliyor. Mert, şimdi bu projenin ilerlemesine bakalım.
+
+**Uygulama ve vurgu** — 04:45–05:10 Buğra dosyayı gösterir. 05:10–07:10 Mert ayrı metni uygular. Etkinlik Sitesi raporunu aç.
+
+[Mert’in iki dakikalık metni](mert-raporlama.md)
+
+**Geçiş** — Utku, bu sonuçları nasıl sınadık?
+
+## 11. Utku • 07:10–08:00 (50 sn)
+
+14 Aralık’ta develop dalındaki aynı sürümü üç düzeyde sınadık. Sunucuda 289, istemcide 108, Chromium’da 25 test geçti. Yedi planlı test sayıya dahil değil. Sunucuda satır kapsamı yüzde 98,1. Firefox’ta üyelik adımının manuel tekrarı ayrıca bekleniyor.
+
+**Uygulama ve vurgu** — Toplam ile kapsamın farklı ölçüler olduğunu vurgula.
+
+**Geçiş** — Buğra, dağıtım tarafını da anlatalım.
+
+## 12. Buğra • 08:00–08:45 (45 sn)
+
+Parolaları bcrypt ile özetliyoruz. Sunucu girdileri kontrol ediyor, giriş denemelerini sınırlıyor. Dosyaya erişimde üyeliğe tekrar bakıyor. Ortamları Compose ile kuruyoruz. Ekip geri yüklemeyi de denedi. Bağlantı kesilirse yerel kaydımız hazır.
+
+**Uygulama ve vurgu** — MP4 dosyasını arka planda hazır tut.
+
+**Geçiş** — Hakan risk kararlarını özetleyecek.
+
+## 13. Hakan • 08:45–09:20 (35 sn)
+
+Özellik dondurulduktan sonra üyelik akışında bir eksik gördük. Karar 16 ile kapsamı üye ekleme ve çıkarmayla sınırladık. Yönlendirme paketini de güncelledik. Otomatik testler geçti. Manuel deneme ve sürüm onayını ayrıca izliyoruz.
+
+**Uygulama ve vurgu** — Riskten karara doğru tek satırı oku.
+
+**Geçiş** — Teslim dosyalarını Mert toparlasın.
+
+## 14. Mert • 09:20–09:45 (25 sn)
+
+Ürünle birlikte kurulum, API, mimari ve kullanım belgelerini derledik. On haftalık rapor ve karar kayıtlarıyla değişikliklerin izini sürebiliyoruz. Son test kaydı ve demo videosu da pakette. Nihai sürüm kararı açık.
+
+**Uygulama ve vurgu** — Teslim dizinini hazır tut.
+
+**Geçiş** — Son sözü Hakan’a bırakıyorum.
+
+## 15. Hakan • 09:45–10:00 (15 sn)
+
+Bir görevin kime verildiğini, ne zaman tamamlandığını ve sonucun nasıl doğrulandığını birlikte gördük. Dilerseniz uygulamada bir adımı tekrar açabiliriz. Sorularınızı alalım.
+
+**Uygulama ve vurgu** — Kronometreyi durdur. Sorular için ek slaytlara geç.
