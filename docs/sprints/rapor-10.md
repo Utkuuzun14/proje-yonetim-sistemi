@@ -41,6 +41,14 @@
 ## Riskler
 #185/#187/#188 açık; son entegre CI ve D2 bekliyor. Üye çıkarma atanan görevlerde kişi adını etkileyebilir; demo yeni projede yapılmalı. H10 günlük burndown bulunmadı; #40 yalnız Sprint 3. Gerçek ekran görüntüsü doğrulanmadığından eklenmedi. Nihai kabul/prova tamamlandı sayılmadı.
 
+## 14 Aralık 2026 güncellemesi
+
+7–12 Aralık kaydından sonra ekip #185 üye yönetimini, #187 MP4 demo videosunu ve #188 react-router düzeltmesini develop dalına aldı. #178 dalına düzenlenebilir sunum ve PDF eklendi (f8809bf).
+
+#188 sonrası develop `921621f` üzerinde CI ve Staging başarılı. #186, CI ve yerel koşu için 422/422 otomatik test bildiriyor (289 sunucu, 108 istemci, 25 Chromium E2E). Sunucu satır kapsamı %98,1. Yedi todo bu toplama dahil değil. 9 Aralık v1.0-rc1 (`a75a544`) sonucu 418/418 idi.
+
+Üye ekleme E2E testi geçti. Firefox D2 manuel tekrarı (#181), #186 incelemesi, v1.0 kararı (#75) ve prova kanıtları (#76) ayrıca izleniyor. Final teslim hedefi 21 Aralık.
+
 ## Kaynaklar
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/77
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/68
@@ -53,3 +61,7 @@
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/187
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/188
 - https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/develop/docs/sablonlar/haftalik-rapor.md
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819583
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819791
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/181
+- https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/178
