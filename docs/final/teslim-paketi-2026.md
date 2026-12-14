@@ -54,3 +54,10 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 **Durum:** Belge ve derleme hazırdır; yukarıdaki dış bağımlılıklar nedeniyle #77'nin bütün Definition of Done ölçütleri tamamlandı diye kapatılmamalıdır. Refs #77.
 
 [Konuşmacı notları ve ekran kaynakları](konusmaci-notlari.md) · [Mert’in iki dakikası](mert-raporlama.md) · [Altıncı ekran, yerel raporlar](ekranlar/07.png)
+
+## 14 Aralık ekleri
+
+- Haftalık ek dizini 1–9 yukarıda. [10. hafta Markdown](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.md) ve [PDF](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.pdf) #189 dalında. [On haftanın çevrimdışı eki](haftalik-ekler.zip) Markdown kopyalarını içerir.
+- [#49 MVP raporu](../sprints/rapor-05.md) ve [8 Kasım planı](../tutanaklar/2026-11-08-sprint-4-kararlari.md). #157 düzeltmesi geçerlidir. [23 Kasım UAT](../urun/48-mvp-uat-ve-ara-demo.md) 7/7 senaryo kabulünü gösterir. 8 Kasım toplantı gerçekleşmesi, tarihli Sprint 4 paydası ve günlük kalan iş serisi doğrulanmadı. #40 Sprint 3 verisidir.
+- [#56 kullanım ve dönem seçimi](../kilavuz.md), [#63 API karşılaştırması](rapor-dogrulama.md), [#70 taslak](dokuman-v0.9.md).
+- [Karar 16 tutanağı](../tutanaklar/2026-12-09-karar-16.md) 9 Aralık’ta üye yönetimi istisnası getirdi. #185, #187 ve #188 14 Aralık’ta birleşti. [#81](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/81) tam koşuyu kaydediyor. 16 Aralık provası plan aşamasında. #75 kararı ve manuel D2 açık.

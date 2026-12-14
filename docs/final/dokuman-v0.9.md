@@ -46,3 +46,7 @@ Dönemde Done olup sonra geri alınan görev dönem olay sayımında sayılır; 
 | RC ve final | Güncel SHA’da regresyon, UAT, dağıtım/geri yükleme, onay ve sunum provası bekliyor |
 
 Yeni özellik eklenmez; freeze kapsamını etkileyen açık PR kararını Hakan vermelidir. Bu belge tüm kriterlerin karşılandığını iddia etmez.
+
+## 14 Aralık eki
+
+Yukarıdaki durum tablosu ilk taslağa aittir. [Canlı karşılaştırma](rapor-dogrulama.md), [PowerPoint](final-sunum.pptx), [PDF](final-sunum.pdf) ve [konuşma planı](konusmaci-notlari.md) #178 dalındadır. #156 ile birleşen v0.9 bir taslaktır. Eski PDF asıllarıyla karşılaştırma ve nihai ekip onayı doğrulanmadı.
