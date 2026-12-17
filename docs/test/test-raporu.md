@@ -6,12 +6,12 @@
 | Kart | #74 · Sprint 7 ("Tam regresyon ve Test Raporu v1") · M5 |
 | Sorumlu | Utku Uzun (Test Uzmanı / CI Sorumlusu) |
 | Onay | Hakan Koço (Proje Yöneticisi) |
-| Sürüm | **RC adayı: develop `1092e34`** (6 Aralık 2026, #166 dahil) · RC etiketi ve `main` ⏳ (Hakan, #68 / #75) |
+| Sürüm | **RC: `v1.0-rc1` = develop `a75a544`** (9 Aralık 2026, Hakan, #68) · tam koşu `1092e34` (CI) ve `ce3bfda` (yerel); sonrasında giren #173, #182 ve doküman PR'ları `a75a544`'te CI + Staging ile doğrulandı · **Son tam koşu (kod dondurma): develop `921621f`** (14 Aralık 2026, #188 sonrası, #81) · `main` ve v1.0 ⏳ (#75) |
 | Önceki sürüm | `v0.5` · `main` @ `edb4118` (22 Kasım 2026, ara demo) |
 | Test dönemi | 23 – 30 Kasım 2026 (H8) · RC öncesi son tam koşu: 30 Kasım, develop `4ef9b63` |
 | İlgili | [Test Planı](test-plani.md) · [Test Stratejisi](test-stratejisi.md) · [Regresyon Listesi](regresyon-listesi.md) · [Kapsam Raporu](kapsam-raporu.md) · [Test Turu #1](test-turlari/tur-01.md) |
 
-> **Durum: v1, RC koşusu tamam (6 Aralık CI, develop `1092e34`; 7 Aralık yerel Docker tekrarı ve performans, `ce3bfda`).** Otomatik regresyon, kapsam, performans, staging ve hata istatistikleri RC commit'inde dolu (§1). Bekleyen: Firefox görsel kontrolü (#172), RC etiketi ve kararı (Hakan, #68 / #75). `⏳` hücreleri bunları bekler.
+> **Durum: v1, RC koşusu tamam (6 Aralık CI, develop `1092e34`; 7 Aralık yerel Docker tekrarı ve performans, `ce3bfda`).** Otomatik regresyon, kapsam, performans, staging ve hata istatistikleri RC commit'inde dolu (§1). **9 Aralık:** Hakan RC'yi verdi (`v1.0-rc1`). Firefox kontrolü #172 ile geldi (§4.1), #171 #182 ile kapandı, **açık hata 0** (§6). **14 Aralık:** #185 (üye ekleme ekranı), #187 (demo videosu) ve #188 (react-router yaması + sürüm notları) develop'a girdi; kod donduruldu. develop `921621f` üzerinde son tam koşu CI'da ve yerelde **422/422** (§1, "Son tam koşu"). **Test önerisi: v1.0'a hazır.** Bekleyen: D2 manuel tekrarı (Abdulkahhar, #181), `main` + v1.0 etiketi (Hakan, #75).
 > v0.5 sütunları 22 Kasım ölçümüdür ve karşılaştırma için tutulur. "RC öncesi" sütunları 25 Kasım'da develop `cfb6e0c` üzerinde
 > koşulan tam otomatik regresyondur (rapor modülü hariç). RC'de yalnız rapor modülü eklenip kısa tekrar koşulacak.
 > **29 Kasım güncellemesi:** Rapor API'si (#150) ve rapor ekranları (#151) onaylı, ancak henüz develop'ta değil. Rapor testleri
@@ -25,9 +25,9 @@
 
 | Çıkış kriteri ([Test Planı §5](test-plani.md)) | Durum | Kanıt |
 |---|---|---|
-| Kritik ve Yüksek önemde açık hata yok | ✅ (6 Ara: #164 #166 ile kapandı; açık yalnız #171 Düşük) | §6 |
+| Kritik ve Yüksek önemde açık hata yok | ✅ (9 Ara: açık hata yok · #164 6 Ara #166 ile, #171 9 Ara #182 ile kapandı) | §6 |
 | Orta önemdeki açık hatalar için karar verilmiş | ✅ (#146 ve #165 düzeltildi, kapandı; açık Orta yok) | §6.3 |
-| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ RC commit'inde **417/417** (CI) · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ⏳ | §3, §4 |
+| Tam regresyon geçti (otomatik + manuel) | Otomatik ✅ **son koşu `921621f`'de 422/422** (sunucu 289, istemci 108, E2E 25; CI + yerel) · `v1.0-rc1`'de 418/418 · Manuel: Chrome ✅ (Utku 25 Kas; Abdulkahhar 5 Ara, #172) · Firefox ✅ (Abdulkahhar 9 Ara, Firefox 142.0.1, #172) · D2: üye ekleme ekranı #185 ile geldi, otomatik E2E (`project-members.spec.js`) ✅, manuel tekrar Abdulkahhar'da (#181) | §3, §4 |
 | Smoke testi yayın ortamında geçti | Yerel ✅ · Staging ✅ RC commit'inde (CI `Staging` işi + 3 Ara yerel) · Yayın: staging ile aynı yapılandırma (#162 kapsam notu) | §5.1 |
 | Temel performans ölçüldü | ✅ RC commit'inde (7 Ara, `ce3bfda`, yerel Docker: tüm p95 ≤ 18,4 ms, giriş 69 ms, paket 115 KB gzip) | §5.2 |
 | Sistem yayın ortamında çalışıyor (Buğra) | ✅ staging dağıtımı ve 32 sn geri yükleme provası RC commit'inde CI'da geçti (#73 kapandı) | §5.1 |
@@ -47,7 +47,25 @@ Sunucu kapsamı: komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1. S
 Sunucu **289/289** (7 todo, 18 dosya), kapsam komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1 (CI ile birebir) · istemci lint ✅, derleme ✅, **104/104** · Docker Compose smoke **2/2** · E2E (Chromium) **24/24** · performans: tüm uç noktalar p95 ≤ 18,4 ms, giriş 69 ms (§5.2). CI ve yerel sonuçlar aynı.
 Not: Docker Desktop'ın önceki çökmesi `node:22-alpine` temel imajını bozmuştu (istemci derlemesi `dist` üretmeden geçiyordu); imaj ve derleme önbelleği silinip yeniden indirildi. Uygulama hatası değil.
 
-**Test önerisi (Utku):** *RC uygun.* Kritik/Yüksek ve Orta açık hata yok. Açık kalan: Firefox görsel kontrolü (#172, Abdulkahhar) ve #171 (Düşük, sunumda Proje 1 kullanılarak önlendi). **RC kararı ve etiket Hakan'da (#68, #75).**
+**Son tam koşu — kod dondurma (14 Aralık, Utku, #81):** #188 develop'a girdikten sonra (`921621f`), kod dondurmanın son commit'inde tüm otomatik katmanlar iki ortamda koşuldu.
+
+| Katman | CI ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819583)) | Yerel (Linux, PostgreSQL 16 + Node 22, VT sıfırdan: init + 002–004 + seed) |
+|---|---|---|
+| Sunucu birim + API (Jest) | ✅ 289/289, 7 todo (18 dosya) | ✅ 289/289, 7 todo (18 dosya) |
+| Sunucu kapsamı | komut %97,17 · dal %89,55 · fonksiyon %100 · satır %98,1 | birebir aynı |
+| İstemci lint + bileşen (Vitest) + derleme | ✅ 108/108 (11 dosya) | ✅ lint 0 uyarı · 108/108 · derleme ✅ (JS 114 KB gzip) |
+| Tam sistem smoke (`compose-smoke.mjs`) | ✅ (Docker Compose) | ✅ 2/2 (nginx eşdeğeri `/api` vekili ile) |
+| E2E (Playwright, Chromium) | ✅ 25/25 (üye ekleme E2E'si dahil) | ✅ 25/25 |
+| Bağımlılık denetimi (`npm audit`) | 0 açık | sunucu 0 · istemci 0 |
+| Staging dağıtımı + geri yükleme ([çalışma](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819791)) | ✅ geri yükleme 32 sn | — (Buğra #80'de yedek ortamı son develop ile ayrıca doğruladı) |
+
+**Toplam: 422/422 geçti, 0 başarısız, 0 kararsız (flaky).** RC'ye göre fark: +3 istemci testi (#185), +1 E2E (üye ekleme), sunucu değişmedi. Açık hata 0 (§6).
+
+**Test önerisi (14 Aralık, Utku): ✅ v1.0'a hazır.** Kritik/Yüksek/Orta açık hata yok, kod dondurma commit'inde tüm otomatik regresyon CI'da ve yerelde yeşil. Açık kalan tek madde manuel D2 tekrarı (#181, Abdulkahhar); otomatik karşılığı geçti. `main` birleştirmesi ve v1.0 etiketi Hakan'da (#75).
+
+**Test önerisi (Utku, RC):** *RC uygun.* Kritik/Yüksek ve Orta açık hata yok. Açık kalan: Firefox görsel kontrolü (#172, Abdulkahhar) ve #171 (Düşük, sunumda Proje 1 kullanılarak önlendi). **RC kararı ve etiket Hakan'da (#68, #75).**
+
+**RC kararı (9 Aralık, Hakan):** `v1.0-rc1` = develop `a75a544` ([CI](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/48320664292) ve [Staging](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/48320664346) yeşil). Aynı gün #182 (#171 düzeltmesi), #173 (yedek demo betiği), #172, #174, #176 girdi. Firefox ✅, açık hata 0. Test tarafında RC için açık madde kalmadı.
 
 **Güncelleme (2 Aralık, Utku):** Düzeltme #166'da (Utku yazdı), inceleme bekliyor; **#164 ve #165 hâlâ açık, RC koşulu sürüyor.**
 Kendi gözden geçirmemde #166'nın ilk hâlinde bir eksik çıktı: farklı hesaplara eşzamanlı deneme IP tavanını aşabiliyordu (tavan 50 iken 200/200). İkinci commit'te düzeltildi (50/200), testi eklendi.
@@ -124,18 +142,18 @@ Liste: [Regresyon Listesi](regresyon-listesi.md). Sonuç: ✅ geçti · ❌ kald
 | 6a. Takvim / Gantt | TS-TKV-01…03, TS-GNT-01 | ✅ | — | 4 | 0 | 0 | RC öncesi |
 | 6b. Dosyalar | TS-DSY-01…04 | ✅ | — | 4 | 0 | 0 | RC öncesi · 29 Kas başlık beklemesi düzeltildi (#147, §3.3) |
 | 6c. Raporlar | R-01…R-07 | API ✅ (#144, develop) · E2E ✅ 4/4 (#160) | ✅ tarayıcı (#151 incelemesi, 29 Kas ekran turu) | 7 | 0 | 0 | 30 Kas: #150, #151, #153, #144 develop'ta. Demo verisi (#159) ile 10 görev / %40 / 3 geciken API'den doğrulandı · canlı kabul #62 |
-| 7. Manuel kontroller | 4 | — | 4 | ⏳ | ⏳ | ⏳ | §4.1 |
+| 7. Manuel kontroller | 4 | — | 4 | 4 | 0 | 0 | Chrome + Firefox (9 Ara) · D2 üye ekleme ekranını bekliyor (#179) · §4.1 |
 
 ### 4.1 Manuel kontroller
 
 | ID | Kontrol | Chrome | Firefox | Not |
 |---|---|---|---|---|
-| R-M-01 | Görsel tutarlılık, responsive (1366, 1920, tablet 768) | ✅ | ⏳ | 6 ekran × 3 genişlik, hiçbirinde yatay kaydırma yok. Tablette takvim ızgarası etiketli, kaydırılabilir bölge içinde yatay kayıyor (tasarım gereği). Dosyalar başlığı proje adı yerine "Proje #1 dosyaları" (bulgu M-2) |
-| R-M-02 | Klavye ile gezinme, odak görünürlüğü, renk kontrastı | ⚠️ | ⏳ | Giriş ve Kanban'da sekme sırası mantıklı, her öğede odak halkası var. "İçeriğe geç" bağlantısı ana içeriğe odaklıyor. Klavyeyle giriş ve durum değiştirme çalışıyor. Form alanlarının hepsi etiketli. **Kontrast:** kenar çubuğundaki kullanıcı adı ve rol 2,77:1 (AA için 4,5:1 gerekir), tüm ekranlarda (bulgu M-1). Diğer metinlerin hepsi AA'yı geçiyor |
-| R-M-03 | Boş / yükleniyor / hata durumları (her ekran) | ✅ | ⏳ | **Boş:** görev, takvim ve dosyada açıklayıcı mesaj var. **Yükleniyor:** 6 ekranda da `aria-live` ile duyuruluyor. **Hata:** API kapalıyken 7–9 sn sonra hata mesajı ve "Tekrar dene" / "Listeyi yenile" çıkıyor, API açılınca düğme veriyi geri getiriyor. Mesajlar ekranlar arasında farklı ("Sunucu zamanında yanıt vermedi" / "İşlem tamamlanamadı"), işlevi etkilemiyor |
-| R-M-04 | Sunum senaryosu baştan sona | ⏳ | — | Abdulkahhar, #69 UAT ile birlikte ([Manuel Kontrol Listesi](manuel-kontrol-listesi.md) §D) |
+| R-M-01 | Görsel tutarlılık, responsive (1366, 1920, tablet 768) | ✅ | ✅ | 6 ekran × 3 genişlik, hiçbirinde yatay kaydırma yok. Tablette takvim ızgarası etiketli, kaydırılabilir bölge içinde yatay kayıyor (tasarım gereği). Dosyalar başlığı proje adı yerine "Proje #1 dosyaları" (bulgu M-2) |
+| R-M-02 | Klavye ile gezinme, odak görünürlüğü, renk kontrastı | ⚠️ → ✅ (#148) | ✅ | Giriş ve Kanban'da sekme sırası mantıklı, her öğede odak halkası var. "İçeriğe geç" bağlantısı ana içeriğe odaklıyor. Klavyeyle giriş ve durum değiştirme çalışıyor. Form alanlarının hepsi etiketli. **Kontrast:** kenar çubuğundaki kullanıcı adı ve rol 2,77:1 (AA için 4,5:1 gerekir), tüm ekranlarda (bulgu M-1). Diğer metinlerin hepsi AA'yı geçiyor. **#148 ile düzeltildi (28 Kas, #138): yeni oran 9,42:1** |
+| R-M-03 | Boş / yükleniyor / hata durumları (her ekran) | ✅ | ✅ | **Boş:** görev, takvim ve dosyada açıklayıcı mesaj var. **Yükleniyor:** 6 ekranda da `aria-live` ile duyuruluyor. **Hata:** API kapalıyken 7–9 sn sonra hata mesajı ve "Tekrar dene" / "Listeyi yenile" çıkıyor, API açılınca düğme veriyi geri getiriyor. Mesajlar ekranlar arasında farklı ("Sunucu zamanında yanıt vermedi" / "İşlem tamamlanamadı"), işlevi etkilemiyor |
+| R-M-04 | Sunum senaryosu baştan sona | ✅ (D2 hariç) | ✅ (D2 hariç) | Abdulkahhar, #69 UAT ([Manuel Kontrol Listesi](manuel-kontrol-listesi.md) §D): D1, D3–D9 geçti. D2 (arayüzden üye ekleme) yapılamıyor, hazır üyelikli projeyle geçildi; #179 girince yeniden koşulacak |
 
-Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasının tarayıcısı (Chromium). Kontrast WCAG 2.1 formülüyle, sayfadaki hesaplanmış renklerden ölçüldü. Firefox sütunu ve R-M-04, #69 UAT kapsamında [Manuel Kontrol Listesi](manuel-kontrol-listesi.md) ile elle koşulacak.
+Chrome sütunu: 25 Kasım, yerel Docker Compose, Claude masaüstü uygulamasının tarayıcısı (Chromium). Kontrast WCAG 2.1 formülüyle, sayfadaki hesaplanmış renklerden ölçüldü. Firefox sütunu ve R-M-04: Abdulkahhar, 9 Aralık, develop `55cdef0`, Firefox 142.0.1 (Playwright'ın Firefox derlemesi, otomasyon destekli; C2–C3 API süreci gerçekten durdurularak canlı). A–C üç genişlikte (1366, 1920, 768) geçti, yatay taşma yok; B klavye akışı fareye dokunmadan. Kaynak: `docs/urun/69-uctan-uca-uat-ve-demo-v1.md` §1.3 (#172).
 
 **29 Kasım ekran turu bulguları (hata değil, sunumu etkileyen):** (1) Arayüzde projeye üye ekleme ekranı yok (API'de `POST /api/projects/:id/members` var); yeni açılan projeye arayüzden ekip üyesi eklenemiyor. §D2 adımı bu yüzden şu an arayüzden koşulamaz; karar #68'de. (2) Giriş sayfasındaki "Arayüz önizlemesi" sahte veriyle ayrı bir arayüz açıyor; sunumda gerçek uygulama kullanılacak.
 
@@ -255,7 +273,7 @@ Sonuç: tüm ölçümler p95 < 1000 ms, en yavaş uç 18,4 ms. Değerler 2 Aral�
 
 ## 6. Hata istatistikleri
 
-Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: **6 Aralık 2026 (RC)**
+Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım tarihi: **9 Aralık 2026 (`v1.0-rc1`)**
 
 ### 6.1 Önem ve duruma göre
 
@@ -264,8 +282,8 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | Kritik | 1 | 1 | 0 |
 | Yüksek | 2 | 2 | 0 |
 | Orta | 4 | 4 | 0 |
-| Düşük | 4 | 3 | 1 (#171) |
-| **Toplam** | **11** | **10** | **1** (#171 Düşük) |
+| Düşük | 4 | 4 | 0 |
+| **Toplam** | **11** | **11** | **0** |
 
 ### 6.2 Hata listesi
 
@@ -281,11 +299,10 @@ Kaynak: GitHub Issues, `bug` etiketi ([Test Planı §7](test-plani.md)). Sayım 
 | #149 | Dosyalar ekranı başlığı proje adı yerine kimlik gösteriyor | Düşük | Arayüz | Manuel kontrol (R-M-01) | 25 Kas | 28 Kas | 3 gün | #138 | `ProjectFiles.test.tsx`, TS-DSY-01…03 (#147) |
 | #164 | Aynı hesaba **eşzamanlı yanlış parolalar** giriş sınırını aşıyor: 100 eşzamanlı yanlış parolanın 100'ü değerlendiriliyor (kaba kuvvet koruması delinebiliyor) | Kritik | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | 6 Ara | 5 gün | #166 | R-AUTH-09 (#166) |
 | #165 | IP tavanı (50) paylaşılan ağdaki herkesi kilitliyor: 30 kullanıcı × 2 hata → doğru parolalar da 15 dk 429 | Orta | Kimlik doğrulama | #158 incelemesi (ölçüm) | 1 Ara | 6 Ara | 5 gün | #166 | R-AUTH-10 (#166) |
-| #171 | Görev geçmişinde proje üyesi olmayan kişi "Kullanıcı #1" görünüyor (demo projesinde Hakan) | Düşük | Arayüz | #167 incelemesi (prova görüntüsü) | 4 Ara | | | ⏳ | ⏳ |
-| ⏳ | *RC haftası bulguları* | | | | | | | | |
+| #171 | Görev geçmişinde proje üyesi olmayan kişi "Kullanıcı #1" görünüyor (demo projesinde Hakan) | Düşük | Arayüz | #167 incelemesi (prova görüntüsü) | 4 Ara | 9 Ara | 5 gün | #182 (ad sunucudan, `changed_by_name`) | R-YRM-04 (`Tasks.test.tsx`, `tasks.api.test.js`) |
 
 **Özet (30 Kas):** 8 hatanın 8'i kapandı. **1 Ara:** #158'in getirdiği iki gerileme (#164 Kritik, #165 Orta) açık. Ortalama kapanma süresi 2,4 gün. 8 hatanın 7'si için otomatik regresyon testi var; #148 (kontrast) manuel kontrolle (R-M-02) izleniyor. Yüksek önemdeki iki hata da
-yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olarak korunuyor. En uzun süren #146, ara düzeltme ve tam çözüm olarak iki adımda kapandı. ⏳ *RC haftası bulguları eklenecek.*
+yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olarak korunuyor. En uzun süren #146, ara düzeltme ve tam çözüm olarak iki adımda kapandı. **RC haftası ve kod dondurma (9–14 Ara):** yeni hata bulunmadı; son tam koşuda (`921621f`) 422/422.
 
 ### 6.3 Açık hatalar ve kararlar
 
@@ -295,7 +312,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | #164 | Kritik | Düzeltildi (6 Ara) | #166; inceleme Mustafa (yerelde doğruladı). R-AUTH-09 ile korunuyor | Hakan (karar) · Mustafa (inceleme) |
 | #165 | Orta | Düzeltildi (6 Ara) | #166: varsayılan IP tavanı 500. R-AUTH-10 ile korunuyor | Mustafa (inceleme) |
 
-30 Kasım'da açık hata kalmamıştı. 1 Aralık'ta #158'den gelen iki gerileme açıldı.
+30 Kasım'da açık hata kalmamıştı. 1 Aralık'ta #158'den gelen iki gerileme açıldı, 6 Aralık'ta kapandı. #171 (Düşük) 9 Aralık'ta #182 ile kapandı. **`v1.0-rc1`'de açık hata yok.**
 
 ### 6.4 Süreç bulguları (hata dışı)
 
@@ -314,7 +331,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 | Konu | Açıklama |
 |---|---|
 | Tarayıcı | E2E yalnız Chromium'da koşuyor; Firefox manuel (R-M-01, #69) |
-| Üye yönetimi arayüzü | Projeye üye ekleme/çıkarma yalnız API'de; arayüzde ekran yok (29 Kas ekran turu). Karar #68'de |
+| Üye yönetimi arayüzü | 14 Ara: üye ekleme ekranı #185 ile geldi (E2E ✅); manuel D2 tekrarı #181'de |
 | Performans | Yük/stres testi kapsam dışı; yalnız tek kullanıcılı yanıt süresi |
 | İstemci kapsamı | CI'da ölçülmüyor, yerel ölçüm |
 | Rapor gün sınırı | Rapor sorguları günü VT saat dilimiyle (UTC) hesaplıyor; Türkiye saatiyle 00:00–03:00 arasında oluşturulan görev önceki güne düşüyor. Sunumu etkilemez, RC sonrası kart önerildi (#150 incelemesi) |
@@ -322,6 +339,7 @@ yetki (veri sızıntısı) sınıfında, ikisi de API testleriyle kalıcı olara
 
 ## 8. Ekler
 
+- **Son tam koşu (kod dondurma, `921621f`):** CI https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819583 · Staging https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/49336819791
 - CI çalışması (RC, `1092e34`): https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503
 - Playwright raporu artefaktı: aynı çalışmanın `playwright-report` artefaktı (yalnız başarısızlıkta yüklenir; bu koşuda hata yok)
 - Kapsam artefaktı: `coverage-server` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793503) · Staging/geri yükleme logu: `staging-prova-log` (https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/47647793509)
