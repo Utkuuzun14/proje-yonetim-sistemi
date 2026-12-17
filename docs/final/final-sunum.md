@@ -1,472 +1,159 @@
-# SEK TECH • Proje Yönetim Platformu V2
+# SEK TECH • 21 Aralık 2026
 
-21 Aralık 2026 • Yazılım Proje Yönetimi • Mert Yanık
-
-[PowerPoint](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo](demo-video.mp4) · [Konuşmacılar](konusmaci-notlari.md) · [Mert](mert-raporlama.md) · [Kontrol](sunum-kalite-kontrol.md)
+[Sunum](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Ekip planı](konusmaci-notlari.md)
 
 ## 1. YAZILIM PROJE YÖNETİMİ FİNAL SUNUMU
 
-- 21 Aralık 2026
-- SEK TECH
-- Proje Yönetim Platformu
-- Planlamadan teslimata, ekipler için bütünleşik proje yönetimi.
-- Etkinlik Sitesi    /    Kanban panosu
+Bir yazılım ekibinin görev atamasından teslim kontrolüne kadar yaptığı işi tek bir proje üzerinden göstereceğiz.
 
-## 2. Bir işin son durumunu nereden öğreniriz?
+21 Aralık 2026
 
-- Örnek senaryo    /    Etkinlik Sitesi projesinde bilet kontrolü
-- Ekipteki sorun
-- SEK TECH’te karşılığı
-- Görevler farklı listelerde
-- Kanban kartı işin durumunu gösterir.
-- İşin sahibi belirsiz
-- Kartta sorumlu ve son tarih görünür.
-- Kararlar mesajlarda kayboluyor
-- Yorumlar görevin yanında kalır.
-- Dosyalar farklı klasörlerde
-- Ekip dosyayı proje içinde paylaşır.
-- Gecikmeler geç fark ediliyor
-- Rapor, süresi geçen açık işleri sayar.
+## 2. SEK TECH ekibi ve görev dağılımı
 
-## 3. Beş modül aynı proje kaydını kullanıyor
+Projeyi yedi kişi yürüttük. Gereksinimleri müşteri temsilcimiz topladı. Arayüz, sunucu ve veri tarafını ayrı sorumlular geliştirdi. Test ve raporlama sorumlularımız da sonuçları kayıt altına aldı. Ben takvimi ve ekipler arası bağımlılıkları izledim.
 
-- Hedef kullanıcılar    /    Küçük ve orta ölçekli yazılım ekipleri
-- Kullanıcı ve rol
-- Proje ve görev
-- Takvim ve Gantt
-- Dosya paylaşımı
-- Raporlama ve analiz
-- Bir bilet için QR kodu gerekiyor.
-- Yönetici işi Buğra’ya atar. Ekip tarihi takvimde görür, dosyayı projeye ekler ve görevdeki değişikliği rapordan izler.
+[Proje Yol Haritası ve Görev Dağılımı Raporu    /    s. 5–6, Şekil 2 ve Bölüm 3.1](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/docs/yol-haritasi.pdf)
 
-## 4. Yedi kişilik ekipte sorumluluk paylaşımı
+## 3. Bir işin son durumunu nereden öğreniriz?
 
-- Görev dağılımı ve ekip kayıtları
-- Ekip üyesi
-- Rol
-- Temel katkı
-- Hakan Koço
-- Proje yöneticisi
-- Takvim, kapsam ve sürüm kararları
-- Abdulkahhar Türkoğlu
-- Ürün sahibi
-- Gereksinimler, arayüz taslağı ve kabul
-- Ümit Efe Özkaleli
-- Arayüz geliştiricisi
-- Kanban, üyelik ve rapor ekranları
-- Mustafa Şahin
-- Sunucu geliştiricisi
-- REST API, yetkiler ve OpenAPI
-- Buğra Durmuş
-- Veritabanı ve DevOps
-- Şema, dağıtım ve geri yükleme
-- Utku Uzun
-- Test ve CI sorumlusu
-- Regresyon, tarayıcı testleri ve CI
-- Mert Yanık
-- Raporlama sorumlusu
-- Haftalık raporlar, tutanaklar ve sunum
+İşin sorumlusu mesajlarda, son dosya bir klasörde, ilerleme bilgisi de başka bir tabloda kalabiliyor. SEK TECH bu bilgileri aynı proje ve görevlerle ilişkilendiriyor.
 
-## 5. MVP gecikince teslim planı değişti
+SEK TECH, yazılım ekiplerinin görevleri, belgeleri ve ilerlemeyi tek projede izlediği bir web uygulamasıdır.
 
-- İlk yol haritası    /    5 Ekim–6 Aralık 2026, dokuz sprint
-- Aşama
-- İlk hedef
-- Gerçekleşen adım veya yeni hedef
-- Sprint 0–2
-- 5–25 Ekim
-- Gereksinimler, mimari ve altyapı
-- Sprint 4 • MVP
-- 8 Kasım
-- 22 Kasım v0.5 birleşmesi, 23 Kasım kabul
-- Sprint 6 • Kapsam
-- 22 Kasım
-- 29 Kasım özellik dondurma
-- Sürüm adayı
-- 29 Kasım
-- 9 Aralık v1.0-rc1
-- Sprint 8 • Final
-- 7 Aralık
-- 21 Aralık teslim hedefi
-- 14 Ara  /  Test geçti
-- 15 Ara  /  Dondurma planı
-- 16 Ara  /  Prova planı
-- 21 Ara  /  Final hedefi
+## 4. MVP gecikince teslim planı değişti
 
-## 6. Bir üyelik talebinin GitHub’daki yolculuğu
+Dokuz sprint planladık. İlk MVP hedefimiz 8 Kasım’dı. v0.5 değişiklikleri 22 Kasım’da birleşti, kullanıcı kabulü ertesi gün gerçekleşti. Ek haftada üyelik ve güvenlik düzeltmelerini tamamladık. Final hedefimiz 21 Aralık.
 
-- GitHub kaydı    /    #185 incelemesi, kontroller ve birleşme
-- Karar 16
-- Kart #179
-- PR #185
-- İnceleme
-- CI ve staging
-- GitHub kaydı
-- Sorumlu
-- Doğrulanmış sonuç
-- #179 • Görev
-- Ümit Efe Özkaleli
-- Üyelik ekranı, kart kapalı
-- #185 • İnceleme
-- Utku Uzun
-- Onay, başarılı CI ve staging
-- 7d74cd8 • develop
-- 14 Aralık
-- Ekip değişikliği develop dalına aldı
-- Haftalık planı GitHub Projects’te izledik. Tamamlanma ölçütleri arasında ürün sahibinin kabulü de var. Manuel D2 kontrolü hâlâ açık.
+[İlk yol haritası    /    5 Ekim–6 Aralık 2026, dokuz sprint](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/docs/yol-haritasi.pdf)
 
-## 7. Erişim kararını sunucu veriyor
+## 5. Üyelik kartı incelemeden nasıl geçti?
 
-- Sistem mimarisi ve veri akışı
-- Kullanıcı
-- React + TypeScript
-- Node.js + Express
-- PostgreSQL
-- İşlem
-- Üye ekler ve görev atar.
-- İstemci
-- Form verisini REST isteğine dönüştürür.
-- API
-- JWT, rol ve proje üyeliğini denetler.
-- Kayıt
-- Üyelik ilişkisini ve görev geçmişini saklar.
-- OpenAPI istek biçimini tanımlar. Dosyalar diskte, dosya bilgileri PostgreSQL’de tutulur.
+Her hafta kartın sorumlusunu ve bağımlılıklarını kontrol ettik. Örneğin 179 numaralı üyelik kartı için 185 numaralı PR açıldı. Akran incelemesi ve otomatik kontrollerden sonra değişiklik develop dalına girdi. Sonucu haftalık raporda izledik.
 
-## 8. Projeye kimlerin katılacağını yönetici seçer
+[GitHub CLI    /    Projects panosundan seçili işler ve PR inceleme kaydı](https://github.com/Utkuuzun14/proje-yonetim-sistemi/pull/185)
 
-- Üyelik ekranı    /    #185, 14 Aralık
-- 01   Projeyi aç
-- Yönetici hesabıyla giriş yap ve bir prova projesi oluştur.
-- 02   Üyeyi seç
-- Üye ekle ile kişiyi seç. Yeni isim proje listesinde görünür.
-- 03   Erişimi kaldır
-- Çıkar işlemi proje üyeliğini sonlandırır.
+## 6. Üyelik ekranı için kapsam istisnası
 
-## 9. Görev kartı ile zaman çizelgesi aynı işi izler
+Özellikleri dondurduktan sonra yöneticinin ekip kuramadığını gördük. Karar 16 ile var olan üyelik API’sini arayüze taşıdık. Riski kontrol etmek için manuel kabul adımını tekrarladık. Abdulkahhar, kabul ölçütlerini anlatabilir misin?
 
-- Gantt salt okunur. Tarihleri görev formundan değiştiriyoruz.
-- Görevi ata, kartı taşı ve yorumu ekle.
-- Takvim ve Gantt
-- Durum geçmişi her geçişi saklar.
+[Karar 16    /    9 Aralık 2026, GitHub #168](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/168#issuecomment-7553547708)
 
-## 10. On görevden dördü tamamlandı, üçü gecikti
+## 7. Bir kullanıcı ihtiyacını nasıl sınadık?
 
-- Etkinlik Sitesi    /    #159 demo verisi    •    8–14 Aralık 2026    •    Ekip performansı ölçümü değildir.
-- 10
-- görev
-- 4
-- tamamlanan
-- %40
-- ilerleme
-- 3
-- geciken
-- Utku ve Buğra ikişer iş bitirdi. Geciken görev sayıları iki ve bir.
-- Ekip PDF’yi projede paylaşır. Son yedi günde üç görev açıldı, üçü tamamlandı.
+Müşteri temsilcisi olarak ihtiyacı sınanabilir bir davranışa çevirdim. Örneğin proje yöneticisi bir üyeyi ekleyebilmeli. Yetkisiz kullanıcı aynı işlemi yapamamalı. SRS içindeki FR-05 bu ihtiyacı kayıt altına alıyor. Uygulamayı kabul ederken olumlu ve olumsuz senaryoları ayrı ayrı kontrol ediyoruz.
 
-## 11. Çalıştırılan tüm otomatik testler geçti
+[SRS v1.1    /    Seçili işlevsel gereksinimler](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/docs/SEK_TECH_SRS_v1.1.md)
 
-- CI 49336819583    /    develop 921621f    /    14 Aralık 2026
-- 422 / 422
-- başarılı otomatik test
-- %98,1
-- sunucu satır kapsamı
-- Yedi planlı test toplamın dışında. Firefox’ta üye ekleme adımının manuel tekrarı bekliyor.
+## 8. Üyelik senaryosu iki tarayıcıda da geçti
 
-## 12. Yetki kontrolü her istekte tekrarlanır
+Demo senaryosunda önce yönetici bir proje açıyor. Sonra bir üye ekleyip görev atıyor. Üye kendi ekranından işi izliyor. Üyelik ekranı eklendikten sonra D2 adımını Chrome ve Firefox’ta tekrar denedim. İki tarayıcıda da geçti. Mustafa, sunucu bu erişimi nasıl denetliyor?
 
-- Staging dağıtımı ve geri yükleme kontrolü    /    14 Aralık
-- Giriş
-- İstek
-- Proje erişimi
-- Dosya erişimi
-- bcrypt ve deneme sınırı
-- JWT ve girdi kontrolü
-- Rol ve üyelik denetimi
-- İndirme izni kontrolü
-- Dağıtım ve geri dönüş
-- CI kontrolleri
-- Docker Compose
-- Staging
-- Geri yükleme provası
-- Ekip React Router’ı 7.18.5’e güncelledi. Canlı demo için yerel kurulum ve MP4 hazır.
+[Manuel D2 sonucu    /    15 Aralık, develop 921621f](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/181)
 
-## 13. Kapsamı dondurduk, üyelik için istisna açtık
+## 9. Erişim kararını sunucu veriyor
 
-- 9 Aralık    /    Karar 16’nın GitHub kaydı
-- Risk
-- Karar
-- Uygulama
-- 14 Aralık durumu
-- Eksik üyelik akışı
-- Karar 16 ile sınırlı istisna
-- #185 • Ekle ve çıkar
-- Birleşti
-- Yönlendirme açığı
-- Sürüm yükseltme
-- #188 • 7.18.5
-- CI ve staging geçti
-- Demo kesintisi
-- Yerel oynatma
-- #187 • MP4
-- 2 dk 25 sn kayıt hazır
-- Kabulde eksik adım
-- D2’yi tekrar çalıştır
-- #181 • Firefox
-- Manuel teyit açık
-- Ekibin ilk kararı 29 Kasım’da yeni özellikleri durdurmaktı. İstisna mevcut üyelik API’sini kullandı.
+Kullanıcı React arayüzünde üye ekle dediğinde istemci Express API’ye istek gönderiyor. Denetleyici isteği alıyor, servis yetki kuralını uyguluyor, veri erişim katmanı PostgreSQL’e yazıyor. Bu ayrım sayesinde arayüz değişse de aynı erişim kurallarını koruyoruz.
 
-## 14. Sürüm adayı hazır, nihai onay bekliyor
+[Sistem mimarisi ve veri akışı](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/docs/final/mimari-anlatimi.md)
 
-- Sürüm kararı ve prova kayıtları    /    #75
-- 5
-- ürün modülü
-- 9
-- sprint (0–8)
-- 10
-- haftalık rapor
-- Teslim alanı
-- Ekip çıktıları
-- Çalışan ürün
-- Uygulama, OpenAPI sözleşmesi, mimari ve kullanım kılavuzu
-- Proje kayıtları
-- Haftalık raporlar 1–10, karar tutanakları ve test raporları
-- Sunum
-- Düzenlenebilir sunum, PDF, konuşmacı notları ve MP4
-- 9 Aralık’ta v1.0-rc1 çıktı. Nihai v1.0 etiketi ve prova kayıtları bekleniyor.
+## 10. Oturum ve işlem yetkisi ayrı denetlenir
 
-## 15. CANLI DEMO VE SORULAR
+Oturum açıldığında sunucu parola özetini karşılaştırıyor. Başarılı girişte istemciye imzalı bir JWT dönüyor. Sonraki isteklerde kimliği doğrulayıp işlem için gerekli rolü veya üyeliği ayrıca kontrol ediyoruz. Arayüzde bir düğmeyi gizlemek erişimi korumaya tek başına yetmez.
 
-- Çevrimdışı video    /    ZIP’i açın ve aynı klasördeki demo-video.mp4 dosyasını oynatın.
-- SEK TECH
-- Planladık. Geliştirdik. Test ettik.
-- Canlı demo ve sorular
-- GitHub deposunu aç
-- Herkese açık depo
-- Yerel MP4’ü aç
-- Ekler dizini
+[REST uçları ve erişim kuralları    /    OpenAPI](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/server/src/docs/openapi.yaml)
 
-## 16. Veri modeli • Sekiz ilişkili tablo
+## 11. Swagger’da tarih aralığı sorgusu
 
-- PostgreSQL şeması    /    Temel ilişkiler, ok yönünde birden çoğa
-- roles
-- users
-- project_members
-- projects
-- tasks
-- files
-- comments
-- task_status_history
-- Üyelik tablosu kullanıcıyla projeyi eşler. Dosyanın görev bağlantısı isteğe bağlıdır.
+Swagger’da rapor uçlarını görüyoruz. Aşağıdaki çağrı üçüncü projenin seçili dönemdeki hareketlerini getiriyor. İki tarih de dahil. Yanıttaki üç açılış, üç bitiş farklı olaylar. Tarihleri ters verirsek sunucu isteği 400 ile reddeder. Buğra, verinin nasıl saklandığını anlatacak.
 
-## 17. API • Bir görev için hangi istekler yapılır?
+[Gerçek API kaydı    /    Etkinlik Sitesi, 8–14 Aralık 2026](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/aafc0375594afa91546dd3368f81351d964f80d3/docs/final/rapor-api-14-aralik.json)
 
-- OpenAPI sözleşmesi    /    Seçili uç noktalar
-- Yöntem
-- Yol
-- İşlem
-- POST
-- /api/auth/login
-- Oturum aç
-- POST
-- /api/projects/{id}/members
-- Üye ekle
-- POST
-- /api/projects/{id}/tasks
-- Görev oluştur
-- GET
-- /api/tasks/{id}/history
-- Durum geçmişini oku
-- GET
-- /api/files/{id}/download
-- Dosyayı indir
-- GET
-- /api/projects/{id}/reports/progress
-- Proje ve üye özetini al
-- GET
-- /api/projects/{id}/reports/range
-- Tarih aralığını sorgula
+## 12. Sekiz tablonun merkezinde proje ve görev var
 
-## 18. Gereksinimden doğrulama kanıtına
+Sekiz tabloda kullanıcı, rol ve üyelik bilgisini görev verisinden ayırdık. Bir kullanıcı birden fazla projede yer alabilir. Üyelik tablosu bu ilişkiyi kuruyor. Görevin güncel durumu tasks içinde, önceki hareketleri ise ayrı geçmiş tablosunda saklanıyor.
 
-- SRS v1.1    /    Seçili gereksinimler ve kontrol yöntemleri
-- SRS
-- Ürün davranışı
-- Kanıt veya kontrol
-- FR-03, 05
-- Rol ve proje üyeliği
-- Üyelik E2E geçti. Manuel D2 açık.
-- FR-07, 08, 10
-- Kanban ve durum geçmişi
-- Kartı taşı, geçmişte geçişi kontrol et.
-- FR-11, 12
-- Takvim ve Gantt
-- Görev tarihlerini iki görünümde karşılaştır.
-- FR-13, 14
-- Dosya yükleme ve erişim
-- Yükleme, indirme ve yetkisiz erişim testi
-- FR-16, 17
-- Proje ve kişi oranları
-- 10 görev, 4 bitiş, iki kişide 2/5
-- FR-18, 19
-- Trend ve dışa aktarım
-- Tam kapsam için kabul iddiası yok.
+[PostgreSQL    /    Seçili ilişkiler, ok yönünde birden çoğa](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/database/init.sql)
 
-## 19. Kapsam • Sunucu kodunun hangi kısmı çalıştı?
+## 13. Şemayı dört adımda geliştirdik
 
-- 14 Aralık    /    Jest kapsam tablosu, CI 49336819583
-- Ölçü birimi yüzde
-- Sunucu
-- 289 test geçti. Yedi todo, başarılı testlere dahil değil.
-- İstemci
-- 108 test, 11 dosya. Kod denetimi ve derleme geçti.
-- Chromium
-- 25 uçtan uca test geçti. Firefox ayrı kontrol edilir.
+Çalışan veritabanını yeniden kurmak yerine sıralı SQL dosyaları uyguladık. Önce görev türü ve tarih kuralları, sonra dosya bağlantısı, ardından raporlama indeksleri geldi. Durum ve geçmiş kaydını aynı işlemde güncelleyerek tutarlılığı koruyoruz.
 
-## 20. Sprint planı ve teslim kayıtları
+[Sıralı SQL dosyaları    /    database/migrations](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/database/migrations/README.md)
 
-- MVP kabulü 23 Kasım. Ek hafta Rapor 10’da, Sprint 9 olarak sayılmadı.
-- Sprint
-- Planlanan dönem
-- Çalışma alanı ve kayıt
-- 0
-- 5–11 Ekim
-- Proje başlangıcı ve gereksinimler • Rapor 1
-- 1
-- 12–18 Ekim
-- Sistem tasarımı ve gereksinim belgesi • Rapor 2
-- 2
-- 19–25 Ekim
-- Arayüz tasarımı ve altyapı • Rapor 3
-- 3
-- 26 Ekim–1 Kasım
-- Rol ve proje yönetimi • Rapor 4
-- 4
-- 2–8 Kasım
-- Kanban ve MVP planı • 8 Kasım demosu teyitsiz
-- 5
-- 9–15 Kasım
-- Takvim, Gantt ve dosyalar • Rapor 6
-- 6
-- 16–22 Kasım
-- Toparlanma haftası ve v0.5 birleşmesi • Rapor 7
-- 7
-- 23–29 Kasım
-- Raporlama ve özellik dondurma • Rapor 8
-- 8
-- 30 Kasım–6 Aralık
-- Stabilizasyon ve teslim hazırlığı • Rapor 9
+## 14. Yedeği geri yükleyerek sınadık
 
-## 21. Ekip katkıları • Kayda doğrudan erişim
+Docker Compose ile istemci, sunucu ve PostgreSQL’i birlikte başlatıyoruz. Veritabanı ve yüklenen dosyalar farklı kalıcı alanlarda tutuluyor. Staging üzerinde yedeği geri yükleyip hizmetin çalıştığını sınadık. Böylece yedeğin gerçekten okunabildiğini kontrol ettik. Ümit şimdi bu servisleri kullanan ekranları gösterecek.
 
-- Kaynaklar    /    README ekip tablosu ve bağlantılı GitHub kayıtları
-- Ekip üyesi
-- Katkı
-- GitHub kaydı
-- Hakan Koço
-- Kapsam istisnası ve sürüm kararı
-- #168 • Karar 16
-- Abdulkahhar Türkoğlu
-- Kabul senaryoları ve demo akışı
-- #172 • UAT
-- Ümit Efe Özkaleli
-- Projeye üye ekleme ve çıkarma
-- #185 • Arayüz
-- Mustafa Şahin
-- Katmanlar ve API anlatımı
-- #174 • Mimari
-- Buğra Durmuş
-- Görev geçmişinde kişi adları
-- #182 • Düzeltme
-- Utku Uzun
-- Entegre koşu ve test raporu
-- #186 • Rapor
-- Mert Yanık
-- Haftalık ekler ve sunum
-- #178 • Teslim
+[Staging çalışması    /    17 Aralık 2026](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/50067214421)
 
-## 22. Risk kaydı • Hangi durumda ne yapacağız?
+## 15. Girişten sonra rol, görünür işlemleri belirler
 
-- Canlı demo kesilirse yerel kayda geçin. 01:45 rapor ekranını açar.
-- Tetikleyici
-- İlk işlem
-- Kontrol noktası
-- Yeni özellik isteği
-- Kapsam kararını kaydet
-- İstisna için #168 örneği
-- Güvenlik uyarısı
-- Paketi ve sürümü doğrula
-- Yama #188 ve entegre CI
-- Üye ekleme başarısız
-- Tarayıcı ve adımı kaydet
-- Manuel D2 • #181
-- Demo kesintisi
-- Yerel MP4’e geç
-- 00:25 üye, 00:55 pano
-- Veri kaybı
-- Geri yükleme prosedürünü izle
-- Staging provası #162
-- Etiket kararı açık
-- Aday sürümü belirt
-- #75 teyidi olmadan v1.0 deme
+React bileşenlerini TypeScript ile geliştirdik. Vite ile çalıştırıp derliyoruz. Yönetici hesabıyla giriş yapınca proje oluşturma ve üyelik seçenekleri açılıyor. Ekip üyesi yalnızca erişebildiği projeleri görüyor.
 
-## 23. Sınırlar • Rakamları nasıl yorumlamalıyız?
+[MP4   /   10,5 sn     •     Yönetici oturumu     /     v3/giris.mp4](v3/giris.mp4)
 
-- Örnek proje    /    Etkinlik Sitesi, 14 Aralık’ta kurulan #159 verisi
-- 8–14 Aralık’ta üç görev bitti. Dördüncü görev 3 Aralık’ta tamamlandığı için bu aralığın dışında.
-- Gantt
-- Çizelge salt okunur. Tarihler görev formunda düzenlenir.
-- Kişi yüzdesi
-- Görev sayısı eforu veya işin zorluğunu ölçmez.
-- GitHub kayıtları
-- Raporlar ekip teslimlerini izler. Demo oranı bu kartların kapanış oranı değildir.
+## 16. Yeni proje, ekibin ortak çalışma alanı
 
-## 24. Kullanıcı kabulü • Manuel D2 hâlâ açık
+Yeni proje formunda ad, açıklama ve tarihleri belirliyoruz. Kayıttan sonra projenin ayrıntı ekranını açıyoruz. Bundan sonraki işlemler bu proje kimliğiyle ilerliyor.
 
-- Manuel kontrol ve tarayıcı takibi    /    #181
-- Tarih
-- Kanıt
-- Sonuç
-- 23 Kasım
-- MVP kullanıcı kabulü
-- 7/7 senaryo geçti.
-- 5 Aralık
-- Rapor UAT, R-01–R-07
-- 7/7 senaryo geçti.
-- 9 Aralık
-- Firefox 142.0.1
-- İlk kontrol kaydı #172’ye eklendi.
-- 14 Aralık
-- Chromium E2E
-- Üye ekleme testi geçti.
-- Bekleyen
-- Firefox D2 tekrarı
-- Üye ekleme adımında manuel teyit gerekiyor.
+[MP4   /   10,5 sn     •     Yeni proje formu     /     v3/proje.mp4](v3/proje.mp4)
 
-## 25. Kurulum • Sunum bilgisayarında üç seçenek
+## 17. Yönetici proje üyeliğini düzenler
 
-- Kurulum ve demo yönergesi    /    README
-- 01    Docker Compose
-- README’deki ortam ayarlarını yapın. Depo kökünde docker compose up --build çalıştırın. Sağlık kontrolünü ve örnek proje erişimini doğrulayın.
-- 02    Docker olmadan yerel demo
-- Node.js ve PostgreSQL ile scripts/yedek-demo.ps1 yönergesini izleyin. Örnek veriyi yalnızca ayrı bir prova veritabanına kurun.
-- 03    Bağlantısız gösterim
-- ZIP’i tamamen açın. demo-video.mp4 dosyasını yerel oynatıcıda başlatın. Raporlar için 01:45’e atlayın. PDF aynı klasörde.
+Üye ekle ile kullanıcıyı seçiyoruz. Kaydettiğimizde kişi listede görünüyor. Yönetici gerektiğinde Çıkar seçeneğiyle üyeliği kaldırabiliyor. Bu işlem kullanıcının hesabını silmiyor.
 
-## 26. Kaynaklar ve soru-cevap dizini
+[MP4   /   11 sn     •     Üye ekleme     /     v3/uye.mp4](v3/uye.mp4)
 
-- Ana sunumun kapanışına dön
-- 16   Veritabanı
-- 17   API
-- 18   Gereksinimler
-- 19   Test kapsamı
-- 20   Sprintler
-- 21   Ekip
-- 22   Risk kaydı
-- 23   Sınırlar
-- 24   Kabul
-- 25   Kurulum
-- Yol haritası
-- Kaynak kod ve README
-- CI ve test günlükleri
-- Sunum • #178
-- Rapor 10 • #189
+## 18. Kanban kartı işin durumunu gösterir
+
+Görevi oluşturup bir kişiye atıyoruz. Kartı Yapılacak sütunundan Devam ediyor sütununa taşıyoruz. Ayrıntıda yorumları ve önceki durumları görebiliyoruz. İş bittiğinde kart Tamamlandı sütununa geçiyor.
+
+[MP4   /   14 sn     •     Kanban hareketi     /     v3/kanban.mp4](v3/kanban.mp4)
+
+## 19. Takvim aynı güne denk gelen işleri gösterir
+
+Takvim aynı projenin görevlerini günlere yerleştiriyor. Aylar arasında gezip hangi tarihte hangi işlerin çakıştığını görebiliyoruz.
+
+[MP4   /   10,8 sn     •     Takvim görünümü     /     v3/takvim.mp4](v3/takvim.mp4)
+
+## 20. Gantt görünümünde görev süreleri
+
+Gantt görünümünde her satır bir görev. Çubuğun iki ucu başlangıç ve bitiş tarihini gösteriyor. Bu sürümde çizelge salt okunur. Tarihi görev formundan değiştiriyoruz.
+
+[MP4   /   11,2 sn     •     Gantt görünümü     /     v3/gantt.mp4](v3/gantt.mp4)
+
+## 21. Dosya paylaşımı proje erişimine bağlı
+
+Dosyayı proje üzerinden seçip yüklüyoruz. İstersek belirli bir göreve bağlayabiliyoruz. Sunucu tür ve boyutu denetliyor. Listeden indirirken de proje erişimini tekrar kontrol ediyor.
+
+[MP4   /   15 sn     •     PDF yükleme     /     v3/dosya.mp4](v3/dosya.mp4)
+
+## 22. Etkinlik Sitesi’nde 10 görevden 4’ü tamamlandı
+
+Şimdi sabit verili Etkinlik Sitesi’ne geçiyorum. On görevin dördü tamamlanmış, üçü gecikmiş. Kişi tablosunda iş dağılımını, tarih filtresinde o dönemdeki hareketleri görüyoruz. Proje yüzdesiyle haftalık kapanış sayısı farklı ölçüler. Utku, bu akışları nasıl test ettik?
+
+[MP4   /   19 sn     •     Üç rapor görünümü     /     v3/rapor.mp4](v3/rapor.mp4)
+
+## 23. Testler üç düzeyde çalışıyor
+
+Birim testlerinde hesaplama kurallarını, entegrasyonda ise API’nin veritabanıyla birlikte verdiği sonucu kontrol ediyoruz. Playwright kullanıcı gibi tarayıcıyı açıp üye ekleme dahil tam akışı çalıştırıyor. GitHub Actions üzerinde sunucu, istemci ve Compose kontrolleri ayrı çalışıyor. Ekranda son develop koşusunun gerçek işlerini ve test çıktılarını görüyorsunuz.
+
+[GitHub CLI    /    Actions 50067217081 ve test günlüklerinden seçili satırlar](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/50067217081)
+
+## 24. Çalıştırılan 422 otomatik testin tamamı geçti
+
+17 Aralık develop koşusunda 289 sunucu, 108 istemci ve 25 Chromium testi geçti. Yedi planlı testi bu toplama katmadık. Sunucu satır kapsamı yüzde 98,1. Dal kapsamının daha düşük olması bazı koşulların tüm alternatiflerini çalıştırmadığımızı gösteriyor. Manuel kabulü ayrı izledik. Mert, teslim kayıtlarını özetleyecek.
+
+[develop bff9505    /    CI 50067217081    /    Yedi todo kapsam dışında](https://github.com/Utkuuzun14/proje-yonetim-sistemi/actions/runs/50067217081)
+
+## 25. On haftalık rapor, kararları teslimlere bağlıyor
+
+Haftalık raporlarda yalnızca biten işleri sıralamadık. Her teslimi sorumlusu ve GitHub kaydıyla eşleştirip gelecek haftaya kalan bağımlılıkları yazdık. Örneğin üyelik ekranı 12 Aralık’ta incelemedeydi. 14 Aralık’ta birleşti. 15 Aralık’ta kullanıcı kontrolü tamamlandı. Bunlar üç ayrı aşama. İlk dokuz rapor sprintleri, onuncu rapor uzatma haftasını kapsıyor. Test sonuçlarını sürüm bilgisiyle, kullanım adımlarını da kılavuzda topladık. Böylece ürünü devralan kişi hem nasıl kullanacağını hem de hangi kontrollerden geçtiğini görebiliyor.
+
+[Rapor 10    /    7–12 Aralık ve 14 Aralık güncellemesi](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/bff95054c223fe3f32ad49b094711f4ba143a5f0/docs/sprints/rapor-10.pdf)
+
+## 26. 06 KAPANIŞ
+
+Proje sonunda kullanıcı ve rol yönetimi, görev takibi, zaman planlama, dosya paylaşımı ve raporlama aynı uygulamada çalışıyor. Teslim paketinde kurulum ve mimari belgeleri, API sözleşmesi, kullanıcı kılavuzu, test raporları ve gerçek ekran kayıtları var. Ekibin planlama kararlarından çalışan ürüne kadar izlediği süreci sizlerle paylaştık. Bizi dinlediğiniz için teşekkür ederiz.
+
+SEK TECH     /     Yazılım Proje Yönetimi     /     21 Aralık 2026

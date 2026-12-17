@@ -41,11 +41,11 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 ## 4. Sunum ve teslim hazırlığı
 - [Final slayt içeriği](final-sunum.md), [önceki slayt taslağı](sunum-slayt-taslagi.md), [ekran akışı](../frontend/sunum-akisi.md).
 - [Düzenlenebilir PPTX](final-sunum.pptx) · [PDF](final-sunum.pdf) · [Demo videosu](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/921621f8085101d7328e41e0c3865c1a55bf7084/docs/final/demo-video.mp4) (#187, 00:05, 02:15, 00:25, 00:55, 01:35).
-- V2 sunumu yerel uygulamadan on gerçek [ekran kesiti](sunum-kalite-kontrol.md) kullanır. [Çevrimdışı paket](SEK_TECH_Final_Sunum_Paketi.zip) videoyu içerir.
+- Güncel sunum [sekiz ekran videosu](sunum-kalite-kontrol.md) içerir. [Çevrimdışı paket](SEK_TECH_Final_Sunum_Paketi.zip) videoyu içerir.
 
 ## 5. Son kontrol / onay kapıları
 - [x] #157 tarihsel rapor düzeltmesi Hakan onayı ve başarılı CI ardından birleştirildi.
-- [ ] #186 incelemesi ve manuel D2 tekrarı (#181).
+- [x] #186 birleşti. Manuel D2 tekrarı (#181) 15 Aralık’ta geçti.
 - [ ] Hakan'ın 15 Aralık kod dondurma / v1.0 / 21 Aralık teslim kararlarının ilgili issue/etiket üzerinden nihai teyidi.
 - [ ] İki prova kaydı ve #78 teyidi.
 - [x] Sunum PPTX/PDF ve #187 video bağlantısı.
@@ -53,11 +53,11 @@ Tüm raporlar GitHub bağlantısıyla erişilebilir; bu derleme, ayrı PDF'lerin
 
 **Durum:** Belge ve derleme hazırdır; yukarıdaki dış bağımlılıklar nedeniyle #77'nin bütün Definition of Done ölçütleri tamamlandı diye kapatılmamalıdır. Refs #77.
 
-[Konuşmacı notları](konusmaci-notlari.md) · [Mert’in iki dakikası](mert-raporlama.md) · [V2 raporlama ekranı](v2/oran.png)
+[Konuşmacı notları](konusmaci-notlari.md) · [Mert’in iki dakikası](mert-raporlama.md) · [Raporlama ekranı](v2/oran.png)
 
 ## 14 Aralık ekleri
 
-- Haftalık ek dizini 1–9 yukarıda. [10. hafta Markdown](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.md) ve [PDF](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.pdf) #189 dalında. [On haftanın çevrimdışı eki](haftalik-ekler.zip) Markdown kopyalarını içerir.
+- Haftalık ek dizini 1–9 yukarıda. [10. hafta Markdown](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.md) ve [PDF](https://github.com/Utkuuzun14/proje-yonetim-sistemi/blob/0053c0fb4e70ef84454f5f114a93dadf65764186/docs/sprints/rapor-10.pdf) #189 ile develop dalına alındı. [On haftanın çevrimdışı eki](haftalik-ekler.zip) Markdown kopyalarını içerir.
 - [#49 MVP raporu](../sprints/rapor-05.md) ve [8 Kasım planı](../tutanaklar/2026-11-08-sprint-4-kararlari.md). #157 düzeltmesi geçerlidir. [23 Kasım UAT](../urun/48-mvp-uat-ve-ara-demo.md) 7/7 senaryo kabulünü gösterir. 8 Kasım toplantı gerçekleşmesi, tarihli Sprint 4 paydası ve günlük kalan iş serisi doğrulanmadı. #40 Sprint 3 verisidir.
 - [#56 kullanım ve dönem seçimi](../kilavuz.md), [#63 API karşılaştırması](rapor-dogrulama.md), [#70 taslak](dokuman-v0.9.md).
-- [Karar 16 tutanağı](../tutanaklar/2026-12-09-karar-16.md) 9 Aralık’ta üye yönetimi istisnası getirdi. #185, #187 ve #188 14 Aralık’ta birleşti. [#81](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/81) tam koşuyu kaydediyor. 16 Aralık provası plan aşamasında. #75 kararı ve manuel D2 açık.
+- [Karar 16 tutanağı](../tutanaklar/2026-12-09-karar-16.md) 9 Aralık’ta üye yönetimi istisnası getirdi. #185, #187 ve #188 14 Aralık’ta birleşti. [#81](https://github.com/Utkuuzun14/proje-yonetim-sistemi/issues/81) tam koşuyu kaydediyor. Manuel D2 geçti. #75 sürüm kararı ayrıca izlenir.

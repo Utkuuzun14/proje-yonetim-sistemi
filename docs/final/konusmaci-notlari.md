@@ -1,123 +1,107 @@
-# SEK TECH • 10 dakikalık prova akışı
+# Ekip dağılımı • 10 dakika
 
-Konuşmacı dağılımı öneridir. İlk prova hedefi 16 Aralık 2026. Yedekler 16–26 soru-cevap içindir. [Teknik sorular](sunum-soru-cevap.md) · [Prova listesi](prova-kontrol-listesi.md)
+Slayt 15–22 arasında videoyu başlatıp konuşmayı kayıt üzerinde sürdürün.
 
-## 1. Hakan • 00:00–00:15 (15 sn)
+## 1. Hakan • 00:00–00:10
 
-Bir etkinlik sitesini yayına hazırladığımızı düşünün. Kimin hangi işi üstlendiğini ve teslimi neyin geciktirdiğini aynı projede nasıl takip ettiğimizi göstereceğiz.
+Bir yazılım ekibinin görev atamasından teslim kontrolüne kadar yaptığı işi tek bir proje üzerinden göstereceğiz.
 
-**Uygulama ve vurgu** — Kanban ekranını işaretle.
+## 2. Hakan • 00:10–00:28
 
-**Geçiş** — İhtiyacı Abdulkahhar anlatacak.
+Projeyi yedi kişi yürüttük. Gereksinimleri müşteri temsilcimiz topladı. Arayüz, sunucu ve veri tarafını ayrı sorumlular geliştirdi. Test ve raporlama sorumlularımız da sonuçları kayıt altına aldı. Ben takvimi ve ekipler arası bağımlılıkları izledim.
 
-## 2. Abdulkahhar • 00:15–00:35 (20 sn)
+## 3. Hakan • 00:28–00:43
 
-Bir iş mesajda, son dosya başka bir klasörde kalınca ekibin hangi bilgiye güveneceği belirsizleşiyor. Bu yüzden sorumluyu, kararı ve teslim tarihini aynı göreve bağladık.
+İşin sorumlusu mesajlarda, son dosya bir klasörde, ilerleme bilgisi de başka bir tabloda kalabiliyor. SEK TECH bu bilgileri aynı proje ve görevlerle ilişkilendiriyor.
 
-**Uygulama ve vurgu** — Görev ve yorum satırlarını eşleştir.
+## 4. Hakan • 00:43–01:03
 
-**Geçiş** — Bunu beş modül üzerinden izleyelim.
+Dokuz sprint planladık. İlk MVP hedefimiz 8 Kasım’dı. v0.5 değişiklikleri 22 Kasım’da birleşti, kullanıcı kabulü ertesi gün gerçekleşti. Ek haftada üyelik ve güvenlik düzeltmelerini tamamladık. Final hedefimiz 21 Aralık.
 
-## 3. Abdulkahhar • 00:35–00:55 (20 sn)
+## 5. Hakan • 01:03–01:23
 
-Küçük bir yazılım ekibinde yönetici üyeyi seçiyor, işi atıyor. Üye tarihini görüyor, dosyasını paylaşıyor. Yönetici aynı veriden ilerlemeyi okuyor.
+Her hafta kartın sorumlusunu ve bağımlılıklarını kontrol ettik. Örneğin 179 numaralı üyelik kartı için 185 numaralı PR açıldı. Akran incelemesi ve otomatik kontrollerden sonra değişiklik develop dalına girdi. Sonucu haftalık raporda izledik.
 
-**Uygulama ve vurgu** — Akışı soldan sağa izle.
+## 6. Hakan • 01:23–01:40
 
-**Geçiş** — Hakan, bu akışı kimler geliştirdi?
+Özellikleri dondurduktan sonra yöneticinin ekip kuramadığını gördük. Karar 16 ile var olan üyelik API’sini arayüze taşıdık. Riski kontrol etmek için manuel kabul adımını tekrarladık. Abdulkahhar, kabul ölçütlerini anlatabilir misin?
 
-## 4. Hakan • 00:55–01:15 (20 sn)
+## 7. Abdulkahhar • 01:40–02:05
 
-Ürün sahibi kabul koşullarını belirledi. Arayüz, API ve veri tarafını üç arkadaşımız üstlendi. Test ve raporlama sorumlularımız da sonuçları kontrol etti ve kaydetti.
+Müşteri temsilcisi olarak ihtiyacı sınanabilir bir davranışa çevirdim. Örneğin proje yöneticisi bir üyeyi ekleyebilmeli. Yetkisiz kullanıcı aynı işlemi yapamamalı. SRS içindeki FR-05 bu ihtiyacı kayıt altına alıyor. Uygulamayı kabul ederken olumlu ve olumsuz senaryoları ayrı ayrı kontrol ediyoruz.
 
-**Uygulama ve vurgu** — İsimleri tek tek okuma. Sorumluluk ayrımını göster.
+## 8. Abdulkahhar • 02:05–02:30
 
-**Geçiş** — Takvimdeki en büyük değişiklik MVP aşamasındaydı.
+Demo senaryosunda önce yönetici bir proje açıyor. Sonra bir üye ekleyip görev atıyor. Üye kendi ekranından işi izliyor. Üyelik ekranı eklendikten sonra D2 adımını Chrome ve Firefox’ta tekrar denedim. İki tarayıcıda da geçti. Mustafa, sunucu bu erişimi nasıl denetliyor?
 
-## 5. Hakan • 01:15–01:50 (35 sn)
+## 9. Mustafa • 02:30–02:55
 
-İlk planda MVP için 8 Kasım’ı hedeflemiştik. v0.5 birleşmesi 22 Kasım’da, canlı kabul bir gün sonra gerçekleşti. Özellikleri 29 Kasım’da dondurduk. Sürüm adayı 9 Aralık’ta çıktı. Ek haftada üyelik akışını tamamladık. 21 Aralık final hedefimiz.
+Kullanıcı React arayüzünde üye ekle dediğinde istemci Express API’ye istek gönderiyor. Denetleyici isteği alıyor, servis yetki kuralını uyguluyor, veri erişim katmanı PostgreSQL’e yazıyor. Bu ayrım sayesinde arayüz değişse de aynı erişim kurallarını koruyoruz.
 
-**Uygulama ve vurgu** — Plan ile fiilî tarihleri karşılaştır. Prova yapılmış gibi konuşma.
+## 10. Mustafa • 02:55–03:20
 
-**Geçiş** — Bir değişikliğin nasıl ilerlediğini göstereyim.
+Oturum açıldığında sunucu parola özetini karşılaştırıyor. Başarılı girişte istemciye imzalı bir JWT dönüyor. Sonraki isteklerde kimliği doğrulayıp işlem için gerekli rolü veya üyeliği ayrıca kontrol ediyoruz. Arayüzde bir düğmeyi gizlemek erişimi korumaya tek başına yetmez.
 
-## 6. Hakan • 01:50–02:20 (30 sn)
+## 11. Mustafa • 03:20–03:45
 
-Üyelik ekranını eklemek için önce istisna kararı aldık. Ümit kartı üstlendi. Utku değişikliği inceledi. Testler ve staging kontrolünden sonra ekip kodu birleştirdi. Haftalık raporda bu adımları izledik. Kullanıcı kontrolünü ise ayrı takip ediyoruz.
+Swagger’da rapor uçlarını görüyoruz. Aşağıdaki çağrı üçüncü projenin seçili dönemdeki hareketlerini getiriyor. İki tarih de dahil. Yanıttaki üç açılış, üç bitiş farklı olaylar. Tarihleri ters verirsek sunucu isteği 400 ile reddeder. Buğra, verinin nasıl saklandığını anlatacak.
 
-**Uygulama ve vurgu** — #179 ve #185 kaydına işaret et.
+## 12. Buğra • 03:45–04:10
 
-**Geçiş** — Mustafa, bu işlem sistemde nasıl ilerliyor?
+Sekiz tabloda kullanıcı, rol ve üyelik bilgisini görev verisinden ayırdık. Bir kullanıcı birden fazla projede yer alabilir. Üyelik tablosu bu ilişkiyi kuruyor. Görevin güncel durumu tasks içinde, önceki hareketleri ise ayrı geçmiş tablosunda saklanıyor.
 
-## 7. Mustafa • 02:20–03:00 (40 sn)
+## 13. Buğra • 04:10–04:32
 
-Kullanıcı üye ekle dediğinde React bir istek gönderiyor. Express önce oturumu ve yetkiyi denetliyor. İzin varsa üyelik ilişkisini PostgreSQL’e yazıyoruz. Bu ayrım sayesinde arayüz değişse bile yetki kuralları sunucuda kalıyor. OpenAPI, iki tarafın hangi veriyi beklediğini tanımlıyor.
+Çalışan veritabanını yeniden kurmak yerine sıralı SQL dosyaları uyguladık. Önce görev türü ve tarih kuralları, sonra dosya bağlantısı, ardından raporlama indeksleri geldi. Durum ve geçmiş kaydını aynı işlemde güncelleyerek tutarlılığı koruyoruz.
 
-**Uygulama ve vurgu** — İstek, kontrol ve kayıt yönünü izle.
+## 14. Buğra • 04:32–05:00
 
-**Geçiş** — Ümit aynı işlemi uygulamada gösterecek.
+Docker Compose ile istemci, sunucu ve PostgreSQL’i birlikte başlatıyoruz. Veritabanı ve yüklenen dosyalar farklı kalıcı alanlarda tutuluyor. Staging üzerinde yedeği geri yükleyip hizmetin çalıştığını sınadık. Böylece yedeğin gerçekten okunabildiğini kontrol ettik. Ümit şimdi bu servisleri kullanan ekranları gösterecek.
 
-## 8. Ümit • 03:00–03:50 (50 sn)
+## 15. Ümit • 05:00–05:18
 
-Yönetici olarak giriş yaptım. Yeni proje için ad ve tarih giriyorum. Projeyi açıp Üye ekle ile ekipten birini seçiyorum. Listede artık adı var. Çıkar işlemi de burada. Üyenin görebildiği projeler erişimine bağlı.
+React bileşenlerini TypeScript ile geliştirdik. Vite ile çalıştırıp derliyoruz. Yönetici hesabıyla giriş yapınca proje oluşturma ve üyelik seçenekleri açılıyor. Ekip üyesi yalnızca erişebildiği projeleri görüyor.
 
-**Uygulama ve vurgu** — Ayrı prova projesi oluştur. İki üyeden yalnızca görevsiz deneme üyesini çıkar. Etkinlik Sitesi verisini değiştirme.
+## 16. Ümit • 05:18–05:36
 
-**Geçiş** — Şimdi bir görev atayalım.
+Yeni proje formunda ad, açıklama ve tarihleri belirliyoruz. Kayıttan sonra projenin ayrıntı ekranını açıyoruz. Bundan sonraki işlemler bu proje kimliğiyle ilerliyor.
 
-## 9. Ümit • 03:50–04:45 (55 sn)
+## 17. Ümit • 05:36–05:54
 
-Göreve bir sorumlu ve bitiş tarihi veriyorum. Kartı devam eden işlere taşıyorum. Bir yorum ekleyip işi tamamladığımda değişikliği geçmişte görebiliyoruz. Aynı tarihler takvimde ve Gantt’ta görünüyor. Tarih değişikliğini görev formundan yapıyoruz.
+Üye ekle ile kullanıcıyı seçiyoruz. Kaydettiğimizde kişi listede görünüyor. Yönetici gerektiğinde Çıkar seçeneğiyle üyeliği kaldırabiliyor. Bu işlem kullanıcının hesabını silmiyor.
 
-**Uygulama ve vurgu** — Önceden hazırlanmış prova görevini taşı. Geçmişi ve Gantt’ı göster.
+## 18. Ümit • 05:54–06:15
 
-**Geçiş** — Buğra, dosyayı nasıl paylaşıyoruz?
+Görevi oluşturup bir kişiye atıyoruz. Kartı Yapılacak sütunundan Devam ediyor sütununa taşıyoruz. Ayrıntıda yorumları ve önceki durumları görebiliyoruz. İş bittiğinde kart Tamamlandı sütununa geçiyor.
 
-## 10. Buğra / Mert • 04:45–07:10 (145 sn)
+## 19. Ümit • 06:15–06:33
 
-Buğra: Küçük bir PDF seçip projeye yüklüyorum. Listede dosyanın adını ve indirme seçeneğini görüyoruz. Sunucu erişimi tekrar denetliyor. Mert, şimdi bu projenin ilerlemesine bakalım.
+Takvim aynı projenin görevlerini günlere yerleştiriyor. Aylar arasında gezip hangi tarihte hangi işlerin çakıştığını görebiliyoruz.
 
-**Uygulama ve vurgu** — 04:45–05:10 Buğra dosyayı gösterir. 05:10–07:10 Mert ayrı metni uygular. Etkinlik Sitesi raporunu aç.
+## 20. Ümit • 06:33–06:51
 
-[Mert’in iki dakikalık metni](mert-raporlama.md)
+Gantt görünümünde her satır bir görev. Çubuğun iki ucu başlangıç ve bitiş tarihini gösteriyor. Bu sürümde çizelge salt okunur. Tarihi görev formundan değiştiriyoruz.
 
-**Geçiş** — Utku, bu sonuçları nasıl sınadık?
+## 21. Ümit • 06:51–07:13
 
-## 11. Utku • 07:10–08:00 (50 sn)
+Dosyayı proje üzerinden seçip yüklüyoruz. İstersek belirli bir göreve bağlayabiliyoruz. Sunucu tür ve boyutu denetliyor. Listeden indirirken de proje erişimini tekrar kontrol ediyor.
 
-14 Aralık’ta develop dalındaki aynı sürümü üç düzeyde sınadık. Sunucuda 289, istemcide 108, Chromium’da 25 test geçti. Yedi planlı test sayıya dahil değil. Sunucuda satır kapsamı yüzde 98,1. Firefox’ta üyelik adımının manuel tekrarı ayrıca bekleniyor.
+## 22. Ümit • 07:13–07:40
 
-**Uygulama ve vurgu** — Toplam ile kapsamın farklı ölçüler olduğunu vurgula.
+Şimdi sabit verili Etkinlik Sitesi’ne geçiyorum. On görevin dördü tamamlanmış, üçü gecikmiş. Kişi tablosunda iş dağılımını, tarih filtresinde o dönemdeki hareketleri görüyoruz. Proje yüzdesiyle haftalık kapanış sayısı farklı ölçüler. Utku, bu akışları nasıl test ettik?
 
-**Geçiş** — Buğra, dağıtım tarafını da anlatalım.
+## 23. Utku • 07:40–08:12
 
-## 12. Buğra • 08:00–08:45 (45 sn)
+Birim testlerinde hesaplama kurallarını, entegrasyonda ise API’nin veritabanıyla birlikte verdiği sonucu kontrol ediyoruz. Playwright kullanıcı gibi tarayıcıyı açıp üye ekleme dahil tam akışı çalıştırıyor. GitHub Actions üzerinde sunucu, istemci ve Compose kontrolleri ayrı çalışıyor. Ekranda son develop koşusunun gerçek işlerini ve test çıktılarını görüyorsunuz.
 
-Parolaları bcrypt ile özetliyoruz. Sunucu girdileri kontrol ediyor, giriş denemelerini sınırlıyor. Dosyaya erişimde üyeliğe tekrar bakıyor. Ortamları Compose ile kuruyoruz. Ekip geri yüklemeyi de denedi. Bağlantı kesilirse yerel kaydımız hazır.
+## 24. Utku • 08:12–08:45
 
-**Uygulama ve vurgu** — MP4 dosyasını arka planda hazır tut.
+17 Aralık develop koşusunda 289 sunucu, 108 istemci ve 25 Chromium testi geçti. Yedi planlı testi bu toplama katmadık. Sunucu satır kapsamı yüzde 98,1. Dal kapsamının daha düşük olması bazı koşulların tüm alternatiflerini çalıştırmadığımızı gösteriyor. Manuel kabulü ayrı izledik. Mert, teslim kayıtlarını özetleyecek.
 
-**Geçiş** — Hakan risk kararlarını özetleyecek.
+## 25. Mert • 08:45–09:27
 
-## 13. Hakan • 08:45–09:20 (35 sn)
+Haftalık raporlarda yalnızca biten işleri sıralamadık. Her teslimi sorumlusu ve GitHub kaydıyla eşleştirip gelecek haftaya kalan bağımlılıkları yazdık. Örneğin üyelik ekranı 12 Aralık’ta incelemedeydi. 14 Aralık’ta birleşti. 15 Aralık’ta kullanıcı kontrolü tamamlandı. Bunlar üç ayrı aşama. İlk dokuz rapor sprintleri, onuncu rapor uzatma haftasını kapsıyor. Test sonuçlarını sürüm bilgisiyle, kullanım adımlarını da kılavuzda topladık. Böylece ürünü devralan kişi hem nasıl kullanacağını hem de hangi kontrollerden geçtiğini görebiliyor.
 
-Özellik dondurulduktan sonra üyelik akışında bir eksik gördük. Karar 16 ile kapsamı üye ekleme ve çıkarmayla sınırladık. Yönlendirme paketini de güncelledik. Otomatik testler geçti. Manuel deneme ve sürüm onayını ayrıca izliyoruz.
+## 26. Mert • 09:27–10:00
 
-**Uygulama ve vurgu** — Riskten karara doğru tek satırı oku.
-
-**Geçiş** — Teslim dosyalarını Mert toparlasın.
-
-## 14. Mert • 09:20–09:45 (25 sn)
-
-Ürünle birlikte kurulum, API, mimari ve kullanım belgelerini derledik. On haftalık rapor ve karar kayıtlarıyla değişikliklerin izini sürebiliyoruz. Son test kaydı ve demo videosu da pakette. Nihai sürüm kararı açık.
-
-**Uygulama ve vurgu** — Teslim dizinini hazır tut.
-
-**Geçiş** — Son sözü Hakan’a bırakıyorum.
-
-## 15. Hakan • 09:45–10:00 (15 sn)
-
-Bir görevin kime verildiğini, ne zaman tamamlandığını ve sonucun nasıl doğrulandığını birlikte gördük. Dilerseniz uygulamada bir adımı tekrar açabiliriz. Sorularınızı alalım.
-
-**Uygulama ve vurgu** — Kronometreyi durdur. Sorular için ek slaytlara geç.
+Proje sonunda kullanıcı ve rol yönetimi, görev takibi, zaman planlama, dosya paylaşımı ve raporlama aynı uygulamada çalışıyor. Teslim paketinde kurulum ve mimari belgeleri, API sözleşmesi, kullanıcı kılavuzu, test raporları ve gerçek ekran kayıtları var. Ekibin planlama kararlarından çalışan ürüne kadar izlediği süreci sizlerle paylaştık. Bizi dinlediğiniz için teşekkür ederiz.
