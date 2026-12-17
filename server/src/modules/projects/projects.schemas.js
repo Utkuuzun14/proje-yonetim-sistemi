@@ -1,12 +1,13 @@
 'use strict';
 const { z } = require('zod');
+const { isoDate } = require('../../utils/isoDate');
 
 // Boş metin "değer yok" sayılır (ön yüz formu boş alanları '' gönderir)
 const emptyToNull = (v) => (v === '' ? null : v);
 
 const date = z.preprocess(
   emptyToNull,
-  z.iso.date({ error: 'Tarih YYYY-AA-GG biçiminde olmalıdır.' }).nullable(),
+  isoDate().nullable(),
 );
 
 const fields = {

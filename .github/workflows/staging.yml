@@ -1,0 +1,62 @@
+# Staging dağıtımı ve yedekten geri yükleme provası — kart #73 (Sprint 7)
+# Sorumlu: Buğra Durmuş. Buğra'nın yerine geçici olarak Mustafa Şahin hazırladı.
+# docker-compose.staging.yml'ı temiz bir makinede kurar, uçtan uca doğrular, demo verisini yükler ve
+# veri kaybı senaryosuyla geri yükleme provası yapar. Çıktı (log) her koşuda kanıt olarak saklanır.
+name: Staging
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - docker-compose.staging.yml
+      - scripts/staging-*.sh
+      - database/**
+      - server/**
+      - client/**
+      - .github/workflows/staging.yml
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: staging-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  staging:
+    name: Staging dağıtımı + geri yükleme provası
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Staging dağıtımı (scripts/staging-deploy.sh)
+        run: bash scripts/staging-deploy.sh 2>&1 | tee staging-deploy.log
+        shell: bash -o pipefail {0}
+      - name: Geri yükleme provası (scripts/staging-restore-rehearsal.sh)
+        run: bash scripts/staging-restore-rehearsal.sh 2>&1 | tee staging-restore.log
+        shell: bash -o pipefail {0}
+      - name: Özet
+        if: success()
+        run: |
+          {
+            echo "## Staging dağıtımı ve geri yükleme provası ✅"
+            echo '```'
+            grep -E '✅|🎉' staging-deploy.log staging-restore.log | sed 's/^[^:]*://'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Loglar (hata olursa)
+        if: failure()
+        run: docker compose -f docker-compose.staging.yml logs
+      - name: Kanıt (log)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-prova-log
+          path: staging-*.log
+          retention-days: 30
+      - name: Kapat
+        if: always()
+        run: docker compose -f docker-compose.staging.yml down -v

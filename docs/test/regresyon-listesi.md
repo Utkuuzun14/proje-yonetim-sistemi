@@ -30,6 +30,9 @@
 | R-AUTH-05 | Bozuk / süresi dolmuş token → giriş ekranı | API + E2E | Y | ✅ CI | TS-AUTH-07 |
 | R-AUTH-06 | Çıkıştan sonra korumalı sayfa açılmaz | E2E | Y | ✅ CI | TS-AUTH-08 |
 | R-AUTH-07 | 5 hatalı girişten sonra 429; **nginx arkasında farklı istemciler birbirini kilitlemez** | API + SMK | Y | ✅ CI | TS-AUTH-10, #93 |
+| R-AUTH-08 | Aynı IP'den eşzamanlı **doğru** girişler kalıcı kilit oluşturmaz: 10 eşzamanlı girişten sonra tek doğru giriş 200; 5 hatalı giriş sonrası kilit sürer | API + M | Y | ✅ CI (#154, #158) | #146 |
+| R-AUTH-09 | Tek hesaba eşzamanlı yanlış parolalar sınırı aşamaz: 20 eşzamanlı yanlış parola → en fazla 5 × 401, kalanı 429 | API | Y | ✅ CI (#166) | #164 |
+| R-AUTH-10 | Paylaşılan IP'de toplu kilit yok: aynı IP'den 30 kullanıcı × 2 hata → doğru girişler 200 | API | Y | ✅ CI (#166) | #165 |
 
 ## 3. Roller ve yetki (US-02)
 
@@ -66,15 +69,16 @@
 | R-KNB-02 | Sunucu hatasında kart eski sütuna döner | E2E | O | ✅ CI (#128) | TS-KNB-02 |
 | R-YRM-01 | Yorum ekleme; yazar sunucuda belirlenir; kronolojik | API | Y | ✅ CI (#131) | TS-YRM-01 |
 | R-YRM-02 | Boş yorum 400; üye olmayan yorum yazamaz/okuyamaz | API | Y | ✅ CI (#131) | TS-YRM-02 |
-| R-YRM-03 | Script içeren açıklama/yorum arayüzde çalışmaz | E2E + M | Y | ⏳ #50 | TS-GRV-09 |
+| R-YRM-03 | Script içeren açıklama/yorum arayüzde çalışmaz | E2E + M | Y | ✅ CI (#140) | TS-GRV-09 |
+| R-YRM-04 | Durum geçmişinde değiştiren kişinin adı görünür (üye olmayan Yönetici, projeden çıkarılan kişi dahil); silinmiş kullanıcı "Silinmiş kullanıcı" | API + bileşen | D | ✅ CI (#182) | #171 |
 
 ## 6. Sonraki sprintler (yer tutucu)
 
 | Alan | Sprint | Senaryolar | Kart |
 |---|---|---|---|
-| Takvim / Gantt | 5 | TS-TKV-01…03, TS-GNT-01 — bileşen testleri ✅ CI (`Timeline.test.tsx`, #129); E2E #67 | #57, #58 |
-| Dosyalar | 5 | TS-DSY-01…04 (tür, boyut, bayt imzası, yetkisiz indirme) — API ✅ CI (`files.api.test.js`, #132); E2E #67 | #58, #59, #60 |
-| Raporlar | 6 | TS-RPR-01…07 (bilinen seed ile beklenen değerler) | #65, #66, #67 |
+| Takvim / Gantt | 5 | TS-TKV-01…03, TS-GNT-01 — bileşen testleri ✅ CI (`Timeline.test.tsx`, #129); E2E ✅ CI (`timeline.spec.js`, #140) | #57, #58 |
+| Dosyalar | 5 | TS-DSY-01…04 (tür, boyut, bayt imzası, yetkisiz indirme) — API ✅ CI (`files.api.test.js`, #132); E2E ✅ CI (`files.spec.js`, #140) | #58, #59, #60 |
+| Raporlar | 6 | R-01…R-07 (#143 kabul planı, sabit veri seti) — API doğruluk testleri (`reports.api.test.js`) #150 üzerinde 24/24; E2E `reports.spec.js` (R-01/03/04/05 + yetki, `test/rapor-e2e`) #150 + #151 ile yerelde 4/4. İkisi develop'a girince CI'da koşar | #64, #65, #66, #67 |
 
 ## 7. Manuel kontroller (RC ve sunum öncesi)
 
