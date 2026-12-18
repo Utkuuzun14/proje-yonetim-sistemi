@@ -69,3 +69,13 @@
 ### 5.2 Dosya İndirme
 - Yüklenen dosyalar liste halinde orijinal dosya adları, boyutları ve yükleyen kişi bilgisiyle listelenir.
 - "İndir" butonuna basarak yetkili olduğunuz projenin dosyalarını güvenli şekilde indirebilirsiniz. Proje üyesi olmayanlar dosyalara erişemez.
+
+## Raporlar • 14 Aralık güncellemesi (#56)
+
+Raporlar menüsünde erişebildiğiniz projeyi seçin. Üç görünüm aynı proje üzerinde çalışır.
+
+1. **Proje ilerlemesi** ekranında tamamlanan görevleri toplama bölün. Görev yoksa ekran %0 gösterir.
+2. **Kişi bazlı tamamlama** tablosunda atanan, tamamlanan ve geciken işleri birlikte okuyun. Atanmayan görevleri ayrıca izleyin.
+3. **Tarih aralığı** için başlangıç ve bitişi seçin. İki gün de hesaba girer. Oluşturulan ve tamamlanan görev sayısını kaydedin.
+
+#56’daki 14 Kasım kapsam kararına göre ayrı dönem ekranları ertelendi. Günlük özet için iki alana aynı tarihi, haftalık için raporun ilk ve son gününü, aylık için ayın ilk ve son gününü girin. Her özetin başına proje, dönem ve ölçüm tarihini yazın. Anlık yüzde ve kişi dağılımını dönem içindeki olaylardan ayrı verin. [Örnek ve gerçek yanıtlar](final/rapor-dogrulama.md).
