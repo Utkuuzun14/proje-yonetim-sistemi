@@ -1,3 +1,5 @@
+> Arşiv. Bu betikler önceki 28 slaytlık sürüme aittir. Güncel sunum yüklenen PowerPoint üzerinden düzenlendi. Betikleri çalıştırmak mevcut dosyaların üzerine yazar.
+
 # Final sunumunu üretme
 
 docs/final dizininde Node.js, LibreOffice, Poppler, ImageMagick, FFmpeg ve PyMuPDF kurulu ortamda çalıştırın. Kaynak kareler ve klipler depoda mevcut. Demo kesitlerini yenilemek için önce v3/klip.sh betiğini inceleyin.
